@@ -1,0 +1,49 @@
+[
+  {
+    "id": "superpowers@claude-plugins-official",
+    "version": "7.0.2",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "<path>",
+    "installedAt": "2026-11-23T07:36:19.819Z",
+    "lastUpdated": "2026-11-23T07:36:19.819Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "superpowers@claude-plugins-official",
+    "version": "7.0.2",
+    "scope": "project",
+    "enabled": true,
+    "installPath": "<path>",
+    "installedAt": "2026-11-23T16:10:02.159Z",
+    "lastUpdated": "2026-11-23T16:10:02.159Z",
+    "projectPath": "<path>",
+    "projectEnabled": false
+  },
+  {
+    "id": "cc-plugin-agents-md@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true,
+    "hasUserConfig": true
+  },
+  {
+    "id": "cc-plugin-easel@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true,
+    "hasUserConfig": true
+  },
+  {
+    "id": "cc-plugin-plugin-authoring@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true
+  },
+  {
+    "id": "cc-plugin-privacy@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true
+  }
+]

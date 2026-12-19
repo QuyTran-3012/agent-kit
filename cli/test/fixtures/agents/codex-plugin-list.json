@@ -1,0 +1,59 @@
+{
+  "installed": [
+    {
+      "pluginId": "documents@openai-primary-runtime",
+      "name": "documents",
+      "marketplaceName": "openai-primary-runtime",
+      "version": "26.1218.11356",
+      "installed": true,
+      "enabled": true,
+      "source": {
+        "source": "local",
+        "path": "<path>"
+      },
+      "marketplaceSource": {
+        "sourceType": "local",
+        "source": "<path>"
+      },
+      "installPolicy": "AVAILABLE",
+      "authPolicy": "ON_USE"
+    },
+    {
+      "pluginId": "pdf@openai-primary-runtime",
+      "name": "pdf",
+      "marketplaceName": "openai-primary-runtime",
+      "version": "26.1218.11356",
+      "installed": true,
+      "enabled": true,
+      "source": {
+        "source": "local",
+        "path": "<path>"
+      },
+      "marketplaceSource": {
+        "sourceType": "local",
+        "source": "<path>"
+      },
+      "installPolicy": "AVAILABLE",
+      "authPolicy": "ON_USE"
+    },
+    {
+      "pluginId": "spreadsheets@openai-primary-runtime",
+      "name": "spreadsheets",
+      "marketplaceName": "openai-primary-runtime",
+      "version": "26.1218.11356",
+      "installed": true,
+      "enabled": true,
+      "source": {
+        "source": "local",
+        "path": "<path>"
+      },
+      "marketplaceSource": {
+        "sourceType": "local",
+        "source": "<path>"
+      },
+      "installPolicy": "AVAILABLE",
+      "authPolicy": "ON_USE"
+    }
+  ],
+  "available": []
+}

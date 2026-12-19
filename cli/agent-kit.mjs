@@ -1,15 +1,17 @@
+import { existsSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { emit, exitCodeFor, KitError, makeResult } from './lib/result.mjs';
 
 const laterCommands = {
   'self-update': 'v0.2.0',
-  check: 'v0.3.0',
-  diff: 'v0.3.0',
-  update: 'v0.3.0',
-  export: 'v0.4.0',
+  check: 'v0.2.0',
+  diff: 'v0.2.0',
+  update: 'v0.2.0',
+  export: 'v0.2.0',
   ui: 'v0.4.0',
 };
+const commandsDir = new URL('./lib/commands/', import.meta.url);
 
 function errorResult(command, error, dryRun) {
   const result = makeResult(command, { dryRun });
@@ -53,14 +55,14 @@ export async function main(argv = process.argv.slice(2), {
     }
     if (command === '__throw' && env.AGENT_KIT_TEST === '1') throw new Error('Test exception');
 
-    if (laterCommands[command]) {
+    if (laterCommands[command] && !existsSync(new URL(`${command}.mjs`, commandsDir))) {
       const error = new KitError('missing', 'not-yet-available', `This command will be available in ${laterCommands[command]}.`);
       const result = errorResult(command, error, dryRun);
       emit(result, { json, stdout });
       return exitCodeFor(result.status);
     }
 
-    const knownCommands = new Set(['init', 'add', 'remove', 'restore', 'doctor', 'validate', 'list', 'router']);
+    const knownCommands = new Set(readdirSync(commandsDir).filter((f) => f.endsWith('.mjs')).map((f) => f.slice(0, -4)));
     if (!knownCommands.has(command)) {
       const result = errorResult(command || 'agent-kit', new KitError('missing', 'unknown-command', `Unknown command: ${command || '(none)'}.`), dryRun);
       emit(result, { json, stdout });
