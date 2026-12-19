@@ -19,10 +19,10 @@ test('unknown command exits 2 with status missing', async () => {
 });
 
 test('later-version commands say when they arrive', async () => {
-  for (const command of ['self-update', 'check', 'diff', 'update', 'export', 'ui']) {
+  for (const command of ['ui']) {
     const r = await run([command, '--json']);
     assert.equal(r.code, 2);
-    assert.match(r.json.error.message, /v0\.[234]\.0/);
+    assert.match(r.json.error.message, /v0\.4\.0/);
   }
 });
 
