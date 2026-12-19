@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { statSync } from 'node:fs';
+import { inspectAgentPlugins } from '../agents.mjs';
 import { inspectAgentsSkills } from '../agents-link.mjs';
 import { loadCatalog } from '../catalog.mjs';
 import { inspectGitHooks } from '../git-hooks.mjs';
@@ -37,10 +38,8 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], json =
       }
       tools = [...ids].sort().map(check);
     }
-    const agents = ['claude', 'codex', 'agy'].map((id) => {
-      const probe = spawnSync(id, ['--version'], { env, stdio: 'ignore', windowsHide: true });
-      return { id, state: probe.error?.code === 'ENOENT' ? 'missing' : probe.status === 0 ? 'ok' : 'broken' };
-    });
+    const { agents, todo } = inspectAgentPlugins({ cwd, env, catalog, lock });
+    result.todo.push(...todo);
     const files = lock.entries.filter((entry) => entry.id === 'core:hooks' && entry.type === 'file').map((entry) => {
       let stat;
       try { stat = statSync(resolveInside(cwd, entry.path)); } catch (error) { if (error.code !== 'ENOENT') throw error; }

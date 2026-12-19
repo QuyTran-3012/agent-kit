@@ -17,7 +17,7 @@ export function validateKit(kit) {
     if (id !== `${kind}:${name}`) issue('bad-id', `Invalid item ID: ${id}`, { id });
     if (kind === 'skill' && !['kit', 'specify'].includes(item.manager)) issue('bad-manager', `Invalid manager for ${id}`, { id });
     for (const agent of item.agents ?? []) if (!agents.has(agent)) issue('bad-agent', `Invalid agent: ${agent}`, { id });
-    if (item.source?.type === 'upstream' && (!item.source.repo || !item.source.path || !/^[a-f\d]{40}$/i.test(item.source.commit ?? ''))) issue('source-incomplete', `Incomplete source for ${id}`, { id });
+    if (item.source?.type === 'upstream' && (item.status ?? 'active') === 'active' && (!item.source.repo || (kind !== 'plugin' && !item.source.path) || !/^[a-f\d]{40}$/i.test(item.source.commit ?? ''))) issue('source-incomplete', `Incomplete source for ${id}`, { id });
     if (item.source?.modified && !item.source.note?.trim()) issue('modified-without-note', `Modified source has no note: ${id}`, { id });
     const distributed = (item.status ?? 'active') === 'active';
     if (kind === 'skill' && item.manager === 'kit' && distributed) {

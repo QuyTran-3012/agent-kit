@@ -383,6 +383,93 @@
       "notices": [
         "Requires agent trust and approval. Server package version must be verified before use."
       ]
+    },
+    {
+      "id": "plugin:superpowers",
+      "kind": "plugin",
+      "name": "superpowers",
+      "when": "Use the plugin after verifying agent support and installation scope.",
+      "agents": [
+        "claude"
+      ],
+      "manager": "plugin",
+      "source": {
+        "type": "upstream",
+        "modified": false,
+        "note": "Agent support and plugin pinning require verification.",
+        "repo": "https://github.com/obra/superpowers",
+        "marketplace": "superpowers-marketplace",
+        "version": "7.0.2",
+        "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+      },
+      "status": "pending",
+      "install": {
+        "claude": {
+          "target": "superpowers@superpowers-marketplace",
+          "command": "claude plugin install superpowers@superpowers-marketplace --scope project"
+        }
+      },
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "plugin:ponytail",
+      "kind": "plugin",
+      "name": "ponytail",
+      "when": "Use the plugin after verifying agent support and installation scope.",
+      "agents": [],
+      "manager": "plugin",
+      "source": {
+        "type": "upstream",
+        "modified": false,
+        "note": "Pending verification of source, marketplace, version, license and agent support."
+      },
+      "status": "pending",
+      "install": {},
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "plugin:claude-code-setup",
+      "kind": "plugin",
+      "name": "claude-code-setup",
+      "when": "Use the plugin after verifying agent support and installation scope.",
+      "agents": [],
+      "manager": "plugin",
+      "source": {
+        "type": "upstream",
+        "modified": false,
+        "note": "Pending verification of source, marketplace, version, license and agent support."
+      },
+      "status": "pending",
+      "install": {},
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "plugin:vercel",
+      "kind": "plugin",
+      "name": "vercel",
+      "when": "Use the plugin after verifying agent support and installation scope.",
+      "agents": [],
+      "manager": "plugin",
+      "source": {
+        "type": "upstream",
+        "modified": false,
+        "note": "Pending verification of source, marketplace, version, license and agent support."
+      },
+      "status": "pending",
+      "install": {},
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
     }
   ]
 }

@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, readFileSync } from 'node:fs';
+import { inspectAgentPlugins } from '../agents.mjs';
 import { ensureAgentsSkills } from '../agents-link.mjs';
 import { applyPlan, recoverIfNeeded } from '../apply.mjs';
 import { parseBlocks } from '../blocks.mjs';
@@ -60,7 +61,11 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun
       });
     } else result.warnings.push(...kit.warnings);
 
-    const available = kit ? new Map(buildTarget({ kit, catalog: loadCatalog(kit), selection: lock.selection, root: cwd })
+    const catalog = kit ? loadCatalog(kit) : null;
+    const diagnostics = inspectAgentPlugins({ cwd, env, catalog, lock, offline: Boolean(opts.offline) });
+    result.agents = diagnostics.agents;
+    result.todo.push(...diagnostics.todo);
+    const available = kit ? new Map(buildTarget({ kit, catalog, selection: lock.selection, root: cwd })
       .entries.map((entry) => [entryKey(entry), entry])) : new Map();
     // Restrict targets to the lock, including its applied hashes and ownership.
     const target = lock.entries.map((entry) => {
