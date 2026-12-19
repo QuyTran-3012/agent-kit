@@ -11,6 +11,7 @@
         "skill:agent-kit-add",
         "skill:agent-kit-remove",
         "skill:agent-kit-doctor",
+        "skill:agent-kit-update",
         "cli:git",
         "cli:node",
         "cli:jq",

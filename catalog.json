@@ -80,6 +80,32 @@
       "notices": []
     },
     {
+      "id": "skill:agent-kit-update",
+      "kind": "skill",
+      "name": "agent-kit-update",
+      "when": "Quản lý project: kiểm tra bản mới và duyệt cập nhật agent-kit / manage a project: review agent-kit updates before applying them.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local"
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:node"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
       "id": "skill:find-skills",
       "kind": "skill",
       "name": "find-skills",
