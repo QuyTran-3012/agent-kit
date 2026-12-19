@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (chưa phát hành)
+
+- Thêm `self-update`, `export`, `init --from`, `diff`, `check`, `update`.
+- Hỗ trợ MCP (`context7`, `shadcn`, `prisma`) cho Claude (`.mcp.json`), Codex (`.codex/config.toml`) và Antigravity; ghi JSON/TOML giữ nguyên phần của người dùng.
+- `doctor` và `restore` dò trạng thái plugin của từng agent và in lệnh cài, không tự cài.
+- Skill mới `agent-kit-update`; CI thêm Windows; bộ test nghiệm thu v0.2.0.
+- Giới hạn: plugin `ponytail`, `claude-code-setup`, `vercel` còn `pending`; chưa có pack chứa plugin; chưa chạy thật trên Windows.
+
 ## 0.1.0 (chưa phát hành)
 
 License MIT.

@@ -1,4 +1,4 @@
-# Ma trận agent (v0.1.0)
+# Ma trận agent (v0.2.0)
 
 Kit ghi những gì vào project cho từng agent. Kiểm bằng `agent-kit doctor`.
 
@@ -17,7 +17,7 @@ Ghi chú:
 - Hook Git chạy cho cả ba agent vì nó nằm ở lúc commit, không phụ thuộc agent.
 - Claude Code chỉ nạp `settings.json` khi khởi động ở thư mục gốc project.
 - Trạng thái riêng từng máy nằm trong `.agent-kit/local.json` và bị `.gitignore`, không vào Git.
-- v0.1.0 chỉ có pack `core`; plugin, MCP và skill từ xa có từ v0.2.0.
+- v0.2.0 thêm plugin, MCP (Claude, Codex, Antigravity), self-update, export, diff, check và update.
 
 ## Phiên bản đã chạy thử (2026-12-20, Ubuntu)
 
