@@ -4,7 +4,7 @@ import { ensureAgentsSkills } from '../agents-link.mjs';
 import { applyPlan, recoverIfNeeded } from '../apply.mjs';
 import { parseBlocks } from '../blocks.mjs';
 import { loadCatalog } from '../catalog.mjs';
-import { hasElement } from '../elements.mjs';
+import { elementState } from '../elements.mjs';
 import { enableHooksPath } from '../git-hooks.mjs';
 import { hashContent } from '../hash.mjs';
 import { openKit } from '../kit-source.mjs';
@@ -75,7 +75,7 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun
       else if (entry.type === 'block') {
         const block = parseBlocks(raw?.toString('utf8') ?? '').get(entry.key);
         hash = block ? hashContent(block.body) : null;
-      } else hash = hasElement(raw?.toString('utf8') ?? null, entry.key) ? entry.hash : null;
+      } else hash = elementState(raw?.toString('utf8') ?? null, entry.key, entry.hash);
       hashes.set(entryKey(entry), hash);
     }
     const actions = planEntries({ base: lock.entries, target,

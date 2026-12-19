@@ -3,7 +3,7 @@ import { applyPlan, recoverIfNeeded } from './apply.mjs';
 import { ensureAgentsSkills } from './agents-link.mjs';
 import { parseBlocks } from './blocks.mjs';
 import { loadCatalog } from './catalog.mjs';
-import { hasElement } from './elements.mjs';
+import { elementState } from './elements.mjs';
 import { enableHooksPath } from './git-hooks.mjs';
 import { hashContent } from './hash.mjs';
 import { LOCK_PATH, readLock, renderLock } from './lock.mjs';
@@ -35,7 +35,7 @@ export function planChange({ root, kit, selection, mode = 'init', repair = new S
       }
       return block ? hashContent(block.body) : null;
     }
-    return hasElement(raw?.toString('utf8') ?? null, entry.key) ? entry.hash : null;
+    return elementState(raw?.toString('utf8') ?? null, entry.key, entry.hash);
   };
   const actions = planEntries({ base: base.filter((entry) => !(entry.conflict && entry.hash === null)), target: target.entries, current, mode, repair });
   // `only` limits changes to the listed item ids; every other action is kept as locked.

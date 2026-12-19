@@ -16,6 +16,18 @@
         "cli:jq",
         "cli:gitleaks"
       ]
+    },
+    "mcp-docs": {
+      "description": "Explicitly opt in to documentation MCP support.",
+      "items": [
+        "mcp:context7"
+      ]
+    },
+    "mcp-ui": {
+      "description": "Explicitly opt in to component MCP support.",
+      "items": [
+        "mcp:shadcn"
+      ]
     }
   }
 }

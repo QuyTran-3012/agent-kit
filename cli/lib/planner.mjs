@@ -1,8 +1,9 @@
+import { elementIdentity } from './elements.mjs';
 import { hashContent } from './hash.mjs';
 import { stableStringify } from './json-file.mjs';
 
 export function entryKey(entry) {
-  return `${entry.type}|${entry.path}|${entry.key ?? ''}`;
+  return `${entry.type}|${entry.path}|${entry.type === 'element' ? elementIdentity(entry.key) : entry.key ?? ''}`;
 }
 
 export function planEntries({ base, target, current, mode, repair = new Set() }) {
@@ -36,7 +37,8 @@ export function planEntries({ base, target, current, mode, repair = new Set() })
     } else if (currentHash === previous.hash) {
       next = action('update', 'target-changed');
     } else if (desired.hash === previous.hash) {
-      next = action('keep', 'modified');
+      next = mode === 'update' && entry.id.startsWith('mcp:')
+        ? action('conflict', 'modified') : action('keep', 'modified');
     } else {
       next = action('conflict', 'both-changed');
     }

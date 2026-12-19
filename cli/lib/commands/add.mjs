@@ -7,7 +7,7 @@ import { readLock } from '../lock.mjs';
 import { kitHome, resolveInside } from '../paths.mjs';
 import { KitError, makeResult } from '../result.mjs';
 
-const unsupported = new Set(['plugin', 'mcp', 'global-skill', 'remote-skill', 'platform']);
+const unsupported = new Set(['plugin', 'global-skill', 'remote-skill', 'platform']);
 
 export function context({ cwd, env, dryRun }) {
   if (!dryRun) recoverIfNeeded(cwd);

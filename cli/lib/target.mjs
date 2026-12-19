@@ -26,6 +26,39 @@ export function buildTarget({ kit, catalog, selection, root, allowArchived = fal
   for (const [id, { item, reasons }] of resolveSelection(catalog, selection, { allowArchived })) {
     items[id] = { kind: item.kind, manager: item.manager, ...(item.license ? { license: item.license } : {}),
       reasons, source: item.source, appliedVersion: kit.version };
+    if (item.kind === 'mcp') {
+      const server = readKitJson(kit, 'mcp/servers.json').servers?.[id];
+      if (!server || server.scope !== 'project' || Boolean(server.command) === Boolean(server.url)
+          || (server.command !== undefined && typeof server.command !== 'string')
+          || (server.url !== undefined && typeof server.url !== 'string')
+          || !Array.isArray(server.args ?? []) || (server.args ?? []).some((arg) => typeof arg !== 'string')
+          || !Array.isArray(server.env ?? []) || (server.env ?? []).some((name) => typeof name !== 'string' || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name))
+          || !Array.isArray(server.agents) || !server.agents.length
+          || server.agents.some((agent) => !['claude', 'codex', 'antigravity'].includes(agent))) {
+        throw new KitError('conflict', 'invalid-mcp-server', `Invalid project MCP definition: ${id}`);
+      }
+      const name = id.slice(4);
+      for (const agent of server.agents ?? []) {
+        if (!(item.agents ?? []).includes(agent)) continue;
+        const value = server.command ? { command: server.command, args: server.args ?? [] } : { url: server.url };
+        if (agent === 'codex') {
+          if (server.env?.length) {
+            if (!server.command) throw new KitError('missing', 'mcp-auth-manual', `Configure HTTP authentication separately for ${id}`);
+            value.env_vars = server.env;
+          }
+          element(id, '.codex/config.toml', { format: 'toml', table: 'mcp_servers', key: name, value });
+        } else if (agent === 'claude' || agent === 'antigravity') {
+          if (server.env?.length && agent === 'antigravity') {
+            throw new KitError('missing', 'mcp-env-manual', `Configure environment variables privately for ${id} in Antigravity; variable interpolation is unverified`);
+          }
+          if (server.env?.length && server.url) throw new KitError('missing', 'mcp-auth-manual', `Configure HTTP authentication separately for ${id}`);
+          if (server.env?.length) value.env = Object.fromEntries(server.env.map((name) => [name, '${' + name + '}']));
+          if (server.url && agent === 'claude') value.type = 'http';
+          element(id, agent === 'claude' ? '.mcp.json' : '.agents/mcp_config.json', { format: 'jsonkey', pointer: '/mcpServers', key: name, value });
+        }
+      }
+      continue;
+    }
     if (item.kind !== 'skill' || item.manager !== 'kit') continue;
     names.push(item.name);
     const prefix = `skills/${item.name}/`;

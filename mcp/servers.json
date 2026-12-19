@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "servers": {
+    "mcp:context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "version": "manual-verification-required",
+      "env": [],
+      "agents": ["claude", "codex", "antigravity"],
+      "scope": "project"
+    },
+    "mcp:shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"],
+      "version": "latest",
+      "env": [],
+      "agents": ["claude", "codex", "antigravity"],
+      "scope": "project"
+    },
+    "mcp:prisma": {
+      "command": "npx",
+      "args": ["-y", "prisma", "mcp"],
+      "version": "manual-verification-required",
+      "env": [],
+      "agents": ["claude", "codex", "antigravity"],
+      "scope": "project"
+    }
+  }
+}

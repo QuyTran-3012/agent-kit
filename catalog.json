@@ -311,6 +311,78 @@
       "optional": [],
       "provides": [],
       "notices": []
+    },
+    {
+      "id": "mcp:context7",
+      "kind": "mcp",
+      "name": "context7",
+      "when": "Look up current library documentation after explicitly selecting this MCP.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": "Project configuration only; server installation and runtime approval remain with the agent."
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Requires agent trust and approval. Server package version must be verified before use."
+      ]
+    },
+    {
+      "id": "mcp:shadcn",
+      "kind": "mcp",
+      "name": "shadcn",
+      "when": "Use shadcn component tools after explicitly selecting this MCP.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": "Project configuration only; server installation and runtime approval remain with the agent."
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Requires agent trust and approval. Server package version must be verified before use."
+      ]
+    },
+    {
+      "id": "mcp:prisma",
+      "kind": "mcp",
+      "name": "prisma",
+      "when": "Manage Prisma resources only after explicit selection and agent approval of cloud permissions.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": "Project configuration only; server installation and runtime approval remain with the agent."
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Requires agent trust and approval. Server package version must be verified before use."
+      ]
     }
   ]
 }

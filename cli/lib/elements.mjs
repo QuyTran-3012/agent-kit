@@ -1,13 +1,25 @@
+import { hashContent } from './hash.mjs';
+import { tomlGet, tomlSet, tomlRemove } from './toml-element.mjs';
 import { stableStringify } from './json-file.mjs';
 import { KitError } from './result.mjs';
 
-export function elementKey({ format, pointer, value }) {
+export function elementKey({ format, pointer, table, key, value }) {
+  if (format === 'jsonkey') return `jsonkey:${JSON.stringify([pointer, key, value])}`;
+  if (format === 'toml') return `toml:${JSON.stringify([table, key, value])}`;
   if (format === 'line') return `line:${value}`;
   if (format === 'json') return `json:${pointer}:${stableStringify(value).slice(0, -1)}`;
   throw new KitError('error', 'invalid-element', 'Unknown element format');
 }
 
 function parseKey(key) {
+  for (const format of ['jsonkey', 'toml']) {
+    if (!key.startsWith(`${format}:`)) continue;
+    try {
+      const [location, name, value] = JSON.parse(key.slice(format.length + 1));
+      if (typeof location !== 'string' || typeof name !== 'string' || value === undefined) break;
+      return { format, ...(format === 'toml' ? { table: location } : { pointer: location }), key: name, value };
+    } catch { break; }
+  }
   if (key.startsWith('line:')) return { format: 'line', value: key.slice(5) };
   if (key.startsWith('json:')) {
     const source = key.slice(5);
@@ -52,7 +64,7 @@ function segments(pointer) {
   });
 }
 
-function arrayAt(root, pointer, create) {
+function arrayAt(root, pointer, create, object = false) {
   const parts = segments(pointer);
   let node = root;
   for (let i = 0; i < parts.length; i += 1) {
@@ -63,12 +75,12 @@ function arrayAt(root, pointer, create) {
     if (!Object.hasOwn(node, part)) {
       if (!create) return null;
       if (Array.isArray(node) && Number(part) > node.length) throw new KitError('conflict', 'invalid-element-path', 'JSON array index is out of range');
-      const next = i === parts.length - 1 || /^(0|[1-9]\d*)$/.test(parts[i + 1]) ? [] : {};
+      const next = object ? {} : i === parts.length - 1 || /^(0|[1-9]\d*)$/.test(parts[i + 1]) ? [] : {};
       Object.defineProperty(node, part, { value: next, writable: true, enumerable: true, configurable: true });
     }
     node = node[part];
   }
-  if (!Array.isArray(node)) throw new KitError('conflict', 'invalid-element-path', 'JSON element target is not an array');
+  if (object ? !node || typeof node !== 'object' || Array.isArray(node) : !Array.isArray(node)) throw new KitError('conflict', 'invalid-element-path', 'JSON element target is not an array');
   return node;
 }
 
@@ -80,8 +92,31 @@ export function hasElement(text, key) {
   const element = parseKey(key);
   text ??= '';
   if (element.format === 'line') return importPresent(text, element.value) || text.split('\n').some((line) => lineMatches(line, element.value));
+  if (element.format === 'toml' || element.format === 'jsonkey') return actualValue(text, element) !== undefined;
   const array = arrayAt(parseJson(text), element.pointer, false);
   return array?.some((item) => equal(item, element.value)) ?? false;
+}
+
+function actualValue(text, element) {
+  if (element.format === 'toml') return tomlGet(text ?? '', element.table, element.key);
+  const object = arrayAt(parseJson(text), element.pointer, false, true);
+  return object && Object.hasOwn(object, element.key) ? object[element.key] : undefined;
+}
+
+// Key/table identity is independent of the expected value; only hashes of actual values escape this module.
+export function elementState(text, key, expectedHash) {
+  const element = parseKey(key);
+  if (element.format !== 'jsonkey' && element.format !== 'toml') return hasElement(text, key) ? expectedHash : null;
+  const value = actualValue(text, element);
+  return value === undefined ? null : hashContent(stableStringify(value));
+}
+
+export function elementIdentity(key) {
+  if (!key.startsWith('jsonkey:') && !key.startsWith('toml:')) return key;
+  const element = parseKey(key);
+  if (element.format === 'jsonkey') return `jsonkey:${JSON.stringify([element.pointer, element.key])}`;
+  if (element.format === 'toml') return `toml:${JSON.stringify([element.table, element.key])}`;
+  return key;
 }
 
 function serializeJson(value, text) {
@@ -98,7 +133,14 @@ export function addElement(text, key) {
     const newline = text.includes('\r\n') ? '\r\n' : '\n';
     return text + (text && !text.endsWith('\n') ? newline : '') + element.value + newline;
   }
+  if (element.format === 'toml') return tomlSet(text, element.table, element.key, element.value);
   const root = parseJson(text);
+  if (element.format === 'jsonkey') {
+    const object = arrayAt(root, element.pointer, true, true);
+    if (Object.hasOwn(object, element.key) && equal(object[element.key], element.value)) return text;
+    Object.defineProperty(object, element.key, { value: element.value, writable: true, enumerable: true, configurable: true });
+    return serializeJson(root, text);
+  }
   const array = arrayAt(root, element.pointer, true);
   if (array.some((item) => equal(item, element.value))) return text;
   array.push(element.value);
@@ -113,6 +155,13 @@ export function removeElement(text, key) {
     const index = lines.findIndex((line) => lineMatches(line, element.value));
     if (index !== -1) lines.splice(index, 1);
     return lines.join('');
+  }
+  if (element.format === 'toml' || element.format === 'jsonkey') {
+    if (!equal(actualValue(text, element), element.value)) return text;
+    if (element.format === 'toml') return tomlRemove(text, element.table, element.key);
+    const root = parseJson(text);
+    delete arrayAt(root, element.pointer, false, true)[element.key];
+    return serializeJson(root, text);
   }
   const root = parseJson(text);
   const array = arrayAt(root, element.pointer, false);
