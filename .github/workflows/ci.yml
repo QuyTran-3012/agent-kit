@@ -24,6 +24,64 @@ jobs:
       - run: bash hooks/test-block-secrets-on-commit.sh
         shell: bash
       - run: node cli/agent-kit.mjs validate --kit .
+      - name: Exercise self-update with a local repository
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/self update fixture"
+          git clone --no-local "$GITHUB_WORKSPACE" "$fixture/source"
+          version="v$(tr -d '\r\n' < "$fixture/source/VERSION")"
+          git -C "$fixture/source" tag -f "$version" HEAD
+          git clone --no-local --branch "$version" "$fixture/source" "$fixture/kit"
+          git -C "$fixture/kit" remote set-url origin https://example.invalid/agent-kit.git
+          git -C "$fixture/kit" config url."$fixture/source".insteadOf https://example.invalid/agent-kit.git
+          export AGENT_KIT_HOME="$fixture/kit" HOME="$fixture/home" AGENT_KIT_STATE="$fixture/state"
+          mkdir -p "$HOME" "$fixture/project"
+          cd "$fixture/project"
+          node "$GITHUB_WORKSPACE/cli/agent-kit.mjs" self-update --dry-run --json
+          node "$GITHUB_WORKSPACE/cli/agent-kit.mjs" self-update --json
+      - name: Install Windows shim and test PowerShell
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $fixture = Join-Path $env:RUNNER_TEMP 'agent kit fixture'
+          $source = Join-Path $fixture 'source'
+          $homeDir = Join-Path $fixture 'home with spaces'
+          $project = Join-Path $fixture 'project with spaces'
+          git clone --no-local $env:GITHUB_WORKSPACE $source
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture clone failed' }
+          $version = 'v' + (Get-Content (Join-Path $source 'VERSION') -Raw).Trim()
+          git -C $source tag -f $version HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture tag failed' }
+          New-Item -ItemType Directory -Force $homeDir, $project | Out-Null
+          $env:HOME = $homeDir
+          $env:USERPROFILE = $homeDir
+          $env:AGENT_KIT_HOME = Join-Path $homeDir '.agent-kit'
+          $env:AGENT_KIT_STATE = Join-Path $homeDir '.agent-kit-state'
+          $env:AGENT_KIT_REPO_URL = $source
+          & pwsh -NoProfile -File (Join-Path $env:GITHUB_WORKSPACE 'install.ps1') -Version $version
+          if ($LASTEXITCODE -ne 0) { throw 'Windows installer failed' }
+          $shim = Join-Path $homeDir '.local/bin/agent-kit.cmd'
+          Push-Location $project
+          try {
+            & $shim init --packs core --dry-run --json
+            if ($LASTEXITCODE -ne 0) { throw 'PowerShell dry run failed' }
+          } finally { Pop-Location }
+          "HOME=$homeDir" >> $env:GITHUB_ENV
+          "USERPROFILE=$homeDir" >> $env:GITHUB_ENV
+          "AGENT_KIT_HOME=$env:AGENT_KIT_HOME" >> $env:GITHUB_ENV
+          "AGENT_KIT_STATE=$env:AGENT_KIT_STATE" >> $env:GITHUB_ENV
+          "WINDOWS_TEST_PROJECT=$project" >> $env:GITHUB_ENV
+          (Join-Path $homeDir '.local/bin') >> $env:GITHUB_PATH
+      - name: Test Windows shim in Git Bash
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$WINDOWS_TEST_PROJECT"
+          agent-kit.cmd init --packs core --dry-run --json
 
   privacy:
     runs-on: ubuntu-latest
