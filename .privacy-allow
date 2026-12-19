@@ -1,0 +1,5 @@
+# Paths where a rule is accepted: <glob> <rule>
+.delegate/** home-path
+.delegate/** windows-drive
+cli/test/privacy-scan.test.mjs email
+cli/test/privacy-scan.test.mjs home-path

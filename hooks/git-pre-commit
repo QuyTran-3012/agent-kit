@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Scan the same staged content for commits made outside Claude.
+set -u
+exec bash "$(git rev-parse --show-toplevel)/.claude/hooks/scan-staged.sh"

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "packs": {
+    "core": {
+      "required": true,
+      "items": [
+        "skill:find-skills",
+        "skill:grilling",
+        "skill:humanizer",
+        "skill:prompt-master",
+        "skill:agent-kit-add",
+        "skill:agent-kit-remove",
+        "skill:agent-kit-doctor",
+        "cli:git",
+        "cli:node",
+        "cli:jq",
+        "cli:gitleaks"
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "tools": {
+    "cli:git": {
+      "check": {
+        "cmd": "git",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "2.30"
+      },
+      "install": {
+        "linux": "sudo apt-get install git",
+        "win32": "winget install --id Git.Git -e --source winget",
+        "darwin": "brew install git"
+      },
+      "docs": "https://git-scm.com/book/en/v2/Getting-Started-Installing-Git",
+      "source": {
+        "linux": "https://git-scm.com/book/en/v2/Getting-Started-Installing-Git",
+        "win32": "https://git-scm.com/install/windows",
+        "darwin": "https://git-scm.com/install/mac"
+      }
+    },
+    "cli:node": {
+      "check": {
+        "cmd": "node",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "22.0.0"
+      },
+      "install": {
+        "linux": "nvm install 22",
+        "win32": "winget install --id OpenJS.NodeJS.LTS -e",
+        "darwin": "nvm install 22"
+      },
+      "docs": "https://nodejs.org/en/download",
+      "source": {
+        "linux": "https://nodejs.org/en/download",
+        "win32": "https://nodejs.org/en/download",
+        "darwin": "https://nodejs.org/en/download"
+      }
+    },
+    "cli:jq": {
+      "check": {
+        "cmd": "jq",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "1.6"
+      },
+      "install": {
+        "linux": "sudo apt-get install jq",
+        "win32": "winget install jqlang.jq",
+        "darwin": "brew install jq"
+      },
+      "docs": "https://jqlang.org/download/",
+      "source": {
+        "linux": "https://jqlang.org/download/",
+        "win32": "https://jqlang.org/download/",
+        "darwin": "https://jqlang.org/download/"
+      }
+    },
+    "cli:gitleaks": {
+      "check": {
+        "cmd": "gitleaks",
+        "args": [
+          "version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "8.0"
+      },
+      "install": {
+        "linux": "brew install gitleaks",
+        "win32": "winget install --id Gitleaks.Gitleaks -e",
+        "darwin": "brew install gitleaks"
+      },
+      "docs": "https://github.com/gitleaks/gitleaks",
+      "source": {
+        "linux": "https://github.com/gitleaks/gitleaks",
+        "win32": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/g/Gitleaks/Gitleaks",
+        "darwin": "https://github.com/gitleaks/gitleaks"
+      }
+    },
+    "cli:uv": {
+      "check": {
+        "cmd": "uv",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "0.4"
+      },
+      "install": {
+        "linux": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+        "win32": "winget install --id=astral-sh.uv -e",
+        "darwin": "curl -LsSf https://astral.sh/uv/install.sh | sh"
+      },
+      "docs": "https://docs.astral.sh/uv/getting-started/installation/",
+      "source": {
+        "linux": "https://docs.astral.sh/uv/getting-started/installation/",
+        "win32": "https://docs.astral.sh/uv/getting-started/installation/",
+        "darwin": "https://docs.astral.sh/uv/getting-started/installation/"
+      }
+    },
+    "cli:markitdown": {
+      "check": {
+        "cmd": "markitdown",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "0.1"
+      },
+      "install": {
+        "linux": "pip install 'markitdown[all]'",
+        "win32": "pip install \"markitdown[all]\"",
+        "darwin": "pip install 'markitdown[all]'"
+      },
+      "docs": "https://github.com/microsoft/markitdown",
+      "source": {
+        "linux": "https://github.com/microsoft/markitdown",
+        "win32": "https://github.com/microsoft/markitdown",
+        "darwin": "https://github.com/microsoft/markitdown"
+      }
+    }
+  }
+}

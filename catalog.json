@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "skill:agent-kit-add",
+      "kind": "skill",
+      "name": "agent-kit-add",
+      "when": "Quản lý project: thêm skill với agent-kit / manage a project: add skills with agent-kit.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local"
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:node"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:agent-kit-remove",
+      "kind": "skill",
+      "name": "agent-kit-remove",
+      "when": "Quản lý project: gỡ skill với agent-kit / manage a project: remove skills with agent-kit.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local"
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:node"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:agent-kit-doctor",
+      "kind": "skill",
+      "name": "agent-kit-doctor",
+      "when": "Quản lý project: kiểm tra thiết lập agent-kit / manage a project: diagnose agent-kit setup.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local"
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:node"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:find-skills",
+      "kind": "skill",
+      "name": "find-skills",
+      "when": "Find an installable agent skill for a requested capability.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/vercel-labs/skills",
+        "path": "skills/find-skills",
+        "commit": "97dc068369c333513f644050f39315cb745d73d4",
+        "modified": true,
+        "note": "Added the verified repository MIT license to the skill directory."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/find-skills/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:grilling",
+      "kind": "skill",
+      "name": "grilling",
+      "when": "Stress-test a plan or decision through rounds of questions.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/mattpocock/skills",
+        "path": "skills/productivity/grilling",
+        "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "modified": true,
+        "note": "Added the verified repository MIT license to the skill directory."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/grilling/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:humanizer",
+      "kind": "skill",
+      "name": "humanizer",
+      "when": "Rewrite AI-sounding prose while preserving the writer’s meaning.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/blader/humanizer",
+        "path": ".",
+        "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+        "modified": true,
+        "note": "Distributed SKILL.md, LICENSE and agents/openai.yaml only; omitted repository packaging, maintenance instructions, tests and assets."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/humanizer/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:markitdown",
+      "kind": "skill",
+      "name": "markitdown",
+      "when": "Convert documents and other files to Markdown.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/davila7/claude-code-templates",
+        "path": "cli-tool/components/skills/scientific/markitdown",
+        "commit": "98fdb7011376923435410664bda4f85e8f7c3e6f",
+        "modified": false,
+        "note": "Pending: the bundled license and summary identify Microsoft’s tool, not an independently verified license for the skill content."
+      },
+      "status": "pending",
+      "license": "unknown",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:prompt-master",
+      "kind": "skill",
+      "name": "prompt-master",
+      "when": "Write or improve a prompt for an explicitly identified AI tool.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/nidhinjs/prompt-master",
+        "path": ".",
+        "commit": "49b3a72469b1e7287d66387004ccfcca90e5968a",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/prompt-master/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:git",
+      "kind": "cli",
+      "name": "git",
+      "when": "Version control, required by the kit.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:node",
+      "kind": "cli",
+      "name": "node",
+      "when": "Runs the agent-kit CLI (Node 22+).",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:jq",
+      "kind": "cli",
+      "name": "jq",
+      "when": "Lets the secret-scan hook parse commit commands.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:gitleaks",
+      "kind": "cli",
+      "name": "gitleaks",
+      "when": "Scans staged changes for secrets.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:uv",
+      "kind": "cli",
+      "name": "uv",
+      "when": "Installs Python tools such as markitdown.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    }
+  ]
+}

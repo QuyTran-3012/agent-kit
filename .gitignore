@@ -1,0 +1,6 @@
+.delegate/
+.delegate/tasks/*/runs/
+.tmp/
+node_modules/
+.agent-kit/local.json
+.agent-kit/txn/

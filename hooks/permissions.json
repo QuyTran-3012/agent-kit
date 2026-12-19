@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "elements": [
+    { "format": "json", "pointer": "/permissions/deny", "value": "Read(./.env)" },
+    { "format": "json", "pointer": "/permissions/deny", "value": "Read(./.env.*)" },
+    { "format": "json", "pointer": "/permissions/deny", "value": "Read(~/.ssh/**)" },
+    { "format": "json", "pointer": "/permissions/deny", "value": "Read(~/.claude/settings.json)" },
+    { "format": "json", "pointer": "/permissions/deny", "value": "Read(~/.gemini/**)" },
+    { "format": "json", "pointer": "/permissions/deny", "value": "Read(~/.agy-profiles/**)" },
+    { "format": "json", "pointer": "/permissions/ask", "value": "Bash(git push *)" },
+    {
+      "format": "json",
+      "pointer": "/hooks/PreToolUse",
+      "value": {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secrets-on-commit.sh\"" }
+        ]
+      }
+    }
+  ]
+}

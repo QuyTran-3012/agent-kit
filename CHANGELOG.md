@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.1.0 (chưa phát hành)
+
+License MIT.
+
+### Nhập skill dùng chung (Task 17)
+
+Thêm bốn skill đã xác minh vào pack `core`; giữ `markitdown` ở `pending`, không phân phối nội dung hoặc đưa vào pack. Nguồn được chốt bằng commit đầy đủ; không dùng license của công cụ để suy ra quyền phân phối skill.
+
+| Skill | Repository / đường dẫn upstream | Commit đã xác minh | License và quyết định | Kết quả `diff -r` với bản nguồn nội bộ |
+|---|---|---|---|---|
+| find-skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) / `skills/find-skills` | `97dc068369c333513f644050f39315cb745d73d4` | [MIT ở gốc repo](https://github.com/vercel-labs/skills/blob/97dc068369c333513f644050f39315cb745d73d4/LICENSE); active, chép license vào skill | Chỉ SKILL.md khác: upstream thu hẹp điều kiện kích hoạt và thay ví dụ tìm kiếm; dùng nguyên nội dung upstream. |
+| grilling | [mattpocock/skills](https://github.com/mattpocock/skills) / `skills/productivity/grilling` | `6634aff3416b6cd9cc6ac825ab68349096ff35eb` | [MIT ở gốc repo](https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE); active, chép license vào skill | Chỉ SKILL.md khác ở đoạn tra cứu sự thật và điều kiện kết thúc; agents/openai.yaml trùng. Dùng nguyên nội dung upstream. |
+| humanizer | [blader/humanizer](https://github.com/blader/humanizer) / `.` | `a7d8ee075f06e624024beac0d4485b179a5e16ab` | [MIT ở gốc repo](https://github.com/blader/humanizer/blob/a7d8ee075f06e624024beac0d4485b179a5e16ab/LICENSE); active | Upstream 5.0.0 khác bản nội bộ 3.1.0 ở SKILL.md, AGENTS.md, CHANGELOG.md, README.md, scripts/validate-package.py và một số cấu hình plugin/GitHub. Upstream có thêm .agents/, .codex-plugin/, .gitattributes, assets/, package.json, skills/ và tests/. LICENSE và agents/openai.yaml trùng. |
+| markitdown | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) / `cli-tool/components/skills/scientific/markitdown` | `98fdb7011376923435410664bda4f85e8f7c3e6f` | Pending, `license: unknown`: LICENSE.txt và SKILL_SUMMARY.md gán MIT cho công cụ Microsoft; license MIT ở gốc bộ sưu tập chưa giải quyết rõ quyền của nội dung skill bên thứ ba | Bản nội bộ bỏ mục Scientific Schematics trong SKILL.md; upstream có thêm INSTALLATION_GUIDE.md, OPENROUTER_INTEGRATION.md, SKILL_SUMMARY.md. Những file còn lại trùng. |
+| prompt-master | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) / `.` | `49b3a72469b1e7287d66387004ccfcca90e5968a` (v1.8.2) | [MIT ở gốc repo](https://github.com/nidhinjs/prompt-master/blob/49b3a72469b1e7287d66387004ccfcca90e5968a/LICENSE); active | SKILL.md, LICENSE và references/ trùng hoàn toàn; upstream có thêm README.md. Chép nguyên bản upstream. |
+
+Bản chốt upstream được lấy vào thư mục nháp theo từng skill và so sánh đệ quy trước khi nhập. `web-skills-sources.json` của bản nguồn không có bản ghi cho năm skill này; nguồn được xác minh trực tiếp từ GitHub, không suy đoán từ bảng đó.
+
+`source.modified: true` của find-skills và grilling ghi nhận LICENSE bổ sung từ gốc repo. Humanizer chỉ mang theo SKILL.md, LICENSE và agents/openai.yaml nguyên bản; đánh dấu modified vì bỏ phần đóng gói, bảo trì, kiểm thử và tài sản repository. Prompt-master không chỉnh sửa. Không áp lại thay đổi nội bộ vào các file nhập.
+
+Markitdown chờ xác minh license của chính skill; có thể xem xét remote-skill ở v0.3.0. Không thêm `cli:markitdown` vào catalog hoặc tools/tools.json khi skill còn pending. Các skill active không cần CLI phụ để đọc hướng dẫn; việc tìm skill qua `npx` cần Node.js sẵn có và kết nối mạng, được ghi trong tài liệu find-skills.
