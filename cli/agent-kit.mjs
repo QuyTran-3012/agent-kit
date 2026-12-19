@@ -75,7 +75,7 @@ export async function main(argv = process.argv.slice(2), {
       cwd, env, args, opts: values, json, dryRun,
       ...(values.plan === undefined ? {} : { planId: values.plan }),
     });
-    emit(result, { json, stdout });
+    emit(result, { json: json || command === 'export', stdout });
     return exitCodeFor(result.status);
   } catch (error) {
     const json = Boolean(parsed?.values?.json);
