@@ -22,7 +22,35 @@ function read(root, path) {
 export function planChange({ root, kit, selection, mode = 'init', repair = new Set(), allowArchived = false, only = null }) {
   const previous = readLock(root);
   const catalog = loadCatalog(kit);
-  const target = buildTarget({ kit, catalog, selection, root, allowArchived });
+  const retained = new Set(), updateWarnings = [];
+  let targetSelection = selection;
+  if (mode === 'update' && previous) {
+    for (const [id, item] of Object.entries(previous.items)) {
+      if (!catalog.items.has(id) || item.reasons.some((reason) => reason.startsWith('pack:') && !catalog.packs.has(reason.slice(5)))) retained.add(id);
+    }
+    if (retained.size) {
+      // Missing IDs have no verified rename mapping. Defer new IDs as potential replacements.
+      for (const id of catalog.items.keys()) if (!previous.items[id]) catalog.items.delete(id);
+      let changed;
+      do {
+        changed = false;
+        for (const [id, item] of catalog.items) if (!retained.has(id) && (item.requires ?? []).some((dependency) => retained.has(dependency) || !catalog.items.has(dependency))) {
+          retained.add(id); changed = true;
+        }
+      } while (changed);
+      for (const id of retained) catalog.items.delete(id);
+      for (const [name, pack] of catalog.packs) catalog.packs.set(name, { ...pack, items: pack.items.filter((id) => catalog.items.has(id)) });
+      targetSelection = { packs: selection.packs.filter((name) => catalog.packs.has(name)), ids: selection.ids.filter((id) => catalog.items.has(id)) };
+      for (const id of retained) updateWarnings.push(`${id}: kept locked item; no verified replacement mapping`);
+      updateWarnings.push('New IDs deferred until missing items are resolved');
+    }
+  }
+  const target = buildTarget({ kit, catalog, selection: targetSelection, root, allowArchived });
+  if (mode === 'update' && retained.size) {
+    for (const id of retained) if (previous.items[id]) target.items[id] = previous.items[id];
+    // Keep the router describing retained IDs until their replacement is explicitly resolved.
+    retained.add('core:router');
+  }
   const base = previous?.entries ?? [];
   for (const entry of base) resolveInside(root, entry.path);
   const current = (entry) => {
@@ -38,6 +66,9 @@ export function planChange({ root, kit, selection, mode = 'init', repair = new S
     return elementState(raw?.toString('utf8') ?? null, entry.key, entry.hash);
   };
   const actions = planEntries({ base: base.filter((entry) => !(entry.conflict && entry.hash === null)), target: target.entries, current, mode, repair });
+  if (mode === 'update') for (const action of actions) if (retained.has(action.entry.id)) {
+    action.op = 'keep'; action.reason = 'unverified-replacement';
+  }
   // `only` limits changes to the listed item ids; every other action is kept as locked.
   if (only) for (const action of actions) if (!only.includes(action.entry.id) && ['create', 'update', 'delete', 'conflict', 'missing'].includes(action.op)) action.op = 'keep';
   // Seed files are user-owned after creation, even while their managed blocks remain kit-owned.
@@ -55,9 +86,15 @@ export function planChange({ root, kit, selection, mode = 'init', repair = new S
     const { content, version, ...metadata } = next;
     entries.push(metadata);
   }
+  if (mode === 'update' && previous) for (const [id, item] of Object.entries(target.items)) {
+    if (previous.items[id] && actions.some((action) => action.entry.id === id
+        && (['conflict', 'missing'].includes(action.op) || (action.op === 'keep' && action.reason !== 'target-matches')))) {
+      item.appliedVersion = previous.items[id].appliedVersion;
+    }
+  }
   const lockNext = { schemaVersion: 1, kit: { version: kit.version, tag: kit.tag, sha: kit.sha }, selection, items: target.items, entries };
   const planId = computePlanId({ kitSha: kit.sha, selection, lockRaw: read(root, LOCK_PATH), actions });
-  return { actions, planId, lockNext, todo: [], root, kit, selection, mode, repair, allowArchived, only };
+  return { actions, planId, lockNext, updateWarnings, todo: [], root, kit, selection, mode, repair, allowArchived, only };
 }
 
 export function executeChange({ root, plan, dryRun = false, planId, env = process.env }) {
