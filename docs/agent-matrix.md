@@ -1,4 +1,4 @@
-# Ma trận agent (v0.2.0)
+# Ma trận agent (v0.2.1)
 
 Kit ghi những gì vào project cho từng agent. Kiểm bằng `agent-kit doctor`.
 

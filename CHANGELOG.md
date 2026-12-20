@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Thêm pack `frontend` (plugin `vercel`); `superpowers`, `ponytail`, `claude-code-setup` thành `active` và nằm trong pack `core`.
+- `doctor` và `restore` đọc danh sách plugin của Codex và Antigravity, không chỉ Claude; đầu ra không đọc được báo `unknown`.
+- Sửa lỗi Windows: so sánh lock theo kiểu xuống dòng, đường dẫn thật của thư mục gốc git, URL remote không bị `insteadOf` làm đổi.
+
 ## 0.2.0 (chưa phát hành)
 
 - Thêm `self-update`, `export`, `init --from`, `diff`, `check`, `update`.
