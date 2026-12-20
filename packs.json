@@ -37,12 +37,12 @@
       "description": "Frontend deployment support: the Vercel plugin for Claude Code.",
       "items": [
         "plugin:vercel",
-        "skill:ui-ux-pro-max",
-        "skill:frontend-design",
+        "remote-skill:ui-ux-pro-max",
+        "remote-skill:frontend-design",
         "remote-skill:vercel-react-best-practices",
         "remote-skill:web-design-guidelines",
-        "skill:shadcn",
-        "skill:design-system-patterns",
+        "remote-skill:shadcn",
+        "remote-skill:design-system-patterns",
         "cli:vercel"
       ]
     },
@@ -73,8 +73,8 @@
     "research": {
       "description": "Research recent topics and operate Gemini Notebook.",
       "items": [
-        "skill:last30days",
-        "skill:notebooklm",
+        "remote-skill:last30days",
+        "remote-skill:notebooklm",
         "cli:python",
         "cli:notebooklm"
       ]
@@ -82,32 +82,32 @@
     "architecture": {
       "description": "Architecture decisions, patterns, module design, and decision records.",
       "items": [
-        "skill:senior-architect",
-        "skill:architecture-patterns",
-        "skill:codebase-design",
-        "skill:documentation-and-adrs"
+        "remote-skill:senior-architect",
+        "remote-skill:architecture-patterns",
+        "remote-skill:codebase-design",
+        "remote-skill:documentation-and-adrs"
       ]
     },
     "engineering": {
       "description": "Structured, incremental, secure engineering from specification through launch.",
       "items": [
-        "skill:spec-driven-development",
-        "skill:incremental-implementation",
-        "skill:code-review-and-quality",
-        "skill:debugging-and-error-recovery",
-        "skill:security-and-hardening",
-        "skill:shipping-and-launch"
+        "remote-skill:spec-driven-development",
+        "remote-skill:incremental-implementation",
+        "remote-skill:code-review-and-quality",
+        "remote-skill:debugging-and-error-recovery",
+        "remote-skill:security-and-hardening",
+        "remote-skill:shipping-and-launch"
       ]
     },
     "backend": {
       "description": "Backend API design, PostgreSQL guidance, Prisma workflows, and prompt optimization.",
       "items": [
-        "skill:api-design-principles",
-        "skill:supabase-postgres-best-practices",
-        "skill:prisma-client-api",
-        "skill:prisma-orm-setup",
-        "skill:prisma-cli",
-        "skill:headroom"
+        "remote-skill:api-design-principles",
+        "remote-skill:supabase-postgres-best-practices",
+        "remote-skill:prisma-client-api",
+        "remote-skill:prisma-orm-setup",
+        "remote-skill:prisma-cli",
+        "remote-skill:headroom"
       ]
     },
     "mcp-deploy": {
@@ -119,12 +119,12 @@
     "browser": {
       "description": "Browser automation and Chrome DevTools debugging.",
       "items": [
-        "skill:playwright-cli",
-        "skill:chrome-devtools-cli",
+        "remote-skill:playwright-cli",
+        "remote-skill:chrome-devtools-cli",
         "skill:chrome-devtools-troubleshooting",
-        "skill:a11y-debugging",
-        "skill:debug-optimize-lcp",
-        "skill:memory-leak-debugging",
+        "remote-skill:a11y-debugging",
+        "remote-skill:debug-optimize-lcp",
+        "remote-skill:memory-leak-debugging",
         "cli:playwright-cli",
         "cli:chrome-devtools"
       ]
@@ -133,7 +133,7 @@
       "description": "Knowledge graphs and architecture diagrams.",
       "items": [
         "skill:graphify",
-        "skill:archify",
+        "remote-skill:archify",
         "cli:graphify",
         "cli:node"
       ]
@@ -147,10 +147,10 @@
     "video": {
       "description": "Video creation, rendering, analysis, and web content extraction.",
       "items": [
-        "skill:hyperframes",
-        "skill:hyperframes-cli",
-        "skill:watch-video",
-        "skill:baoyu-url-to-markdown",
+        "remote-skill:hyperframes",
+        "remote-skill:hyperframes-cli",
+        "remote-skill:watch-video",
+        "remote-skill:baoyu-url-to-markdown",
         "remote-skill:remotion-best-practices",
         "remote-skill:remotion-create",
         "remote-skill:remotion-render",
@@ -163,11 +163,11 @@
     "cv": {
       "description": "Optimize resumes and LinkedIn profiles for job applications.",
       "items": [
-        "skill:tech-resume-optimizer",
-        "skill:linkedin-profile-optimizer",
-        "skill:resume-ats-optimizer",
-        "skill:resume-tailor",
-        "skill:job-description-analyzer"
+        "remote-skill:tech-resume-optimizer",
+        "remote-skill:linkedin-profile-optimizer",
+        "remote-skill:resume-ats-optimizer",
+        "remote-skill:resume-tailor",
+        "remote-skill:job-description-analyzer"
       ]
     }
   }

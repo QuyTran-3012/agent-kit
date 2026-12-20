@@ -8,13 +8,13 @@ Yêu cầu agent dùng skill `api-design-principles` khi thực hiện công vi�
 
 ## Nguồn và giấy phép
 
-Nguồn: [wshobson/agents tại commit cố định](https://github.com/wshobson/agents/tree/4bde3168b43c0655c4d00ea2726e631719908a6d/plugins/backend-development/skills/api-design-principles).
-Đường dẫn upstream: `plugins/backend-development/skills/api-design-principles`. Commit: `4bde3168b43c0655c4d00ea2726e631719908a6d`.
-MIT từ repository wshobson/agents. Bản quyền và toàn văn được đặt trong `skills/api-design-principles/LICENSE`.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

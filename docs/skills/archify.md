@@ -11,11 +11,13 @@ Tạo sơ đồ và trang giải thích HTML độc lập có kiểm tra.
 ## Nguồn và giấy phép
 
 Nguồn: [tt-a1i/archify tại commit cố định](https://github.com/tt-a1i/archify/tree/a4065941f12be7967436261d9934784e381d423c). Đường dẫn upstream: `archify`. Commit: `a4065941f12be7967436261d9934784e381d423c`.
-Giấy phép Apache-2.0; kèm LICENSE-MIT; xem [LICENSE](../../skills/archify/LICENSE).
+Giấy phép Apache-2.0; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Không sao chép thư mục `examples/`; các đường dẫn ví dụ trong SKILL và references vì vậy không có sẵn.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

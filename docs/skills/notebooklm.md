@@ -12,11 +12,13 @@ Use Gemini Notebook through the notebooklm CLI or its typed Python API for noteb
 
 Nguồn: [teng-lin/notebooklm-py tại commit cố định](https://github.com/teng-lin/notebooklm-py/tree/f72b808af26004b34bf2e350470bdb48450c4535/.).
 Đường dẫn upstream: `.`. Commit: `f72b808af26004b34bf2e350470bdb48450c4535`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/notebooklm/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE MIT từ gốc repository khi thư mục skill không có LICENSE riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

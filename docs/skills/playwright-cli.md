@@ -10,12 +10,13 @@ Tự động hóa thao tác trình duyệt và kiểm thử trang web bằng Pla
 
 ## Nguồn và giấy phép
 
-Nguồn: [microsoft/playwright-cli tại commit cố định](https://github.com/microsoft/playwright-cli/tree/c872a33cec77fa03c28fa7c6d1ad99d15d04ce42). Đường dẫn upstream: `skills/playwright-cli`. Commit: `c872a33cec77fa03c28fa7c6d1ad99d15d04ce42`.
-Giấy phép Apache-2.0; xem [LICENSE](../../skills/playwright-cli/LICENSE).
+Giấy phép Apache-2.0; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE từ gốc repository.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

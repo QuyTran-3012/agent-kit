@@ -4,7 +4,7 @@ Chỉ chạy các lệnh `kit-*` trong bản clone phát triển của chủ kit
 
 ## Thêm và kiểm tra skill
 
-1. Dùng `kit-add` để kiểm nguồn, tên, license, agent và file đi kèm; chọn pack và mô tả khi nào dùng. License cho phép phân phối lại thì lưu bản `skill` kèm license và notice. License thiếu hoặc chưa rõ thì dùng `remote-skill`; nguồn chưa xác minh giữ trạng thái `pending`.
+1. Dùng `kit-add` để kiểm nguồn, tên, license, agent và file đi kèm; chọn pack và mô tả khi nào dùng. Skill của chính kit (không có upstream) lưu dạng `skill`. Skill upstream nên dùng `remote-skill` để kit không giữ bản sao; chỉ lưu bản `skill` kèm license và notice khi cần sửa nội dung hoặc không tải nguyên thư mục được. License thiếu hoặc chưa rõ buộc dùng `remote-skill`; nguồn chưa xác minh giữ trạng thái `pending`.
 2. Chạy `node cli/agent-kit.mjs validate --kit .`, các bài test CLI liên quan, `node scripts/privacy-scan.mjs --all` và gitleaks. Xem lại toàn bộ diff trước khi xin duyệt commit.
 3. Dùng `kit-check` để kiểm nguồn. Chạy `kit-sync` cho ID đã chọn sau khi xem trạng thái và diff. Không tự archive theo lỗi mạng, quyền, giới hạn API hoặc một phản hồi 404.
 

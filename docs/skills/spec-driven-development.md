@@ -10,13 +10,13 @@ Use when starting a project or feature, clarifying requirements, or evolving a s
 
 ## Nguồn và giấy phép
 
-Nguồn: [addyosmani/agent-skills tại commit cố định](https://github.com/addyosmani/agent-skills/tree/8c99fa36d90068c82d547f7c12a9d67a3e95f4ee/skills/spec-driven-development).
-Đường dẫn upstream: `skills/spec-driven-development`. Commit: `8c99fa36d90068c82d547f7c12a9d67a3e95f4ee`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/spec-driven-development/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE MIT từ gốc repository khi thư mục skill không có LICENSE riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

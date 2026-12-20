@@ -10,12 +10,13 @@ Trích xuất bản chép lời hoặc phân tích nội dung và hình ảnh c�
 
 ## Nguồn và giấy phép
 
-Nguồn: [upstream tại commit cố định](https://github.com/coreyhaines31/makerskills/tree/d1ca17e61d017b2c68570e7b5261546efcda88d2/skills/watch-video). Đường dẫn: `skills/watch-video`. Commit: `d1ca17e61d017b2c68570e7b5261546efcda88d2`.
-Giấy phép MIT; toàn văn nằm trong [LICENSE](../../skills/watch-video/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE từ gốc repository.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

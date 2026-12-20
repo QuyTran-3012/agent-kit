@@ -10,11 +10,13 @@ Yêu cầu agent dùng skill `prisma-orm-setup` khi thực hiện công việc t
 
 Nguồn: [prisma/skills tại commit cố định](https://github.com/prisma/skills/tree/8ea289b730c2e89f7ff1f518af128b113d842a92/prisma-orm-setup).
 Đường dẫn upstream: `prisma-orm-setup`. Commit: `8ea289b730c2e89f7ff1f518af128b113d842a92`.
-MIT từ repository prisma/skills. Bản quyền và toàn văn được đặt trong `skills/prisma-orm-setup/LICENSE`.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

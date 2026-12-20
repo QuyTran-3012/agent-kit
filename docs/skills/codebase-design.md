@@ -12,11 +12,13 @@ Use when designing modules, improving interfaces, finding seams, or making code 
 
 Nguồn: [mattpocock/skills tại commit cố định](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/codebase-design).
 Đường dẫn upstream: `skills/engineering/codebase-design`. Commit: `5863806dd4e15c63174bee4e7515a4256792ecfa`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/codebase-design/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE MIT từ gốc repository khi thư mục skill không có LICENSE riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

@@ -8,13 +8,13 @@ Yêu cầu agent dùng skill `headroom` khi thực hiện công việc tương �
 
 ## Nguồn và giấy phép
 
-Nguồn: [headroomlabs-ai/headroom tại commit cố định](https://github.com/headroomlabs-ai/headroom/tree/9cc1fe63bca863fcb161fc87d10f7fc5e677ec72/skills/headroom).
-Đường dẫn upstream: `skills/headroom`. Commit: `9cc1fe63bca863fcb161fc87d10f7fc5e677ec72`.
-Apache-2.0 từ repository headroomlabs-ai/headroom. Bản quyền và toàn văn được đặt trong `skills/headroom/LICENSE`.
+Giấy phép Apache-2.0; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

@@ -10,12 +10,13 @@ Chẩn đoán rò rỉ bộ nhớ JavaScript và Node.js bằng công cụ heap 
 
 ## Nguồn và giấy phép
 
-Nguồn: [ChromeDevTools/chrome-devtools-mcp tại commit cố định](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/ab911a6dd71ed4960c1c679f831c7b5607bc5505). Đường dẫn upstream: `skills/memory-leak-debugging`. Commit: `ab911a6dd71ed4960c1c679f831c7b5607bc5505`.
-Giấy phép Apache-2.0; xem [LICENSE](../../skills/memory-leak-debugging/LICENSE).
+Giấy phép Apache-2.0; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE từ gốc repository.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

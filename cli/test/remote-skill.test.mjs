@@ -54,6 +54,18 @@ test('fetch pins the exact commit and hashes a sorted selected file list', async
   assert.equal(result.hash, reversed.hash);
 });
 
+test('repository license is added, outside links are skipped and source.only filters files', async () => {
+  const entries = [['root/LICENSE', 'MIT text'], ['root/skills/remote/SKILL.md', '---\nname: remote\n---\n'], ['root/skills/remote/extra.md', 'extra'], ['root/other/link', '', '2']];
+  const result = await fetchRemoteSkill({ source, fetch: async () => archive(entries) });
+  assert.deepEqual(result.files.map((file) => file.path), ['LICENSE', 'SKILL.md', 'extra.md']);
+  const own = await fetchRemoteSkill({ source, fetch: async () => archive([...entries, ['root/skills/remote/LICENSE.txt', 'own']]) });
+  assert.deepEqual(own.files.map((file) => file.path), ['LICENSE.txt', 'SKILL.md', 'extra.md']);
+  const only = await fetchRemoteSkill({ source: { ...source, only: ['SKILL.md'] }, fetch: async () => archive(entries) });
+  assert.deepEqual(only.files.map((file) => file.path), ['LICENSE', 'SKILL.md']);
+  await assert.rejects(fetchRemoteSkill({ source: { ...source, only: ['../x'] }, fetch: async () => archive(entries) }), { code: 'source-incomplete' });
+  await assert.rejects(fetchRemoteSkill({ source, fetch: async () => archive([...entries, ['root/skills/remote/link', '', '2']]) }), { code: 'invalid-remote-archive' });
+});
+
 test('unsafe tar paths, links and truncated archives are rejected', async () => {
   for (const entries of [[['root/skills/remote/../escape', 'bad']], [['root/skills/remote/link', '', '2']], [['/absolute', 'bad']]]) {
     await assert.rejects(fetchRemoteSkill({ source, fetch: async () => archive(entries) }), { code: 'invalid-remote-archive' });

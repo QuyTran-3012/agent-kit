@@ -10,13 +10,13 @@ Use for architecture decisions such as service boundaries, database choices, sca
 
 ## Nguồn và giấy phép
 
-Nguồn: [alirezarezvani/claude-skills tại commit cố định](https://github.com/alirezarezvani/claude-skills/tree/f8593c4941210a621a6629ce1da9e07897976d5f/engineering-team/skills/senior-architect).
-Đường dẫn upstream: `engineering-team/skills/senior-architect`. Commit: `f8593c4941210a621a6629ce1da9e07897976d5f`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/senior-architect/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE MIT từ gốc repository khi thư mục skill không có LICENSE riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

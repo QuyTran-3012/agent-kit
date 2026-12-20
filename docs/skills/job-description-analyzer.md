@@ -10,12 +10,13 @@ Phân tích tin tuyển dụng, mức độ phù hợp và khoảng trống tron
 
 ## Nguồn và giấy phép
 
-Nguồn: [upstream tại commit cố định](https://github.com/Paramchoudhary/ResumeSkills/tree/74ae19e7c62b0516d1c298328e5544976c12da5d/skills/job-description-analyzer). Đường dẫn: `skills/job-description-analyzer`. Commit: `74ae19e7c62b0516d1c298328e5544976c12da5d`.
-Giấy phép MIT; toàn văn nằm trong [LICENSE](../../skills/job-description-analyzer/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE từ gốc repository.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

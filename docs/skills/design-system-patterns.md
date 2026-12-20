@@ -8,13 +8,13 @@ Yêu cầu agent dùng skill `design-system-patterns` khi thực hiện công vi
 
 ## Nguồn và giấy phép
 
-Nguồn: [wshobson/agents tại commit cố định](https://github.com/wshobson/agents/tree/42203085cfc5736204bf0f6d436dff7e1da0bf3f/plugins/ui-design/skills/design-system-patterns).
-Đường dẫn upstream: `plugins/ui-design/skills/design-system-patterns`. Commit: `42203085cfc5736204bf0f6d436dff7e1da0bf3f`.
-MIT từ repository wshobson/agents. Bản quyền và toàn văn được đặt trong `skills/design-system-patterns/LICENSE`.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

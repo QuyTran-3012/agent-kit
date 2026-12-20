@@ -10,12 +10,13 @@ Lấy trang web và chuyển sang Markdown qua Chrome CDP.
 
 ## Nguồn và giấy phép
 
-Nguồn: [upstream tại commit cố định](https://github.com/jimliu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-url-to-markdown). Đường dẫn: `skills/baoyu-url-to-markdown`. Commit: `bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c`.
-Giấy phép MIT; toàn văn nằm trong [LICENSE](../../skills/baoyu-url-to-markdown/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE từ gốc repository.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

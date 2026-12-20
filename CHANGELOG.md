@@ -3,7 +3,8 @@
 ## 0.3.0
 
 - Thêm bảo trì catalog: lệnh `kit-add`, `kit-check`, `kit-sync`, `kit-promote`, `kit-release` và các skill `agent-kit-new`, `agent-kit-sync`, `agent-kit-promote`; Action kiểm tra hằng tuần (mặc định tắt, bật bằng `vars.KIT_CHECK_ENABLED`).
-- Thêm loại `remote-skill`: skill không có license được tải đúng commit đã ghim khi cài, kit không giữ bản sao.
+- Thêm loại `remote-skill`: kit không giữ bản sao mà tải skill đúng commit đã ghim khi cài, kèm tệp license của upstream (lấy license ở gốc repo nếu thư mục skill không có). Mọi skill upstream mới của v0.3.0 (37 skill) dùng cách này; chỉ skill của kit và 7 skill đã phát hành hoặc không tải được (`find-skills`, `grilling`, `humanizer`, `prompt-master`, `markitdown`, `graphify`, `chrome-devtools-troubleshooting`) còn là bản chép. `source.only` giới hạn tệp lấy từ repo khi skill nằm ở gốc.
+- Sửa trình giải nén tar của `remote-skill`: bỏ qua symlink ngoài thư mục skill và nâng giới hạn kích thước vì tarball là cả repo.
 - Thêm các pack nội dung: `delegate`, `speckit`, `research`, `architecture`, `engineering`, `backend`, `frontend` (mở rộng), `browser`, `graph`, `video`, `cv`, cùng pack MCP tùy chọn `mcp-deploy`, `mcp-browser`.
 - Thêm công cụ `cli:codex`, `cli:agy`, `cli:specify`, `cli:python`, `cli:notebooklm`, `cli:vercel`, `cli:playwright-cli`, `cli:chrome-devtools`, `cli:graphify`, `cli:ffmpeg`, `cli:yt-dlp`, `cli:bun` và MCP `vercel`, `chrome-devtools`.
 - Validator chấp nhận `name` có dấu nháy trong frontmatter.

@@ -6,7 +6,9 @@ import { hashContent } from './hash.mjs';
 import { resolveInside } from './paths.mjs';
 import { KitError } from './result.mjs';
 
-const maxBytes = 64 * 1024 * 1024;
+// Repository tarballs hold the whole repo, not just the skill, so both caps are generous.
+const maxBytes = 256 * 1024 * 1024;
+const maxExpanded = 768 * 1024 * 1024;
 const invalid = () => new KitError('error', 'invalid-remote-archive', 'Invalid or unsafe remote skill archive');
 const safePath = (path) => typeof path === 'string' && path.length > 0
   && !path.startsWith('/') && !path.includes('\\') && !path.includes('\0')
@@ -16,7 +18,7 @@ export function remoteSourceUrl(source) {
   const repo = typeof source?.repo === 'string' ? source.repo.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, '') : '';
   if (source?.type !== 'upstream' || !/^[a-z\d_.-]+\/[a-z\d_.-]+$/i.test(repo)
       || repo.split('/').some((part) => part === '.' || part === '..')
-      || !safePath(source.path) || !/^[a-f\d]{40}$/i.test(source.commit ?? '')) {
+      || !safePath(source.path) || (source.only !== undefined && (!Array.isArray(source.only) || !source.only.length || !source.only.every(safePath))) || !/^[a-f\d]{40}$/i.test(source.commit ?? '')) {
     throw new KitError('error', 'source-incomplete', 'Remote skills require an upstream repository, safe path and full commit');
   }
   return `https://codeload.github.com/${repo}/tar.gz/${source.commit}`;
@@ -50,10 +52,11 @@ function contentHash(files) {
   return hashContent(files.map(({ path, content }) => `${path}\0${hashContent(content)}`).join('\n'));
 }
 
-function extract(data, sourcePath) {
+function extract(data, sourcePath, only = null) {
   let tar;
-  try { tar = gunzipSync(data, { maxOutputLength: maxBytes }); } catch { throw invalid(); }
-  const files = new Map();
+  try { tar = gunzipSync(data, { maxOutputLength: maxExpanded }); } catch { throw invalid(); }
+  const files = new Map(), rootLicenses = new Map();
+  const licenseName = /^(?:LICENSE|LICENCE|COPYING)(?:[.-][A-Za-z0-9_-]+)*$/i;
   const prefix = sourcePath.split('/').filter((part) => part && part !== '.').join('/');
   let offset = 0, root, pax = {};
   const text = (buf) => buf.toString('utf8').split('\0')[0];
@@ -66,6 +69,8 @@ function extract(data, sourcePath) {
     const header = tar.subarray(offset, offset + 512);
     if (header.every((byte) => byte === 0)) {
       if (offset + 1024 > tar.length || !tar.subarray(offset).every((byte) => byte === 0) || !files.size) throw invalid();
+      // A skill folder without its own license gets the repository-root license.
+      if (prefix) for (const [name, content] of rootLicenses) if (!files.has(name) && ![...files.keys()].some((p) => !p.includes('/') && licenseName.test(p))) files.set(name, content);
       for (const path of files.keys()) {
         const parts = path.split('/');
         for (let i = 1; i < parts.length; i++) if (files.has(parts.slice(0, i).join('/'))) throw invalid();
@@ -106,16 +111,20 @@ function extract(data, sourcePath) {
     }
     path = pax.path ?? path;
     pax = {};
-    if (!safePath(path) || !['', '0', '5'].includes(type)) throw invalid();
+    if (!safePath(path)) throw invalid();
     const parts = path.split('/').filter((part) => part && part !== '.');
     if (!parts.length) throw invalid();
     if (root === undefined) root = parts[0];
     if (parts[0] !== root) throw invalid();
     const relative = parts.slice(1).join('/');
     if (type === '5') continue;
+    if (prefix && licenseName.test(relative) && ['', '0'].includes(type)) rootLicenses.set(relative, Buffer.from(body));
+    // Entries outside the skill folder (symlinks, submodules) are never extracted.
     if (prefix && !relative.startsWith(`${prefix}/`)) continue;
+    if (!['', '0'].includes(type)) throw invalid();
     const selected = prefix ? relative.slice(prefix.length + 1) : relative;
     if (!selected || files.has(selected)) throw invalid();
+    if (only && !only.includes(selected)) continue;
     files.set(selected, Buffer.from(body));
   }
   throw invalid();
@@ -132,7 +141,7 @@ export async function fetchRemoteSkill({ source, fetch = download }) {
     throw new KitError('missing', 'source-unreachable', 'Cannot download the pinned remote skill source');
   }
   if (data.length > maxBytes) throw invalid();
-  return extract(data, source.path);
+  return extract(data, source.path, source.only ?? null);
 }
 
 export function lockedRemoteSkill({ root, item, lock }) {

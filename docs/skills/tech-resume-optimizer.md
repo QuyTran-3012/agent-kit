@@ -10,12 +10,13 @@ Tối ưu hồ sơ cho các vị trí kỹ thuật, quản lý sản phẩm và 
 
 ## Nguồn và giấy phép
 
-Nguồn: [upstream tại commit cố định](https://github.com/Paramchoudhary/ResumeSkills/tree/39e8356b81164ead77da7699ebfae194e7c1187d/skills/tech-resume-optimizer). Đường dẫn: `skills/tech-resume-optimizer`. Commit: `39e8356b81164ead77da7699ebfae194e7c1187d`.
-Giấy phép MIT; toàn văn nằm trong [LICENSE](../../skills/tech-resume-optimizer/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE từ gốc repository.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

@@ -10,12 +10,13 @@ Dùng CLI HyperFrames để tạo dự án, kiểm tra, xem trước và render 
 
 ## Nguồn và giấy phép
 
-Nguồn: [upstream tại commit cố định](https://github.com/heygen-com/hyperframes/tree/cf75dfd7af51ee6c690313874fb7dbe297fda184/skills/hyperframes-cli). Đường dẫn: `skills/hyperframes-cli`. Commit: `cf75dfd7af51ee6c690313874fb7dbe297fda184`.
-Giấy phép Apache-2.0; toàn văn nằm trong [LICENSE](../../skills/hyperframes-cli/LICENSE), được cài cùng skill.
+Giấy phép Apache-2.0; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE từ gốc repository.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

@@ -9,11 +9,13 @@ Yêu cầu agent dùng skill `shadcn` khi thực hiện công việc tương ứ
 ## Nguồn và giấy phép
 
 Nguồn: repository upstream không có giấy phép; bản cài đặt tải nội dung từ commit cố định.
-MIT từ repository shadcn-ui/ui. Bản quyền và toàn văn được đặt trong `skills/shadcn/LICENSE.md`.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

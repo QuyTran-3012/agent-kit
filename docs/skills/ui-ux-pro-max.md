@@ -8,13 +8,13 @@ Yêu cầu agent dùng skill `ui-ux-pro-max` khi thực hiện công việc tư�
 
 ## Nguồn và giấy phép
 
-Nguồn: [nextlevelbuilder/ui-ux-pro-max-skill tại commit cố định](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/4f2dbb67e64969a9a30ab00742f2d55d66ddec2b/.claude/skills/ui-ux-pro-max).
-Đường dẫn upstream: `.claude/skills/ui-ux-pro-max`. Commit: `4f2dbb67e64969a9a30ab00742f2d55d66ddec2b`.
-MIT từ repository nextlevelbuilder/ui-ux-pro-max-skill. Bản quyền và toàn văn được đặt trong `skills/ui-ux-pro-max/LICENSE`.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

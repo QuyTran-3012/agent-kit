@@ -8,13 +8,13 @@ Yêu cầu agent dùng skill `supabase-postgres-best-practices` khi thực hiệ
 
 ## Nguồn và giấy phép
 
-Nguồn: [supabase/agent-skills tại commit cố định](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices).
-Đường dẫn upstream: `skills/supabase-postgres-best-practices`. Commit: `c9be0e931b7930f7d02126d04774d904c381e7d7`.
-MIT từ repository supabase/agent-skills. Bản quyền và toàn văn được đặt trong `skills/supabase-postgres-best-practices/LICENSE`.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

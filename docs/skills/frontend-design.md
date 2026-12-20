@@ -8,13 +8,13 @@ Yêu cầu agent dùng skill `frontend-design` khi thực hiện công việc t�
 
 ## Nguồn và giấy phép
 
-Nguồn: [anthropics/skills tại commit cố định](https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design).
-Đường dẫn upstream: `skills/frontend-design`. Commit: `2c5958ecac7cee2b583967a2c4981d0f4a75c579`.
-Apache-2.0; giấy phép riêng của skill được giữ tại `skills/frontend-design/LICENSE.txt`.
+Giấy phép Apache-2.0; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; chỉ bổ sung tệp giấy phép repository khi thư mục skill chưa có giấy phép riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

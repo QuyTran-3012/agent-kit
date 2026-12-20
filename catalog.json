@@ -909,8 +909,8 @@
       "notices": []
     },
     {
-      "id": "skill:last30days",
-      "kind": "skill",
+      "id": "remote-skill:last30days",
+      "kind": "remote-skill",
       "name": "last30days",
       "when": "Research recent discussion and signals about a topic across web and social sources.",
       "agents": [
@@ -923,25 +923,23 @@
         "type": "upstream",
         "repo": "https://github.com/mvanhorn/last30days-skill",
         "path": "skills/last30days",
-        "commit": "c567827c3d25865fafa6b1ad33a173346da8cdcb",
-        "modified": true,
-        "note": "Two docstring/comment example paths changed to placeholders for the privacy scan."
+        "commit": "c567827c3d25865fafa6b1ad33a173346da8cdcb"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:python"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:notebooklm",
-      "kind": "skill",
+      "id": "remote-skill:notebooklm",
+      "kind": "remote-skill",
       "name": "notebooklm",
       "when": "Operate Gemini Notebook through notebooklm-py for notebook management, grounded chat, research, and artifact workflows.",
       "agents": [
@@ -955,23 +953,26 @@
         "repo": "https://github.com/teng-lin/notebooklm-py",
         "path": ".",
         "commit": "f72b808af26004b34bf2e350470bdb48450c4535",
-        "modified": false
+        "only": [
+          "SKILL.md",
+          "LICENSE"
+        ]
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:notebooklm"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:senior-architect",
-      "kind": "skill",
+      "id": "remote-skill:senior-architect",
+      "kind": "remote-skill",
       "name": "senior-architect",
       "when": "Make system architecture decisions with written rationale, diagrams, and scaling considerations.",
       "agents": [
@@ -984,22 +985,21 @@
         "type": "upstream",
         "repo": "https://github.com/alirezarezvani/claude-skills",
         "path": "engineering-team/skills/senior-architect",
-        "commit": "f8593c4941210a621a6629ce1da9e07897976d5f",
-        "modified": false
+        "commit": "f8593c4941210a621a6629ce1da9e07897976d5f"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:architecture-patterns",
-      "kind": "skill",
+      "id": "remote-skill:architecture-patterns",
+      "kind": "remote-skill",
       "name": "architecture-patterns",
       "when": "Apply Clean, Hexagonal, and Domain-Driven Design patterns to backend architecture.",
       "agents": [
@@ -1012,22 +1012,21 @@
         "type": "upstream",
         "repo": "https://github.com/wshobson/agents",
         "path": "plugins/backend-development/skills/architecture-patterns",
-        "commit": "42203085cfc5736204bf0f6d436dff7e1da0bf3f",
-        "modified": false
+        "commit": "42203085cfc5736204bf0f6d436dff7e1da0bf3f"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:codebase-design",
-      "kind": "skill",
+      "id": "remote-skill:codebase-design",
+      "kind": "remote-skill",
       "name": "codebase-design",
       "when": "Design deep modules with small interfaces and clean seams.",
       "agents": [
@@ -1040,22 +1039,21 @@
         "type": "upstream",
         "repo": "https://github.com/mattpocock/skills",
         "path": "skills/engineering/codebase-design",
-        "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-        "modified": false
+        "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:documentation-and-adrs",
-      "kind": "skill",
+      "id": "remote-skill:documentation-and-adrs",
+      "kind": "remote-skill",
       "name": "documentation-and-adrs",
       "when": "Record architecture decisions and detect documentation drift.",
       "agents": [
@@ -1068,22 +1066,21 @@
         "type": "upstream",
         "repo": "https://github.com/addyosmani/agent-skills",
         "path": "skills/documentation-and-adrs",
-        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
-        "modified": false
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:spec-driven-development",
-      "kind": "skill",
+      "id": "remote-skill:spec-driven-development",
+      "kind": "remote-skill",
       "name": "spec-driven-development",
       "when": "Create structured specifications before coding new or significant changes.",
       "agents": [
@@ -1096,22 +1093,21 @@
         "type": "upstream",
         "repo": "https://github.com/addyosmani/agent-skills",
         "path": "skills/spec-driven-development",
-        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
-        "modified": false
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:incremental-implementation",
-      "kind": "skill",
+      "id": "remote-skill:incremental-implementation",
+      "kind": "remote-skill",
       "name": "incremental-implementation",
       "when": "Deliver changes in thin, verifiable implementation slices.",
       "agents": [
@@ -1124,22 +1120,21 @@
         "type": "upstream",
         "repo": "https://github.com/addyosmani/agent-skills",
         "path": "skills/incremental-implementation",
-        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
-        "modified": false
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:code-review-and-quality",
-      "kind": "skill",
+      "id": "remote-skill:code-review-and-quality",
+      "kind": "remote-skill",
       "name": "code-review-and-quality",
       "when": "Review code across correctness, readability, architecture, security, and performance.",
       "agents": [
@@ -1152,22 +1147,21 @@
         "type": "upstream",
         "repo": "https://github.com/addyosmani/agent-skills",
         "path": "skills/code-review-and-quality",
-        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
-        "modified": false
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:debugging-and-error-recovery",
-      "kind": "skill",
+      "id": "remote-skill:debugging-and-error-recovery",
+      "kind": "remote-skill",
       "name": "debugging-and-error-recovery",
       "when": "Debug failures systematically to identify and fix root causes.",
       "agents": [
@@ -1180,22 +1174,21 @@
         "type": "upstream",
         "repo": "https://github.com/addyosmani/agent-skills",
         "path": "skills/debugging-and-error-recovery",
-        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
-        "modified": false
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:security-and-hardening",
-      "kind": "skill",
+      "id": "remote-skill:security-and-hardening",
+      "kind": "remote-skill",
       "name": "security-and-hardening",
       "when": "Harden applications against vulnerabilities across inputs, identity, data, and dependencies.",
       "agents": [
@@ -1208,22 +1201,21 @@
         "type": "upstream",
         "repo": "https://github.com/addyosmani/agent-skills",
         "path": "skills/security-and-hardening",
-        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
-        "modified": false
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:shipping-and-launch",
-      "kind": "skill",
+      "id": "remote-skill:shipping-and-launch",
+      "kind": "remote-skill",
       "name": "shipping-and-launch",
       "when": "Prepare safe production launches with monitoring and rollback planning.",
       "agents": [
@@ -1236,18 +1228,17 @@
         "type": "upstream",
         "repo": "https://github.com/addyosmani/agent-skills",
         "path": "skills/shipping-and-launch",
-        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
-        "modified": false
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "cli:python",
@@ -1277,7 +1268,11 @@
       "source": {
         "type": "local",
         "modified": false,
-        "note": ""
+        "note": "",
+        "only": [
+          "SKILL.md",
+          "LICENSE"
+        ]
       },
       "status": "active",
       "requires": [],
@@ -1286,8 +1281,8 @@
       "notices": []
     },
     {
-      "id": "skill:api-design-principles",
-      "kind": "skill",
+      "id": "remote-skill:api-design-principles",
+      "kind": "remote-skill",
       "name": "api-design-principles",
       "when": "Design clear, consistent APIs with REST and GraphQL design principles.",
       "agents": [
@@ -1300,22 +1295,21 @@
         "type": "upstream",
         "repo": "https://github.com/wshobson/agents",
         "path": "plugins/backend-development/skills/api-design-principles",
-        "commit": "4bde3168b43c0655c4d00ea2726e631719908a6d",
-        "modified": false
+        "commit": "4bde3168b43c0655c4d00ea2726e631719908a6d"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:design-system-patterns",
-      "kind": "skill",
+      "id": "remote-skill:design-system-patterns",
+      "kind": "remote-skill",
       "name": "design-system-patterns",
       "when": "Design scalable design systems, component architecture, and theming.",
       "agents": [
@@ -1328,22 +1322,21 @@
         "type": "upstream",
         "repo": "https://github.com/wshobson/agents",
         "path": "plugins/ui-design/skills/design-system-patterns",
-        "commit": "42203085cfc5736204bf0f6d436dff7e1da0bf3f",
-        "modified": false
+        "commit": "42203085cfc5736204bf0f6d436dff7e1da0bf3f"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:supabase-postgres-best-practices",
-      "kind": "skill",
+      "id": "remote-skill:supabase-postgres-best-practices",
+      "kind": "remote-skill",
       "name": "supabase-postgres-best-practices",
       "when": "Apply PostgreSQL performance and schema best practices for Supabase.",
       "agents": [
@@ -1356,22 +1349,21 @@
         "type": "upstream",
         "repo": "https://github.com/supabase/agent-skills",
         "path": "skills/supabase-postgres-best-practices",
-        "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
-        "modified": false
+        "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:prisma-client-api",
-      "kind": "skill",
+      "id": "remote-skill:prisma-client-api",
+      "kind": "remote-skill",
       "name": "prisma-client-api",
       "when": "Use the Prisma Client API effectively in application code.",
       "agents": [
@@ -1384,23 +1376,21 @@
         "type": "upstream",
         "repo": "https://github.com/prisma/skills",
         "path": "prisma-client-api",
-        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92",
-        "modified": true,
-        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:prisma-orm-setup",
-      "kind": "skill",
+      "id": "remote-skill:prisma-orm-setup",
+      "kind": "remote-skill",
       "name": "prisma-orm-setup",
       "when": "Set up Prisma ORM in a project.",
       "agents": [
@@ -1413,23 +1403,21 @@
         "type": "upstream",
         "repo": "https://github.com/prisma/skills",
         "path": "prisma-orm-setup",
-        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92",
-        "modified": true,
-        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:prisma-cli",
-      "kind": "skill",
+      "id": "remote-skill:prisma-cli",
+      "kind": "remote-skill",
       "name": "prisma-cli",
       "when": "Use Prisma CLI commands for schema and database workflows.",
       "agents": [
@@ -1442,25 +1430,23 @@
         "type": "upstream",
         "repo": "https://github.com/prisma/skills",
         "path": "prisma-cli",
-        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92",
-        "modified": true,
-        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:node"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:headroom",
-      "kind": "skill",
+      "id": "remote-skill:headroom",
+      "kind": "remote-skill",
       "name": "headroom",
       "when": "Use Headroom to optimize prompts and reduce token usage.",
       "agents": [
@@ -1473,22 +1459,21 @@
         "type": "upstream",
         "repo": "https://github.com/headroomlabs-ai/headroom",
         "path": "skills/headroom",
-        "commit": "9cc1fe63bca863fcb161fc87d10f7fc5e677ec72",
-        "modified": false
+        "commit": "9cc1fe63bca863fcb161fc87d10f7fc5e677ec72"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:ui-ux-pro-max",
-      "kind": "skill",
+      "id": "remote-skill:ui-ux-pro-max",
+      "kind": "remote-skill",
       "name": "ui-ux-pro-max",
       "when": "Create polished UI with design guidance, searchable references, and scripts.",
       "agents": [
@@ -1501,25 +1486,23 @@
         "type": "upstream",
         "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
         "path": ".claude/skills/ui-ux-pro-max",
-        "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
-        "modified": true,
-        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+        "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:python"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:frontend-design",
-      "kind": "skill",
+      "id": "remote-skill:frontend-design",
+      "kind": "remote-skill",
       "name": "frontend-design",
       "when": "Make intentional, distinctive visual design choices when building or reshaping UI.",
       "agents": [
@@ -1532,22 +1515,21 @@
         "type": "upstream",
         "repo": "https://github.com/anthropics/skills",
         "path": "skills/frontend-design",
-        "commit": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
-        "modified": false
+        "commit": "2c5958ecac7cee2b583967a2c4981d0f4a75c579"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "LICENSE.txt"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:shadcn",
-      "kind": "skill",
+      "id": "remote-skill:shadcn",
+      "kind": "remote-skill",
       "name": "shadcn",
       "when": "Build and customize interfaces with shadcn/ui components.",
       "agents": [
@@ -1560,19 +1542,17 @@
         "type": "upstream",
         "repo": "https://github.com/shadcn-ui/ui",
         "path": "skills/shadcn",
-        "commit": "8ab27715521cbd4f87ae6886cd989cbb678f6de7",
-        "modified": true,
-        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+        "commit": "8ab27715521cbd4f87ae6886cd989cbb678f6de7"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "LICENSE.md"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "remote-skill:vercel-react-best-practices",
@@ -1671,11 +1651,10 @@
       "optional": [],
       "provides": [],
       "notices": []
-    }
-,
+    },
     {
-      "id": "skill:playwright-cli",
-      "kind": "skill",
+      "id": "remote-skill:playwright-cli",
+      "kind": "remote-skill",
       "name": "playwright-cli",
       "when": "Automate browser interactions and test web pages with Playwright.",
       "agents": [
@@ -1688,24 +1667,23 @@
         "type": "upstream",
         "repo": "https://github.com/microsoft/playwright-cli",
         "path": "skills/playwright-cli",
-        "commit": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42",
-        "modified": false
+        "commit": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/playwright-cli/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:playwright-cli"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:chrome-devtools-cli",
-      "kind": "skill",
+      "id": "remote-skill:chrome-devtools-cli",
+      "kind": "remote-skill",
       "name": "chrome-devtools-cli",
       "when": "Automate browser tasks through the Chrome DevTools CLI.",
       "agents": [
@@ -1718,20 +1696,19 @@
         "type": "upstream",
         "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
         "path": "skills/chrome-devtools-cli",
-        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
-        "modified": false
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/chrome-devtools-cli/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:chrome-devtools"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "skill:chrome-devtools-troubleshooting",
@@ -1765,8 +1742,8 @@
       "notices": []
     },
     {
-      "id": "skill:a11y-debugging",
-      "kind": "skill",
+      "id": "remote-skill:a11y-debugging",
+      "kind": "remote-skill",
       "name": "a11y-debugging",
       "when": "Debug and audit web accessibility with Chrome DevTools MCP.",
       "agents": [
@@ -1779,24 +1756,23 @@
         "type": "upstream",
         "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
         "path": "skills/a11y-debugging",
-        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
-        "modified": false
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/a11y-debugging/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "mcp:chrome-devtools"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:debug-optimize-lcp",
-      "kind": "skill",
+      "id": "remote-skill:debug-optimize-lcp",
+      "kind": "remote-skill",
       "name": "debug-optimize-lcp",
       "when": "Debug and optimize Largest Contentful Paint using Chrome DevTools MCP.",
       "agents": [
@@ -1809,24 +1785,23 @@
         "type": "upstream",
         "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
         "path": "skills/debug-optimize-lcp",
-        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
-        "modified": false
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/debug-optimize-lcp/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "mcp:chrome-devtools"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:memory-leak-debugging",
-      "kind": "skill",
+      "id": "remote-skill:memory-leak-debugging",
+      "kind": "remote-skill",
       "name": "memory-leak-debugging",
       "when": "Diagnose JavaScript and Node.js memory leaks with Chrome DevTools MCP.",
       "agents": [
@@ -1839,20 +1814,19 @@
         "type": "upstream",
         "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
         "path": "skills/memory-leak-debugging",
-        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
-        "modified": false
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/memory-leak-debugging/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "mcp:chrome-devtools"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "skill:graphify",
@@ -1887,8 +1861,8 @@
       "notices": []
     },
     {
-      "id": "skill:archify",
-      "kind": "skill",
+      "id": "remote-skill:archify",
+      "kind": "remote-skill",
       "name": "archify",
       "when": "Create validated diagrams and one-page explainers as standalone HTML.",
       "agents": [
@@ -1901,23 +1875,18 @@
         "type": "upstream",
         "repo": "https://github.com/tt-a1i/archify",
         "path": "archify",
-        "commit": "a4065941f12be7967436261d9934784e381d423c",
-        "modified": true,
-        "note": "Excluded examples/ from the upstream folder (referenced examples are unavailable); two Windows drive examples in comments replaced with a placeholder."
+        "commit": "a4065941f12be7967436261d9934784e381d423c"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/archify/LICENSE",
-        "skills/archify/LICENSE-MIT"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:node"
       ],
       "optional": [],
       "provides": [],
       "notices": [
-        "See THIRD_PARTY_NOTICES.md for bundled third-party terms."
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
       ]
     },
     {
@@ -1997,11 +1966,10 @@
       "notices": [
         "Requires agent trust and approval. Server package version must be verified before use."
       ]
-    }
-,
+    },
     {
-      "id": "skill:hyperframes",
-      "kind": "skill",
+      "id": "remote-skill:hyperframes",
+      "kind": "remote-skill",
       "name": "hyperframes",
       "when": "Create, edit, animate, or render videos with HyperFrames.",
       "agents": [
@@ -2014,26 +1982,24 @@
         "type": "upstream",
         "repo": "https://github.com/heygen-com/hyperframes",
         "path": "skills/hyperframes",
-        "commit": "cf75dfd7af51ee6c690313874fb7dbe297fda184",
-        "modified": true,
-        "note": "Windows drive letters in test fixtures replaced with a placeholder for the privacy scan."
+        "commit": "cf75dfd7af51ee6c690313874fb7dbe297fda184"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/hyperframes/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:node",
         "cli:ffmpeg"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:hyperframes-cli",
-      "kind": "skill",
+      "id": "remote-skill:hyperframes-cli",
+      "kind": "remote-skill",
       "name": "hyperframes-cli",
       "when": "Use the HyperFrames CLI to scaffold, inspect, preview, and render videos.",
       "agents": [
@@ -2046,25 +2012,24 @@
         "type": "upstream",
         "repo": "https://github.com/heygen-com/hyperframes",
         "path": "skills/hyperframes-cli",
-        "commit": "cf75dfd7af51ee6c690313874fb7dbe297fda184",
-        "modified": false
+        "commit": "cf75dfd7af51ee6c690313874fb7dbe297fda184"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/hyperframes-cli/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:node",
         "cli:ffmpeg"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:watch-video",
-      "kind": "skill",
+      "id": "remote-skill:watch-video",
+      "kind": "remote-skill",
       "name": "watch-video",
       "when": "Extract transcripts and analyze video content.",
       "agents": [
@@ -2077,25 +2042,24 @@
         "type": "upstream",
         "repo": "https://github.com/coreyhaines31/makerskills",
         "path": "skills/watch-video",
-        "commit": "d1ca17e61d017b2c68570e7b5261546efcda88d2",
-        "modified": false
+        "commit": "d1ca17e61d017b2c68570e7b5261546efcda88d2"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/watch-video/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:yt-dlp",
         "cli:ffmpeg"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:baoyu-url-to-markdown",
-      "kind": "skill",
+      "id": "remote-skill:baoyu-url-to-markdown",
+      "kind": "remote-skill",
       "name": "baoyu-url-to-markdown",
       "when": "Fetch a URL and convert it to Markdown.",
       "agents": [
@@ -2108,24 +2072,23 @@
         "type": "upstream",
         "repo": "https://github.com/jimliu/baoyu-skills",
         "path": "skills/baoyu-url-to-markdown",
-        "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
-        "modified": false
+        "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/baoyu-url-to-markdown/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:bun"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:tech-resume-optimizer",
-      "kind": "skill",
+      "id": "remote-skill:tech-resume-optimizer",
+      "kind": "remote-skill",
       "name": "tech-resume-optimizer",
       "when": "Optimize resumes for software engineering, PM, and technical roles.",
       "agents": [
@@ -2138,23 +2101,21 @@
         "type": "upstream",
         "repo": "https://github.com/Paramchoudhary/ResumeSkills",
         "path": "skills/tech-resume-optimizer",
-        "commit": "39e8356b81164ead77da7699ebfae194e7c1187d",
-        "modified": true,
-        "note": "Sample email replaced with an example.com address for the privacy scan."
+        "commit": "39e8356b81164ead77da7699ebfae194e7c1187d"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/tech-resume-optimizer/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:linkedin-profile-optimizer",
-      "kind": "skill",
+      "id": "remote-skill:linkedin-profile-optimizer",
+      "kind": "remote-skill",
       "name": "linkedin-profile-optimizer",
       "when": "Optimize LinkedIn profile for searchability, recruiter visibility, and engagement.",
       "agents": [
@@ -2167,22 +2128,21 @@
         "type": "upstream",
         "repo": "https://github.com/Paramchoudhary/ResumeSkills",
         "path": "skills/linkedin-profile-optimizer",
-        "commit": "39e8356b81164ead77da7699ebfae194e7c1187d",
-        "modified": false
+        "commit": "39e8356b81164ead77da7699ebfae194e7c1187d"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/linkedin-profile-optimizer/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:resume-ats-optimizer",
-      "kind": "skill",
+      "id": "remote-skill:resume-ats-optimizer",
+      "kind": "remote-skill",
       "name": "resume-ats-optimizer",
       "when": "Optimize resumes for Applicant Tracking Systems, check ATS compatibility, and analyze keyword match.",
       "agents": [
@@ -2195,22 +2155,21 @@
         "type": "upstream",
         "repo": "https://github.com/Paramchoudhary/ResumeSkills",
         "path": "skills/resume-ats-optimizer",
-        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
-        "modified": false
+        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/resume-ats-optimizer/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:resume-tailor",
-      "kind": "skill",
+      "id": "remote-skill:resume-tailor",
+      "kind": "remote-skill",
       "name": "resume-tailor",
       "when": "Customize resume for specific job postings while maintaining truthfulness.",
       "agents": [
@@ -2223,22 +2182,21 @@
         "type": "upstream",
         "repo": "https://github.com/Paramchoudhary/ResumeSkills",
         "path": "skills/resume-tailor",
-        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
-        "modified": false
+        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/resume-tailor/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:job-description-analyzer",
-      "kind": "skill",
+      "id": "remote-skill:job-description-analyzer",
+      "kind": "remote-skill",
       "name": "job-description-analyzer",
       "when": "Analyze job postings, calculate match scores, identify gaps, and create application strategy.",
       "agents": [
@@ -2251,18 +2209,17 @@
         "type": "upstream",
         "repo": "https://github.com/Paramchoudhary/ResumeSkills",
         "path": "skills/job-description-analyzer",
-        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
-        "modified": false
+        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/job-description-analyzer/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "remote-skill:remotion-best-practices",

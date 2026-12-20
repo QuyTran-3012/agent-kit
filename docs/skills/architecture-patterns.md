@@ -10,13 +10,13 @@ Use when designing or refactoring backend architecture with Clean, Hexagonal, or
 
 ## Nguồn và giấy phép
 
-Nguồn: [wshobson/agents tại commit cố định](https://github.com/wshobson/agents/tree/42203085cfc5736204bf0f6d436dff7e1da0bf3f/plugins/backend-development/skills/architecture-patterns).
-Đường dẫn upstream: `plugins/backend-development/skills/architecture-patterns`. Commit: `42203085cfc5736204bf0f6d436dff7e1da0bf3f`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/architecture-patterns/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE MIT từ gốc repository khi thư mục skill không có LICENSE riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

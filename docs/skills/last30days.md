@@ -10,14 +10,14 @@ Runs research on a topic from the last 30 days across web and social sources.
 
 ## Nguồn và giấy phép
 
-Nguồn: [mvanhorn/last30days-skill tại commit cố định](https://github.com/mvanhorn/last30days-skill/tree/c567827c3d25865fafa6b1ad33a173346da8cdcb/skills/last30days).
-Đường dẫn upstream: `skills/last30days`. Commit: `c567827c3d25865fafa6b1ad33a173346da8cdcb`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/last30days/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE MIT từ gốc repository khi thư mục skill không có LICENSE riêng.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
 
 ## Lưu ý
 
-Needs Python 3.12 or newer. The first run opens a setup wizard; browser cookies are read only with the user’s agreement. The agents/ directory and demo assets were dropped.
+## Lưu ý
+
+Needs Python 3.12 or newer. The first run opens a setup wizard; browser cookies are read only with the user’s agreement.
