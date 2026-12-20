@@ -13,6 +13,7 @@ import { readLocal, writeLocal } from '../local-state.mjs';
 import { LOCK_PATH, readLock } from '../lock.mjs';
 import { kitHome, resolveInside } from '../paths.mjs';
 import { computePlanId, entryKey, planEntries } from '../planner.mjs';
+import { prefetchRemoteSkills } from '../remote-skill.mjs';
 import { KitError, makeResult } from '../result.mjs';
 import { buildTarget } from '../target.mjs';
 
@@ -23,7 +24,7 @@ function read(root, path) {
   }
 }
 
-export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun = false, planId }) {
+export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun = false, planId, fetch }) {
   const result = makeResult('restore', { dryRun });
   try {
     if (!dryRun) {
@@ -62,10 +63,17 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun
     } else result.warnings.push(...kit.warnings);
 
     const catalog = kit ? loadCatalog(kit) : null;
+    if (catalog) for (const [id, item] of catalog.items) {
+      const locked = lock.items[id];
+      if (item.kind === 'remote-skill' && locked?.appliedCommit) {
+        catalog.items.set(id, { ...item, source: { ...locked.source, commit: locked.appliedCommit } });
+      }
+    }
     const diagnostics = inspectAgentPlugins({ cwd, env, catalog, lock, offline: Boolean(opts.offline) });
     result.agents = diagnostics.agents;
     result.todo.push(...diagnostics.todo);
-    const available = kit ? new Map(buildTarget({ kit, catalog, selection: lock.selection, root: cwd })
+    const remoteSkills = kit ? await prefetchRemoteSkills({ root: cwd, kit, catalog, selection: lock.selection, lock, fetch, offline: Boolean(opts.offline) }) : new Map();
+    const available = kit ? new Map(buildTarget({ kit, catalog, selection: lock.selection, root: cwd, allowArchived: true, remoteSkills })
       .entries.map((entry) => [entryKey(entry), entry])) : new Map();
     // Restrict targets to the lock, including its applied hashes and ownership.
     const target = lock.entries.map((entry) => {
@@ -115,8 +123,8 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun
       result.warnings.push(...applyPlan({ root: cwd, actions: writes, lockNext: lock, env }).warnings);
     }
 
-    const names = Object.keys(lock.items).filter((id) => id.startsWith('skill:') && lock.items[id].manager === 'kit'
-      && existsSync(resolveInside(cwd, `.claude/skills/${id.slice(6)}`))).map((id) => id.slice(6));
+    const names = Object.keys(lock.items).filter((id) => (id.startsWith('skill:') && lock.items[id].manager === 'kit' || id.startsWith('remote-skill:'))
+      && existsSync(resolveInside(cwd, `.claude/skills/${id.slice(id.indexOf(':') + 1)}`))).map((id) => id.slice(id.indexOf(':') + 1));
     const links = ensureAgentsSkills(cwd, names, { dryRun });
     if (links.todo) result.todo.push(links.todo);
     result.warnings.push(...(links.warnings ?? []));

@@ -9,6 +9,7 @@ import { hashContent } from './hash.mjs';
 import { LOCK_PATH, readLock, renderLock } from './lock.mjs';
 import { resolveInside } from './paths.mjs';
 import { computePlanId, planEntries } from './planner.mjs';
+import { prefetchRemoteSkills } from './remote-skill.mjs';
 import { KitError, makeResult } from './result.mjs';
 import { buildTarget } from './target.mjs';
 
@@ -19,7 +20,7 @@ function read(root, path) {
   }
 }
 
-export function planChange({ root, kit, selection, mode = 'init', repair = new Set(), allowArchived = false, only = null }) {
+function targetContext({ root, kit, selection, mode = 'init' }) {
   const previous = readLock(root);
   const catalog = loadCatalog(kit);
   const retained = new Set(), updateWarnings = [];
@@ -45,7 +46,18 @@ export function planChange({ root, kit, selection, mode = 'init', repair = new S
       updateWarnings.push('New IDs deferred until missing items are resolved');
     }
   }
-  const target = buildTarget({ kit, catalog, selection: targetSelection, root, allowArchived });
+  return { previous, catalog, retained, updateWarnings, targetSelection };
+}
+
+export async function prepareChange(options) {
+  const { previous, catalog, targetSelection } = targetContext(options);
+  const remoteSkills = await prefetchRemoteSkills({ root: options.root, kit: options.kit, catalog, selection: targetSelection, lock: previous, fetch: options.fetch, allowArchived: options.allowArchived });
+  return planChange({ ...options, remoteSkills });
+}
+
+export function planChange({ root, kit, selection, mode = 'init', repair = new Set(), allowArchived = false, only = null, remoteSkills = new Map() }) {
+  const { previous, catalog, retained, updateWarnings, targetSelection } = targetContext({ root, kit, selection, mode });
+  const target = buildTarget({ kit, catalog, selection: targetSelection, root, allowArchived, remoteSkills });
   if (mode === 'update' && retained.size) {
     for (const id of retained) if (previous.items[id]) target.items[id] = previous.items[id];
     // Keep the router describing retained IDs until their replacement is explicitly resolved.
@@ -90,16 +102,21 @@ export function planChange({ root, kit, selection, mode = 'init', repair = new S
     if (previous.items[id] && actions.some((action) => action.entry.id === id
         && (['conflict', 'missing'].includes(action.op) || (action.op === 'keep' && action.reason !== 'target-matches')))) {
       item.appliedVersion = previous.items[id].appliedVersion;
+      if (item.kind === 'remote-skill') {
+        item.appliedCommit = previous.items[id].appliedCommit;
+        item.contentHash = previous.items[id].contentHash;
+        item.source = previous.items[id].source;
+      }
     }
   }
   const lockNext = { schemaVersion: 1, kit: { version: kit.version, tag: kit.tag, sha: kit.sha }, selection, items: target.items, entries };
   const planId = computePlanId({ kitSha: kit.sha, selection, lockRaw: read(root, LOCK_PATH), actions });
-  return { actions, planId, lockNext, updateWarnings, todo: [], root, kit, selection, mode, repair, allowArchived, only };
+  return { actions, planId, lockNext, updateWarnings, todo: [], root, kit, selection, mode, repair, allowArchived, only, remoteSkills };
 }
 
 export function executeChange({ root, plan, dryRun = false, planId, env = process.env }) {
   if (!dryRun) recoverIfNeeded(root);
-  const fresh = planChange({ root, kit: plan.kit, selection: plan.selection, mode: plan.mode, repair: plan.repair, allowArchived: plan.allowArchived, only: plan.only });
+  const fresh = planChange({ root, kit: plan.kit, selection: plan.selection, mode: plan.mode, repair: plan.repair, allowArchived: plan.allowArchived, only: plan.only, remoteSkills: plan.remoteSkills });
   if (fresh.planId !== (planId ?? plan.planId)) throw new KitError('conflict', 'plan-changed', 'Project changed since planning');
   const result = makeResult(plan.mode ?? 'init', { dryRun });
   result.planId = fresh.planId;
@@ -115,8 +132,8 @@ export function executeChange({ root, plan, dryRun = false, planId, env = proces
   if (!dryRun && (result.changes.length || hashContent(read(root, LOCK_PATH) ?? '') !== hashContent(renderLock(fresh.lockNext)))) {
     result.warnings.push(...applyPlan({ root, actions: fresh.actions, lockNext: fresh.lockNext, env }).warnings);
   }
-  const names = Object.keys(fresh.lockNext.items).filter((id) => id.startsWith('skill:') && fresh.lockNext.items[id].manager === 'kit'
-    && !fresh.actions.some((a) => a.entry.id === id && ['conflict', 'missing'].includes(a.op))).map((id) => id.slice(6));
+  const names = Object.keys(fresh.lockNext.items).filter((id) => (id.startsWith('skill:') && fresh.lockNext.items[id].manager === 'kit' || id.startsWith('remote-skill:'))
+    && !fresh.actions.some((a) => a.entry.id === id && ['conflict', 'missing'].includes(a.op))).map((id) => id.slice(id.indexOf(':') + 1));
   const links = ensureAgentsSkills(root, names, { dryRun });
   if (links.todo) result.todo.push(links.todo);
   if (links.warnings) result.warnings.push(...links.warnings);

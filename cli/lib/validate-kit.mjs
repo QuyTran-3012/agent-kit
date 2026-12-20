@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
+import { resolveInside } from './paths.mjs';
 import { readKitJson } from './catalog.mjs';
+import { remoteSourceUrl } from './remote-skill.mjs';
 
 const licenses = new Set(['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', '0BSD', 'CC-BY-4.0']);
 const agents = new Set(['claude', 'codex', 'antigravity']);
@@ -35,7 +38,13 @@ export function validateKit(kit) {
         if (!kit.read(path)) issue('license-missing', `Missing license file: ${path}`, { id, path });
       }
     }
-    if (kind === 'skill' && distributed) {
+    if (kind === 'remote-skill') {
+      try { remoteSourceUrl(item.source); } catch { issue('source-incomplete', `Incomplete remote source for ${id}`, { id }); }
+      if (typeof item.license !== 'string' || !item.license.trim()) issue('license-missing', `Missing remote license: ${id}`, { id });
+      const path = `skills/${name}/`;
+      if (kit.list(path).length || (kit.sha === null && kit.home && existsSync(resolveInside(kit.home, path)))) issue('remote-skill-content', `Remote skill must not be copied into the kit: ${id}`, { id, path });
+    }
+    if ((kind === 'skill' && distributed) || kind === 'remote-skill') {
       const path = `docs/skills/${name}.md`;
       if (!kit.read(path)) issue('docs-missing', `Missing documentation: ${path}`, { id, path });
     }

@@ -8,9 +8,10 @@ import { suggestPacks } from '../detect.mjs';
 import { openKit } from '../kit-source.mjs';
 import { readLock } from '../lock.mjs';
 import { kitHome } from '../paths.mjs';
+import { prefetchRemoteSkills } from '../remote-skill.mjs';
 import { KitError, makeResult } from '../result.mjs';
 
-export async function run({ cwd, env = process.env, opts = {}, args = [], json = false, dryRun = false, planId }) {
+export async function run({ cwd, env = process.env, opts = {}, args = [], json = false, dryRun = false, planId, fetch }) {
   try {
     if (!dryRun) recoverIfNeeded(cwd);
     if (opts.from !== undefined && opts.packs !== undefined) {
@@ -63,7 +64,8 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], json =
     if (lock && (JSON.stringify(selection.packs) !== JSON.stringify([...lock.selection.packs].sort()) || (imported && JSON.stringify(selection.ids) !== JSON.stringify([...lock.selection.ids].sort())))) {
       throw new KitError('missing', 'use-add-remove', 'Use add/remove to change the locked selection');
     }
-    const plan = planChange({ root: cwd, kit, selection: lock?.selection ?? selection, mode: 'init' });
+    const remoteSkills = await prefetchRemoteSkills({ root: cwd, kit, catalog, selection: lock?.selection ?? selection, lock, fetch });
+    const plan = planChange({ root: cwd, kit, selection: lock?.selection ?? selection, mode: 'init', remoteSkills });
     return executeChange({ root: cwd, plan, dryRun, planId, env });
   } catch (error) {
     if (!(error instanceof KitError)) throw error;

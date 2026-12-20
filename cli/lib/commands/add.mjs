@@ -5,9 +5,10 @@ import { planChange, executeChange } from '../change.mjs';
 import { openKit } from '../kit-source.mjs';
 import { readLock } from '../lock.mjs';
 import { kitHome, resolveInside } from '../paths.mjs';
+import { prefetchRemoteSkills } from '../remote-skill.mjs';
 import { KitError, makeResult } from '../result.mjs';
 
-const unsupported = new Set(['plugin', 'global-skill', 'remote-skill', 'platform']);
+const unsupported = new Set(['plugin', 'global-skill', 'platform']);
 
 export function context({ cwd, env, dryRun }) {
   if (!dryRun) recoverIfNeeded(cwd);
@@ -44,8 +45,8 @@ export function retainedFiles(root, plan, removed) {
     if (removed.has(action.entry.id) && (action.op === 'keep' || (action.op === 'noop' && action.reason === 'not-kit-owned')) && action.currentHash !== null) warnings.add(`${action.entry.path}: kept modified file`);
   }
   for (const id of removed) {
-    if (!id.startsWith('skill:')) continue;
-    const prefix = `.claude/skills/${id.slice(6)}`;
+    if (!id.startsWith('skill:') && !id.startsWith('remote-skill:')) continue;
+    const prefix = `.claude/skills/${id.slice(id.indexOf(':') + 1)}`;
     const known = new Set(plan.actions.filter((a) => a.entry.id === id).map((a) => a.entry.path));
     function visit(path) {
       let entries;
@@ -64,7 +65,7 @@ export function retainedFiles(root, plan, removed) {
   return [...warnings].sort();
 }
 
-export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun = false, planId }) {
+export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun = false, planId, fetch }) {
   try {
     const { lock, kit, catalog } = context({ cwd, env, dryRun });
     if (!args.length) throw new KitError('missing', 'selection-required', 'Choose at least one pack or ID');
@@ -80,7 +81,8 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun
       if (!lock.items[id] && unsupported.has(item.kind)) throw new KitError('missing', 'unsupported-kind', `${item.kind} is available in v0.2.0/v0.3.0`);
       if (!lock.items[id] && item.status === 'archived' && !opts['allow-archived']) throw new KitError('missing', 'item-archived', `Item is archived: ${id}`);
     }
-    const plan = planChange({ root: cwd, kit, selection, mode: 'add', allowArchived: Boolean(opts['allow-archived']) || [...selected].some(([id, value]) => lock.items[id] && value.item.status === 'archived') });
+    const remoteSkills = await prefetchRemoteSkills({ root: cwd, kit, catalog, selection, lock, fetch });
+    const plan = planChange({ root: cwd, kit, selection, remoteSkills, mode: 'add', allowArchived: Boolean(opts['allow-archived']) || [...selected].some(([id, value]) => lock.items[id] && value.item.status === 'archived') });
     return finish({ cwd, env, dryRun, planId, plan, catalog, added: new Set([...selected].filter(([id, value]) => !lock.items[id] || value.reasons.some((reason) => !lock.items[id].reasons.includes(reason))).map(([id]) => id)) });
   } catch (error) { return failure('add', dryRun, error); }
 }

@@ -5,10 +5,12 @@ import { elementKey } from './elements.mjs';
 import { hashContent } from './hash.mjs';
 import { stableStringify } from './json-file.mjs';
 import { renderPath } from './render-path.mjs';
+import { readLock } from './lock.mjs';
+import { lockedRemoteSkill } from './remote-skill.mjs';
 import { renderRouter } from './router.mjs';
 import { KitError } from './result.mjs';
 
-export function buildTarget({ kit, catalog, selection, root, allowArchived = false }) {
+export function buildTarget({ kit, catalog, selection, root, allowArchived = false, remoteSkills = new Map() }) {
   const entries = [], items = {};
   const read = (path) => {
     const content = kit.read(path);
@@ -56,6 +58,17 @@ export function buildTarget({ kit, catalog, selection, root, allowArchived = fal
           if (server.url && agent === 'claude') value.type = 'http';
           element(id, agent === 'claude' ? '.mcp.json' : '.agents/mcp_config.json', { format: 'jsonkey', pointer: '/mcpServers', key: name, value });
         }
+      }
+      continue;
+    }
+    if (item.kind === 'remote-skill') {
+      const remote = remoteSkills.get(id) ?? lockedRemoteSkill({ root, item, lock: readLock(root) });
+      if (!remote) throw new KitError('missing', 'source-unreachable', `Remote skill content must be prefetched: ${id}`);
+      names.push(item.name);
+      items[id].appliedCommit = item.source.commit;
+      items[id].contentHash = remote.hash;
+      for (const { path, content } of remote.files) {
+        entries.push({ id, type: 'file', path: `.claude/skills/${item.name}/${path}`, content, hash: hashContent(content) });
       }
       continue;
     }

@@ -16,15 +16,15 @@ export function listRows({ root, catalog, lock, detected }) {
     const conflicts = entries.filter((entry) => entry.conflict).map((entry) => entry.path).sort();
     const matching = detected.filter((d) => d.name === item.name);
     let status;
-    if (item.kind !== 'skill' && item.kind !== 'cli') status = 'unsupported';
+    if (!['skill', 'remote-skill', 'cli'].includes(item.kind)) status = 'unsupported';
     else if (locked[id]) status = entries.some((entry) => entry.conflict || entry.type !== 'file' || hashFile(resolveInside(root, entry.path)) !== entry.hash) ? 'modified' : 'installed';
-    else if (item.kind === 'skill' && matching.some((d) => d.scope === 'user')) status = 'global';
+    else if (['skill', 'remote-skill'].includes(item.kind) && matching.some((d) => d.scope === 'user')) status = 'global';
     else status = 'not-installed';
     rows.push({ id, kind: item.kind, name: item.name, when: item.when ?? '', license: item.license ?? '',
       packs: [...catalog.packs].filter(([, pack]) => pack.items.includes(id)).map(([name]) => name).sort(), status,
       reasons: [...(locked[id]?.reasons ?? [])].sort(), agents: [...(item.agents ?? [])], conflicts });
   }
-  const lockedNames = new Set(Object.keys(locked).filter((id) => id.startsWith('skill:')).map((id) => id.slice(6)));
+  const lockedNames = new Set(Object.keys(locked).filter((id) => ['skill', 'remote-skill'].includes(locked[id].kind)).map((id) => id.slice(id.indexOf(':') + 1)));
   for (const item of detected.filter((d) => d.agent === 'claude' && d.scope === 'project' && d.name && !lockedNames.has(d.name))) {
     rows.push({ id: `local:${item.name}`, kind: 'skill', name: item.name, when: '', license: '', packs: [], status: 'local', reasons: [], agents: ['claude'], conflicts: [] });
   }
