@@ -38,6 +38,30 @@
       "items": [
         "plugin:vercel"
       ]
+    },
+    "delegate": {
+      "description": "Delegate coding tasks to Codex or Antigravity and review their results.",
+      "items": [
+        "skill:agy-delegate",
+        "skill:codex-delegate",
+        "cli:codex",
+        "cli:agy"
+      ]
+    },
+    "speckit": {
+      "description": "Spec-kit feature specification and implementation workflow.",
+      "items": [
+        "skill:speckit-analyze",
+        "skill:speckit-checklist",
+        "skill:speckit-clarify",
+        "skill:speckit-constitution",
+        "skill:speckit-converge",
+        "skill:speckit-implement",
+        "skill:speckit-plan",
+        "skill:speckit-specify",
+        "skill:speckit-tasks",
+        "cli:specify"
+      ]
     }
   }
 }

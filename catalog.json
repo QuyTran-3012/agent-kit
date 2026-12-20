@@ -444,7 +444,9 @@
       "kind": "plugin",
       "name": "ponytail",
       "when": "Use to encourage the laziest solution that works, following YAGNI and preferring the standard library.",
-      "agents": ["claude"],
+      "agents": [
+        "claude"
+      ],
       "manager": "plugin",
       "source": {
         "type": "marketplace",
@@ -471,7 +473,9 @@
       "kind": "plugin",
       "name": "claude-code-setup",
       "when": "Use to analyze a codebase and recommend Claude Code automations, including hooks, skills, MCP servers and subagents.",
-      "agents": ["claude"],
+      "agents": [
+        "claude"
+      ],
       "manager": "plugin",
       "source": {
         "type": "marketplace",
@@ -517,6 +521,388 @@
           "command": "claude plugin install vercel@claude-plugins-official --scope project"
         }
       },
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:agy-delegate",
+      "kind": "skill",
+      "name": "agy-delegate",
+      "when": "Delegate a coding task to Google Antigravity when the user asks.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": "Original skill by the kit owner."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:node",
+        "cli:agy"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:codex-delegate",
+      "kind": "skill",
+      "name": "codex-delegate",
+      "when": "Delegate a coding task to OpenAI Codex when the user asks.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": "Original skill by the kit owner."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:node",
+        "cli:codex"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:speckit-analyze",
+      "kind": "skill",
+      "name": "speckit-analyze",
+      "when": "Check consistency across feature artifacts.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/analyze.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-checklist",
+      "kind": "skill",
+      "name": "speckit-checklist",
+      "when": "Create a requirement-quality checklist for a feature specification.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/checklist.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-clarify",
+      "kind": "skill",
+      "name": "speckit-clarify",
+      "when": "Resolve ambiguities in a feature specification.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/clarify.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-constitution",
+      "kind": "skill",
+      "name": "speckit-constitution",
+      "when": "Define or update project principles.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/constitution.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-converge",
+      "kind": "skill",
+      "name": "speckit-converge",
+      "when": "Reconcile drift across the specification, plan, and tasks.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/converge.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-implement",
+      "kind": "skill",
+      "name": "speckit-implement",
+      "when": "Execute the planned feature tasks.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/implement.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-plan",
+      "kind": "skill",
+      "name": "speckit-plan",
+      "when": "Design the implementation plan for a feature.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/plan.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-specify",
+      "kind": "skill",
+      "name": "speckit-specify",
+      "when": "Write a feature specification from a request.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/specify.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "skill:speckit-tasks",
+      "kind": "skill",
+      "name": "speckit-tasks",
+      "when": "Break an implementation plan into actionable tasks.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "specify",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/github/spec-kit",
+        "path": "templates/commands/tasks.md",
+        "commit": "980b3d027f4bd7958c35f97f618d854b41320e3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [
+        "cli:specify"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Written by specify init (spec-kit v1.4.3) after the user approves; not copied by agent-kit."
+      ]
+    },
+    {
+      "id": "cli:codex",
+      "kind": "cli",
+      "name": "codex",
+      "when": "Runs delegated coding tasks with OpenAI Codex CLI.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:agy",
+      "kind": "cli",
+      "name": "agy",
+      "when": "Runs delegated coding tasks with Google Antigravity CLI.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:specify",
+      "kind": "cli",
+      "name": "specify",
+      "when": "Installs spec-kit generated feature workflow skills.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
       "requires": [],
       "optional": [],
       "provides": [],

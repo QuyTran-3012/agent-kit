@@ -126,6 +126,69 @@
         "win32": "https://github.com/microsoft/markitdown",
         "darwin": "https://github.com/microsoft/markitdown"
       }
+    },
+    "cli:codex": {
+      "check": {
+        "cmd": "codex",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "0.100"
+      },
+      "install": {
+        "linux": "npm install -g @openai/codex",
+        "win32": "npm install -g @openai/codex",
+        "darwin": "npm install -g @openai/codex"
+      },
+      "docs": "https://github.com/openai/codex",
+      "source": {
+        "linux": "https://github.com/openai/codex",
+        "win32": "https://github.com/openai/codex",
+        "darwin": "https://github.com/openai/codex"
+      }
+    },
+    "cli:agy": {
+      "check": {
+        "cmd": "agy",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "1.0"
+      },
+      "install": {
+        "linux": "https://antigravity.google",
+        "win32": "https://antigravity.google",
+        "darwin": "https://antigravity.google"
+      },
+      "docs": "https://antigravity.google",
+      "source": {
+        "linux": "https://antigravity.google",
+        "win32": "https://antigravity.google",
+        "darwin": "https://antigravity.google"
+      }
+    },
+    "cli:specify": {
+      "check": {
+        "cmd": "specify",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "1.4.3"
+      },
+      "install": {
+        "linux": "uv tool install specify-cli==1.4.3",
+        "win32": "uv tool install specify-cli==1.4.3",
+        "darwin": "uv tool install specify-cli==1.4.3"
+      },
+      "docs": "https://github.com/github/spec-kit",
+      "source": {
+        "linux": "https://github.com/github/spec-kit",
+        "win32": "https://github.com/github/spec-kit",
+        "darwin": "https://github.com/github/spec-kit"
+      }
     }
   }
 }
