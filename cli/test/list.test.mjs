@@ -15,6 +15,6 @@ test('list marks installed, modified, global, local, not-installed, unsupported'
   items.set('plugin:alpha', { id: 'plugin:alpha', kind: 'plugin', name: 'alpha', status: 'active', agents: [] });
   const lock = { items: { 'skill:alpha': { kind: 'skill', reasons: ['direct'] }, 'skill:beta': { kind: 'skill', reasons: [] } }, entries: ['alpha', 'beta'].map((name) => ({ id: `skill:${name}`, type: 'file', path: `.claude/skills/${name}/SKILL.md`, hash: hashContent(name), owner: 'kit' })) };
   const rows = listRows({ root, catalog: { items, packs: new Map() }, lock, detected: detectSkills({ root, home }) });
-  assert.deepEqual(Object.fromEntries(rows.map(({ id, status }) => [id, status])), { 'skill:alpha': 'installed', 'skill:beta': 'modified', 'skill:delta': 'global', 'skill:epsilon': 'not-installed', 'plugin:alpha': 'unsupported', 'local:mine': 'local' });
+  assert.deepEqual(Object.fromEntries(rows.map(({ id, status }) => [id, status])), { 'skill:alpha': 'installed', 'skill:beta': 'modified', 'skill:delta': 'global', 'skill:epsilon': 'not-installed', 'plugin:alpha': 'plugin', 'local:mine': 'local' });
 });
 

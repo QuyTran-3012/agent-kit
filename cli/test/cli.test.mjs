@@ -18,14 +18,6 @@ test('unknown command exits 2 with status missing', async () => {
   assert.equal(r.json.error.code, 'unknown-command');
 });
 
-test('later-version commands say when they arrive', async () => {
-  for (const command of ['ui']) {
-    const r = await run([command, '--json']);
-    assert.equal(r.code, 2);
-    assert.match(r.json.error.message, /v0\.4\.0/);
-  }
-});
-
 test('exitCodeFor maps statuses', () => {
   assert.deepEqual(['ok', 'error', 'missing', 'conflict'].map(exitCodeFor), [0, 1, 2, 3]);
 });
