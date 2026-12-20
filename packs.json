@@ -132,7 +132,7 @@
     "graph": {
       "description": "Knowledge graphs and architecture diagrams.",
       "items": [
-        "skill:graphify",
+        "remote-skill:graphify",
         "remote-skill:archify",
         "cli:graphify",
         "cli:node"
