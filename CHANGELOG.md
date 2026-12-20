@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3
+
+- UI: "Cập nhật kit" tải tag mới trước khi xem trước, nên thấy bản mới nhất.
+- UI: Thêm/Gỡ, xem trước và Áp dụng nằm trong panel Details; lỗi cũng hiện trong panel.
+- UI: mục chỉ do một gói cung cấp không còn nút Gỡ lỗi: gói `core` hiện "Bắt buộc", gói khác có nút "Gỡ gói".
+- Thanh lọc bên trái dính cùng mép với thanh tìm kiếm khi cuộn.
+
 ## 0.4.2
 
 - Sửa số phiên bản: tag v0.4.1 được tạo khi `VERSION` còn ghi 0.4.0 nên `update` từ chối ("VERSION does not match the target tag"). Dùng v0.4.2.

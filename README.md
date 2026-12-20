@@ -9,22 +9,22 @@
 
 ## Install
 
-Install the v0.4.2 release on Bash. The installer clones the tag into `~/.agent-kit`, verifies `VERSION`, and creates a user shim:
+Install the v0.4.3 release on Bash. The installer clones the tag into `~/.agent-kit`, verifies `VERSION`, and creates a user shim:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/QuyTran-3012/agent-kit/v0.4.2/install.sh | bash -s -- --version v0.4.2
+curl -fsSL https://raw.githubusercontent.com/QuyTran-3012/agent-kit/v0.4.3/install.sh | bash -s -- --version v0.4.3
 ```
 
 Or clone the release and run its installer:
 
 ```bash
-git clone --branch v0.4.2 https://github.com/QuyTran-3012/agent-kit.git "$HOME/.agent-kit" && bash "$HOME/.agent-kit/install.sh"
+git clone --branch v0.4.3 https://github.com/QuyTran-3012/agent-kit.git "$HOME/.agent-kit" && bash "$HOME/.agent-kit/install.sh"
 ```
 
 On PowerShell, clone the tag and run the installer to create `~/.local/bin/agent-kit.cmd`:
 
 ```powershell
-git clone --branch v0.4.2 https://github.com/QuyTran-3012/agent-kit.git "$HOME/.agent-kit"
+git clone --branch v0.4.3 https://github.com/QuyTran-3012/agent-kit.git "$HOME/.agent-kit"
 if ($LASTEXITCODE -eq 0) { & "$HOME/.agent-kit/install.ps1" }
 ```
 
