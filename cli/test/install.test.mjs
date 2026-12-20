@@ -2,6 +2,7 @@ import { execFile, spawn } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile, lstat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -109,6 +110,6 @@ ps('install.ps1 clones and writes agent-kit.cmd', async (t) => {
   const home = path.join(root, 'home');
   await mkdir(home);
   const env = { ...process.env, USERPROFILE: home, HOME: home, AGENT_KIT_REPO_URL: kit, GIT_CONFIG_GLOBAL: await emptyGitConfig(root) };
-  await command('pwsh', ['-NoProfile', '-File', new URL('../../install.ps1', import.meta.url).pathname, '-Version', 'v0.1.0'], { env });
+  await command('pwsh', ['-NoProfile', '-File', fileURLToPath(new URL('../../install.ps1', import.meta.url)), '-Version', 'v0.1.0'], { env });
   assert.match(await readFile(path.join(home, '.local', 'bin', 'agent-kit.cmd'), 'utf8'), /agent-kit\.mjs/);
 });

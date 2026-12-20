@@ -34,7 +34,7 @@ export function resolveTarget(home, version) {
 
 export function fetchTags(home, { remote = 'origin' } = {}) {
   let url;
-  try { url = git(home, 'remote', 'get-url', remote); } catch {
+  try { url = git(home, 'config', '--get', `remote.${remote}.url`); } catch {
     throw new KitError('missing', 'fetch-failed', 'Unable to fetch tags', { reason: 'offline' });
   }
   if (!/^https:\/\//i.test(url)) throw new KitError('missing', 'https-required', 'The kit remote must use HTTPS');

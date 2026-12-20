@@ -12,8 +12,8 @@ function git(root, ...args) {
 export function inspectGitHooks(root) {
   const top = git(root, 'rev-parse', '--show-toplevel');
   if (top.status !== 0) return { state: 'no-git', gitRoot: null, current: null, reasons: [] };
-  const gitRoot = realpathSync(top.stdout.trim());
-  if (gitRoot !== realpathSync(root)) return { state: 'not-root', gitRoot, current: null, reasons: [] };
+  const gitRoot = realpathSync.native(top.stdout.trim());
+  if (gitRoot !== realpathSync.native(root)) return { state: 'not-root', gitRoot, current: null, reasons: [] };
 
   const config = git(root, 'config', '--get', 'core.hooksPath');
   if (config.status !== 0 && config.status !== 1) throw new Error('Unable to read Git hooks configuration');
