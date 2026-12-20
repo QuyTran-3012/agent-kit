@@ -45,7 +45,7 @@ export default function Screen({ project }) {
   const rowAction = (item, close) => { const a = action(item.status); return a && html`<button type="button" class=${'btn btn-sm ' + (a === 'add' ? 'btn-primary' : '')} disabled=${busy} onClick=${() => { if (close) setDetail(null); plan([item.id]); }}>${a === 'add' ? '+ Thêm' : 'Gỡ'}</button>`; };
   const badge = (item) => html`<span class=${'badge ' + (item.status === 'installed' ? 'badge-ok' : item.status === 'modified' || item.status === 'stale' ? 'badge-warn' : 'badge-muted')}>${labels[item.status] ?? item.status}</span>`;
   const field = (label, value) => value && value.length ? html`<dt>${label}</dt><dd>${value}</dd>` : null;
-  return html`<section class="page stack"><h1>Skill</h1>${error && html`<p class="error" role="alert">${error}</p>`}${!data ? html`<p>Đang tải…</p>` : html`
+  return html`<section class="page stack">${error && html`<p class="error" role="alert">${error}</p>`}${!data ? html`<p>Đang tải…</p>` : html`
     <div class="split">
       <aside class="filters" aria-label="Bộ lọc">
         <h2>Loại</h2><ul>${choice('Tất cả', !kind, count(() => true, 'kind'), () => setKind(''))}${kinds.map((v) => choice(v, kind === v, count((i) => i.kind === v, 'kind'), () => setKind(v)))}</ul>
