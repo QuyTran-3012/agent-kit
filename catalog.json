@@ -924,7 +924,8 @@
         "repo": "https://github.com/mvanhorn/last30days-skill",
         "path": "skills/last30days",
         "commit": "c567827c3d25865fafa6b1ad33a173346da8cdcb",
-        "modified": false
+        "modified": true,
+        "note": "Two docstring/comment example paths changed to placeholders for the privacy scan."
       },
       "status": "active",
       "license": "MIT",

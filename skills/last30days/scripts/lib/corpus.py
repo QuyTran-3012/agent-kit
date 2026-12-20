@@ -224,7 +224,7 @@ def _display_path(path: Path | str, root: Path | None = None) -> str:
 
     Corpus notes flow into source_status detail and the Partial Coverage
     block, which render OUTSIDE the private corpus markers - an absolute
-    path like /home/user/private/notes/foo.md must not escape there.
+    path like /home/<user>/private/notes/foo.md must not escape there.
     """
     candidate = Path(path)
     if root is not None:

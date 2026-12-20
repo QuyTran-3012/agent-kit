@@ -63,7 +63,7 @@ def _is_wsl() -> bool:
 def _get_wsl_firefox_profiles_dir() -> Optional[Path]:
     """Find Firefox profiles directory on the Windows host from WSL.
 
-    Scans /mnt/c/Users/*/AppData/Roaming/Mozilla/Firefox for real user
+    Scans /mnt/c/Users/<name>/AppData/Roaming/Mozilla/Firefox for real user
     directories (skips Public, Default, etc.).
     """
     mnt_users = Path("/mnt/c/Users")
