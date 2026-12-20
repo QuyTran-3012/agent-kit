@@ -177,3 +177,7 @@ input[type=text], input:not([type]) { min-width: min(100%, 24rem); }
 .split .table, .split .card > .table { overflow: visible; }
 .content > .topbar + .page { padding-top: .6rem; padding-bottom: 1rem; }
 .split .stack { gap: .75rem; }
+/* Toolbar and table read as one attached panel */
+.split .stack > .card.row:first-child { top: 6rem; margin: 0 0 -.75rem; padding: .6rem .9rem; border: 1px solid var(--border); border-bottom: 0; border-radius: .9rem .9rem 0 0; box-shadow: none; }
+.split .stack > .card.table-wrap { margin-top: 0; border-top: 0; border-radius: 0 0 .9rem .9rem; }
+.split .table thead th { top: 9.1rem; }
