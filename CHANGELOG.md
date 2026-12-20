@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Thêm bảo trì catalog: lệnh `kit-add`, `kit-check`, `kit-sync`, `kit-promote`, `kit-release` và các skill `agent-kit-new`, `agent-kit-sync`, `agent-kit-promote`; Action kiểm tra hằng tuần (mặc định tắt, bật bằng `vars.KIT_CHECK_ENABLED`).
+- Thêm loại `remote-skill`: skill không có license được tải đúng commit đã ghim khi cài, kit không giữ bản sao.
+- Thêm các pack nội dung: `delegate`, `speckit`, `research`, `architecture`, `engineering`, `backend`, `frontend` (mở rộng), `browser`, `graph`, `video`, `cv`, cùng pack MCP tùy chọn `mcp-deploy`, `mcp-browser`.
+- Thêm công cụ `cli:codex`, `cli:agy`, `cli:specify`, `cli:python`, `cli:notebooklm`, `cli:vercel`, `cli:playwright-cli`, `cli:chrome-devtools`, `cli:graphify`, `cli:ffmpeg`, `cli:yt-dlp`, `cli:bun` và MCP `vercel`, `chrome-devtools`.
+- Validator chấp nhận `name` có dấu nháy trong frontmatter.
+- Giới hạn: phiên bản tối thiểu của vài CLI mới là giá trị tạm; chưa chạy thật trên Windows.
+
 ## 0.2.1
 
 - Thêm pack `frontend` (plugin `vercel`); `superpowers`, `ponytail`, `claude-code-setup` thành `active` và nằm trong pack `core`.
