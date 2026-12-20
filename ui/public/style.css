@@ -90,3 +90,28 @@ pre.mono, .log { white-space: pre-wrap; overflow: auto; max-height: 32rem; backg
 .card li { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
 .card form, form.row { display: flex; align-items: flex-end; gap: .8rem; flex-wrap: wrap; }
 input[type=text], input:not([type]) { min-width: min(100%, 24rem); }
+
+/* sidebar layout */
+.app { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 1.25rem; padding: 1.25rem .9rem; background: var(--surface); border-right: 1px solid var(--border); }
+.side .brand { margin: 0 .4rem; font-size: 1.1rem; display: flex; align-items: center; gap: .6rem; }
+.side .brand::before { content: ""; width: 1.6rem; height: 1.6rem; border-radius: .45rem; background: linear-gradient(135deg, var(--accent), #8b5cf6); }
+.side .nav { flex-direction: column; align-items: stretch; gap: .15rem; }
+.side .nav a { display: flex; align-items: center; gap: .6rem; padding: .5rem .75rem; border-radius: .55rem; border: 0; }
+.side .nav a .ico { width: 1.2rem; text-align: center; opacity: .8; }
+.side-project { border-top: 1px solid var(--border); padding-top: 1rem; }
+.side-project h2 { margin: 0 .5rem .5rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.side-project .nav a { padding-left: 1.75rem; }
+.content { min-width: 0; }
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: 1rem 1.25rem 0; max-width: 1120px; margin: 0 auto; color: var(--muted); font-size: .9rem; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent); }
+.crumbs .back { margin-right: .5rem; padding: .2rem .6rem; border: 1px solid var(--border-strong); border-radius: .5rem; color: var(--text); }
+.crumbs [aria-current] { color: var(--text); font-weight: 600; }
+.page { padding-top: 1rem; }
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: .6rem; border-right: 0; border-bottom: 1px solid var(--border); gap: .5rem 1rem; }
+  .side .nav { flex-direction: row; flex-wrap: wrap; } .side-project { border: 0; padding: 0; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; width: 100%; } .side-project h2 { margin: 0; }
+  .side-project .nav a { padding-left: .75rem; }
+}
+.content > .page:first-child { padding-top: 1.75rem; }

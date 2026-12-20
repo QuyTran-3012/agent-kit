@@ -38,14 +38,30 @@ function App() {
   const Screen = loaded.name === current.name && loaded.screen;
   const projectBase = current.project && hash.startsWith('#/p/') ? `#/p/${encodeURIComponent(current.project)}/` : null;
   const projectName = current.project?.replace(/[\\/]+$/, '').split(/[\\/]/).pop();
+  const mainLinks = [['projects', 'Projects', '▤'], ['catalog', 'Catalog', '▦'], ['machine', 'Máy', '⚙']];
+  const activeTab = tabs.find(([id]) => id === current.name);
+  const crumbs = [['Projects', '#/projects']];
+  if (projectBase) crumbs.push([projectName, projectBase + 'skills'], [activeTab?.[1] ?? '', null]);
+  else if (current.name === 'init') crumbs.push(['Khởi tạo dự án', null]);
+  else if (current.name !== 'projects') crumbs.splice(0, 1, [current.name === 'catalog' ? 'Catalog' : 'Máy', null]);
+  else crumbs[0][1] = null;
   return html`<div class="app">
-    <header><h1>Agent Kit</h1><nav class="nav" aria-label="Điều hướng chính">
-      ${[['projects', 'Projects'], ['catalog', 'Catalog'], ['machine', 'Máy']].map(([id, label]) => html`<a href=${`#/${id}`} aria-current=${current.name === id ? 'page' : undefined}>${label}</a>`)}
-    </nav></header>
-    ${projectBase && html`<section><h2>${projectName}</h2><nav class="nav" aria-label="Dự án">
-      ${tabs.map(([id, label]) => html`<a href=${projectBase + id} aria-current=${current.name === id ? 'page' : undefined}>${label}</a>`)}
-    </nav></section>`}
-    <main class="page">${Screen ? html`<${Screen} project=${current.project} go=${go} />` : loaded.missing && loaded.name === current.name ? html`<p>Chưa có màn hình này</p>` : html`<p>Đang tải…</p>`}</main>
+    <aside class="side">
+      <h1 class="brand">Agent Kit</h1>
+      <nav class="nav" aria-label="Điều hướng chính">
+        ${mainLinks.map(([id, label, icon]) => html`<a href=${`#/${id}`} aria-current=${current.name === id || (id === 'projects' && (current.name === 'init' || (projectBase && true))) ? 'page' : undefined}><span class="ico" aria-hidden="true">${icon}</span>${label}</a>`)}
+      </nav>
+      ${projectBase && html`<div class="side-project"><h2>${projectName}</h2><nav class="nav" aria-label="Dự án">
+        ${tabs.map(([id, label]) => html`<a href=${projectBase + id} aria-current=${current.name === id ? 'page' : undefined}>${label}</a>`)}
+      </nav></div>`}
+    </aside>
+    <div class="content">
+      ${current.name !== 'projects' && html`<nav class="crumbs" aria-label="Vị trí">
+        <a class="back" href="#/projects">← Quay lại</a>
+        ${crumbs.map(([label, href], i) => html`${i > 0 && html`<span aria-hidden="true">/</span>`}${href ? html`<a href=${href}>${label}</a>` : html`<span aria-current="page">${label}</span>`}`)}
+      </nav>`}
+      <main class="page">${Screen ? html`<${Screen} project=${current.project} go=${go} />` : loaded.missing && loaded.name === current.name ? html`<p>Chưa có màn hình này</p>` : html`<p>Đang tải…</p>`}</main>
+    </div>
   </div>`;
 }
 render(html`<${App} />`, document.getElementById('app'));
