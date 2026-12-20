@@ -32,6 +32,14 @@
       "env": [],
       "agents": ["claude", "codex", "antigravity"],
       "scope": "project"
+    },
+    "mcp:chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "version": "latest",
+      "env": [],
+      "agents": ["claude", "codex", "antigravity"],
+      "scope": "project"
     }
   }
 }

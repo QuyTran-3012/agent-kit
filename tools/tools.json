@@ -252,6 +252,69 @@
         "darwin": "https://vercel.com/docs/cli",
         "win32": "https://vercel.com/docs/cli"
       }
+    },
+    "cli:playwright-cli": {
+      "check": {
+        "cmd": "playwright-cli",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "0.1"
+      },
+      "install": {
+        "linux": "npm install -g @playwright/cli@latest",
+        "darwin": "npm install -g @playwright/cli@latest",
+        "win32": "npm install -g @playwright/cli@latest"
+      },
+      "docs": "https://github.com/microsoft/playwright-cli",
+      "source": {
+        "linux": "https://github.com/microsoft/playwright-cli",
+        "darwin": "https://github.com/microsoft/playwright-cli",
+        "win32": "https://github.com/microsoft/playwright-cli"
+      }
+    },
+    "cli:chrome-devtools": {
+      "check": {
+        "cmd": "chrome-devtools",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "0.1"
+      },
+      "install": {
+        "linux": "npm install -g chrome-devtools-mcp@latest",
+        "darwin": "npm install -g chrome-devtools-mcp@latest",
+        "win32": "npm install -g chrome-devtools-mcp@latest"
+      },
+      "docs": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "source": {
+        "linux": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "darwin": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "win32": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+      }
+    },
+    "cli:graphify": {
+      "check": {
+        "cmd": "graphify",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "0.1"
+      },
+      "install": {
+        "linux": "uv tool install graphifyy",
+        "darwin": "uv tool install graphifyy",
+        "win32": "uv tool install graphifyy"
+      },
+      "docs": "https://github.com/graphify-labs/graphify",
+      "source": {
+        "linux": "https://github.com/graphify-labs/graphify",
+        "darwin": "https://github.com/graphify-labs/graphify",
+        "win32": "https://github.com/graphify-labs/graphify"
+      }
     }
   }
 }

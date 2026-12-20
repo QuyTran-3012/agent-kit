@@ -1672,5 +1672,331 @@
       "provides": [],
       "notices": []
     }
+,
+    {
+      "id": "skill:playwright-cli",
+      "kind": "skill",
+      "name": "playwright-cli",
+      "when": "Automate browser interactions and test web pages with Playwright.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/microsoft/playwright-cli",
+        "path": "skills/playwright-cli",
+        "commit": "c872a33cec77fa03c28fa7c6d1ad99d15d04ce42",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/playwright-cli/LICENSE"
+      ],
+      "requires": [
+        "cli:playwright-cli"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:chrome-devtools-cli",
+      "kind": "skill",
+      "name": "chrome-devtools-cli",
+      "when": "Automate browser tasks through the Chrome DevTools CLI.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "path": "skills/chrome-devtools-cli",
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/chrome-devtools-cli/LICENSE"
+      ],
+      "requires": [
+        "cli:chrome-devtools"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:chrome-devtools-troubleshooting",
+      "kind": "skill",
+      "name": "chrome-devtools-troubleshooting",
+      "when": "Troubleshoot Chrome DevTools MCP connection and target issues.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "path": "skills/troubleshooting",
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
+        "modified": true,
+        "note": "Renamed the frontmatter skill name to match the catalog and folder."
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/chrome-devtools-troubleshooting/LICENSE"
+      ],
+      "requires": [
+        "mcp:chrome-devtools"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:a11y-debugging",
+      "kind": "skill",
+      "name": "a11y-debugging",
+      "when": "Debug and audit web accessibility with Chrome DevTools MCP.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "path": "skills/a11y-debugging",
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/a11y-debugging/LICENSE"
+      ],
+      "requires": [
+        "mcp:chrome-devtools"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:debug-optimize-lcp",
+      "kind": "skill",
+      "name": "debug-optimize-lcp",
+      "when": "Debug and optimize Largest Contentful Paint using Chrome DevTools MCP.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "path": "skills/debug-optimize-lcp",
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/debug-optimize-lcp/LICENSE"
+      ],
+      "requires": [
+        "mcp:chrome-devtools"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:memory-leak-debugging",
+      "kind": "skill",
+      "name": "memory-leak-debugging",
+      "when": "Diagnose JavaScript and Node.js memory leaks with Chrome DevTools MCP.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "path": "skills/memory-leak-debugging",
+        "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/memory-leak-debugging/LICENSE"
+      ],
+      "requires": [
+        "mcp:chrome-devtools"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:graphify",
+      "kind": "skill",
+      "name": "graphify",
+      "when": "Build and query a knowledge graph of codebases and project content.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/graphify-labs/graphify",
+        "path": "graphify/skill.md + graphify/skills/claude/references",
+        "commit": "6c8002eca4acad58db6160eabcb466e61fc35afb",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/graphify/LICENSE",
+        "skills/graphify/LICENSE-MIT"
+      ],
+      "requires": [
+        "cli:graphify",
+        "cli:python"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:archify",
+      "kind": "skill",
+      "name": "archify",
+      "when": "Create validated diagrams and one-page explainers as standalone HTML.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/tt-a1i/archify",
+        "path": "archify",
+        "commit": "a4065941f12be7967436261d9934784e381d423c",
+        "modified": true,
+        "note": "Excluded examples/ from the upstream folder (referenced examples are unavailable); two Windows drive examples in comments replaced with a placeholder."
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/archify/LICENSE",
+        "skills/archify/LICENSE-MIT"
+      ],
+      "requires": [
+        "cli:node"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "See THIRD_PARTY_NOTICES.md for bundled third-party terms."
+      ]
+    },
+    {
+      "id": "cli:playwright-cli",
+      "kind": "cli",
+      "name": "playwright-cli",
+      "when": "Automate browser interactions with Playwright.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:chrome-devtools",
+      "kind": "cli",
+      "name": "chrome-devtools",
+      "when": "Automate Chrome DevTools from the command line.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:graphify",
+      "kind": "cli",
+      "name": "graphify",
+      "when": "Build and query knowledge graphs from project content.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "mcp:chrome-devtools",
+      "kind": "mcp",
+      "name": "chrome-devtools",
+      "when": "Use Chrome DevTools MCP tools after explicitly selecting this MCP.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": "Project configuration only; server installation and runtime approval remain with the agent."
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Requires agent trust and approval. Server package version must be verified before use."
+      ]
+    }
   ]
 }

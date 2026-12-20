@@ -115,6 +115,34 @@
       "items": [
         "mcp:vercel"
       ]
+    },
+    "browser": {
+      "description": "Browser automation and Chrome DevTools debugging.",
+      "items": [
+        "skill:playwright-cli",
+        "skill:chrome-devtools-cli",
+        "skill:chrome-devtools-troubleshooting",
+        "skill:a11y-debugging",
+        "skill:debug-optimize-lcp",
+        "skill:memory-leak-debugging",
+        "cli:playwright-cli",
+        "cli:chrome-devtools"
+      ]
+    },
+    "graph": {
+      "description": "Knowledge graphs and architecture diagrams.",
+      "items": [
+        "skill:graphify",
+        "skill:archify",
+        "cli:graphify",
+        "cli:node"
+      ]
+    },
+    "mcp-browser": {
+      "description": "Explicitly opt in to Chrome DevTools MCP support.",
+      "items": [
+        "mcp:chrome-devtools"
+      ]
     }
   }
 }
