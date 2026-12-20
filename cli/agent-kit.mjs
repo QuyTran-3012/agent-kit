@@ -9,7 +9,6 @@ const laterCommands = {
   diff: 'v0.2.0',
   update: 'v0.2.0',
   export: 'v0.2.0',
-  ui: 'v0.4.0',
 };
 const commandsDir = new URL('./lib/commands/', import.meta.url);
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- Thêm giao diện web `agent-kit ui`: máy chủ chỉ nghe `127.0.0.1`, token ngẫu nhiên, kiểm tra Host/Origin, CSP chặt, không phục vụ tệp bí mật. Màn hình: Projects, Init, Skill (8 trạng thái, lọc theo pack/loại/trạng thái), Cập nhật (kit và project), Doctor (cài công cụ thiếu sau khi gõ lại đúng lệnh, log trực tiếp), Xem tệp, Catalog, Máy.
+- Mọi thay đổi đi qua xem trước (`dryRun`) rồi áp dụng bằng `planId`, giống CLI; dự án đổi giữa chừng thì trả `plan-changed`. UI không có tính năng bảo trì kit.
+- Thêm mô-đun `cli/lib/skill-status.mjs` dùng chung cho `list` và UI.
+- Preact, hooks và htm nằm sẵn trong `ui/public/vendor/` (kèm license), không cần `npm install` hay bước build.
+- Thêm bộ test end-to-end và bảo mật cho UI (token, Host/Origin, symlink, so khớp với CLI, SIGKILL giữa lúc áp dụng, Doctor).
+- Giới hạn: chưa chạy thật trên Windows; `init` trong UI chưa nhận id bổ sung ngoài pack.
+
 ## 0.3.0
 
 - Thêm bảo trì catalog: lệnh `kit-add`, `kit-check`, `kit-sync`, `kit-promote`, `kit-release` và các skill `agent-kit-new`, `agent-kit-sync`, `agent-kit-promote`; Action kiểm tra hằng tuần (mặc định tắt, bật bằng `vars.KIT_CHECK_ENABLED`).
