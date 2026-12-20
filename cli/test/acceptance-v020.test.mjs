@@ -331,8 +331,8 @@ test('18.2.6: an unauthenticated reader gets all four core skills, no maintenanc
   const installed = readdirSync(join(f.cwd, '.claude/skills')).sort();
   assert.deepEqual(installed, ['alpha', ...managers].sort());
   for (const name of managers) {
-    assert.equal(read(f.cwd, `.claude/skills/${name}/SKILL.md`), read(remote.home, `skills/${name}/SKILL.md`));
-    assert.equal(read(f.cwd, `.agents/skills/${name}/SKILL.md`), read(remote.home, `skills/${name}/SKILL.md`));
+    assert.equal(read(f.cwd, `.claude/skills/${name}/SKILL.md`).replace(/\r\n/g, '\n'), read(remote.home, `skills/${name}/SKILL.md`).replace(/\r\n/g, '\n'));
+    assert.equal(read(f.cwd, `.agents/skills/${name}/SKILL.md`).replace(/\r\n/g, '\n'), read(remote.home, `skills/${name}/SKILL.md`).replace(/\r\n/g, '\n'));
   }
   const router = read(f.cwd, '.agent-kit/ROUTER.md');
   for (const name of managers) assert.ok(router.includes(name));

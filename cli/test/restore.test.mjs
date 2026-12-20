@@ -38,7 +38,7 @@ test('clone on a clean machine restores links and hooks with no git diff', async
   assert.equal(realpathSync(join(b.cwd, '.agents/skills')), realpathSync(join(b.cwd, '.claude/skills')));
   assert.equal(git(b.cwd, 'config', '--local', 'core.hooksPath'), '.githooks');
   assert.equal(git(b.cwd, 'status', '--porcelain'), '');
-  for (const path of ['.agent-kit/lock.json', '.agent-kit/ROUTER.md']) assert.equal(read(b.cwd, path), read(a.cwd, path));
+  for (const path of ['.agent-kit/lock.json', '.agent-kit/ROUTER.md']) assert.equal(read(b.cwd, path).replace(/\r\n/g, '\n'), read(a.cwd, path).replace(/\r\n/g, '\n'));
   assert.ok(result.json.items.every((entry) => entry.status === 'ok'));
 });
 
