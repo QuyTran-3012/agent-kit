@@ -145,3 +145,22 @@ input[type=text], input:not([type]) { min-width: min(100%, 24rem); }
 
 /* Tight content gutters */
 .content > .page, .content > .crumbs { max-width: none; margin: 0; padding-left: 1.25rem; padding-right: 1.25rem; }
+
+/* Sticky top bar with project tabs; filter rail lives in the page again */
+.topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.topbar:empty { display: none; }
+.topbar .crumbs { padding-bottom: .6rem; }
+.tabbar { display: flex; gap: .25rem; padding: 0 1.25rem; }
+.tabbar a { padding: .55rem 1rem; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; font-weight: 500; }
+.tabbar a:hover { color: var(--text); }
+.tabbar a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.content > .page:first-child { padding-top: 1.25rem; }
+.content > .topbar + .page { padding-top: 1.25rem; }
+.split { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.filters { position: sticky; top: 7rem; max-height: calc(100vh - 8rem); overflow-y: auto; }
+.filters h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1rem 0 .4rem; }
+.filters h2:first-child { margin-top: 0; }
+.filters ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .15rem; }
+.drawer { top: 0; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } .filters { position: static; max-height: none; } .filters ul { flex-direction: row; flex-wrap: wrap; } .filter { width: auto; } }
+.topbar .crumbs { max-width: none; margin: 0; padding: .85rem 1.25rem .6rem; }

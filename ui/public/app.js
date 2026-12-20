@@ -19,7 +19,6 @@ function route(hash) {
 function App() {
   const [hash, setHash] = useState(location.hash);
   const [loaded, setLoaded] = useState({});
-  const [kind, setKind] = useState(''), [pack, setPack] = useState(''), [facets, setFacets] = useState(null);
   const current = route(hash);
   const go = (next) => { if (location.hash === next) setHash(next); else location.hash = next; };
   useEffect(() => {
@@ -27,8 +26,6 @@ function App() {
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
-  const projectKey = current.project ?? '';
-  useEffect(() => { setKind(''); setPack(''); setFacets(null); }, [projectKey]);
   useEffect(() => {
     let active = true;
     setLoaded({ name: current.name, loading: true });
@@ -54,16 +51,16 @@ function App() {
       <nav class="nav" aria-label="Điều hướng chính">
         ${mainLinks.map(([id, label, icon]) => html`<a href=${`#/${id}`} aria-current=${current.name === id || (id === 'projects' && (current.name === 'init' || (projectBase && true))) ? 'page' : undefined}><span class="ico" aria-hidden="true">${icon}</span>${label}</a>`)}
       </nav>
-      ${projectBase && html`<div class="side-project"><h2>${projectName}</h2><nav class="nav" aria-label="Dự án">
-        ${tabs.map(([id, label]) => html`<a href=${projectBase + id} aria-current=${current.name === id ? 'page' : undefined}>${label}</a>${id === 'skills' && current.name === 'skills' && facets && html`<div class="side-filters">${[['Loại', facets.kinds, kind, setKind], ['Gói', facets.packs, pack, setPack]].map(([title, list, active, set]) => html`<h2>${title}</h2><ul>${list.map(([value, n]) => html`<li><button type="button" class=${'filter' + (active === value ? ' active' : '')} aria-current=${active === value ? 'true' : undefined} onClick=${() => set(value)}><span>${value || 'Tất cả'}</span><span class="count">${n}</span></button></li>`)}</ul>`)}</div>`}`)}
-      </nav></div>`}
     </aside>
     <div class="content">
-      ${current.name !== 'projects' && html`<nav class="crumbs" aria-label="Vị trí">
-        <a class="back" href="#/projects">← Quay lại</a>
-        ${crumbs.map(([label, href], i) => html`${i > 0 && html`<span aria-hidden="true">/</span>`}${href ? html`<a href=${href}>${label}</a>` : html`<span aria-current="page">${label}</span>`}`)}
-      </nav>`}
-      <main class="page">${Screen ? html`<${Screen} project=${current.project} go=${go} kind=${kind} pack=${pack} setFacets=${setFacets} />` : loaded.missing && loaded.name === current.name ? html`<p>Chưa có màn hình này</p>` : html`<p>Đang tải…</p>`}</main>
+      <header class="topbar">
+        ${current.name !== 'projects' && html`<nav class="crumbs" aria-label="Vị trí">
+          <a class="back" href="#/projects">← Quay lại</a>
+          ${crumbs.map(([label, href], i) => html`${i > 0 && html`<span aria-hidden="true">/</span>`}${href ? html`<a href=${href}>${label}</a>` : html`<span aria-current="page">${label}</span>`}`)}
+        </nav>`}
+        ${projectBase && html`<nav class="tabbar" aria-label="Dự án">${tabs.map(([id, label]) => html`<a href=${projectBase + id} aria-current=${current.name === id ? 'page' : undefined}>${label}</a>`)}</nav>`}
+      </header>
+      <main class="page">${Screen ? html`<${Screen} project=${current.project} go=${go} />` : loaded.missing && loaded.name === current.name ? html`<p>Chưa có màn hình này</p>` : html`<p>Đang tải…</p>`}</main>
     </div>
   </div>`;
 }
