@@ -195,7 +195,11 @@ export function applyPlan({ root, actions, lockNext, env = process.env }) {
     saveJournal(root, journal);
     started = true;
     let count = 0;
-    for (const file of [...files, { path: LOCK_PATH, content: renderLock(lockNext) }]) {
+    const lockContent = renderLock(lockNext);
+    const lockBefore = read(root, LOCK_PATH);
+    // A lock that differs only by line endings (Windows checkout) is left untouched.
+    const keepLock = lockBefore !== null && lockBefore.toString('utf8').replace(/\r\n/g, '\n') === lockContent;
+    for (const file of [...files, ...(keepLock ? [] : [{ path: LOCK_PATH, content: lockContent }])]) {
       const before = read(root, file.path);
       const backup = before === null ? null : `backup/${journal.length}`;
       if (backup) {

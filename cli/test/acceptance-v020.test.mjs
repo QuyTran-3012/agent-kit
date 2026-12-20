@@ -74,7 +74,7 @@ function fixture(t) {
   for (const name of managers) {
     catalog.items.push({ ...template, id: `skill:${name}`, name });
     for (const file of ['SKILL.md', 'LICENSE']) {
-      files[`skills/${name}/${file}`] = readFileSync(new URL(`../../skills/${name}/${file}`, import.meta.url), 'utf8');
+      files[`skills/${name}/${file}`] = readFileSync(new URL(`../../skills/${name}/${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
     }
   }
   const plugin = catalog.items.find((item) => item.id === 'plugin:alpha');
