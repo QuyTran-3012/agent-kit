@@ -24,7 +24,7 @@ export function skillStatus({ root, catalog, lock, detected, target = null, plug
     rows.push({ id, kind: item.kind, name: item.name, when: item.when ?? '', license: item.license ?? '',
       packs: [...catalog.packs].filter(([, pack]) => pack.items.includes(id)).map(([name]) => name).sort(), status,
       reasons: [...(locked[id]?.reasons ?? [])].sort(), agents: [...(item.agents ?? [])], conflicts,
-      ...(item.kind === 'plugin' ? { pluginState: plugins.get(id) ?? 'unknown' } : {}) });
+      ...(item.kind === 'plugin' ? { pluginState: plugins.get(id) ?? 'unknown', installCommand: item.install?.claude?.command ?? '' } : {}) });
   }
   const lockedNames = new Set(Object.keys(locked).filter((id) => ['skill', 'remote-skill'].includes(locked[id].kind)).map((id) => id.slice(id.indexOf(':') + 1)));
   for (const item of detected.filter((d) => d.agent === 'claude' && d.scope === 'project' && d.name && !lockedNames.has(d.name))) {
