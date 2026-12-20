@@ -1,7 +1,9 @@
 import test from 'node:test';
+import { run as initProject } from '../lib/commands/init.mjs';
+import { run as restoreProject } from '../lib/commands/restore.mjs';
 import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { assert, git, makeKit, run, snapshot, testEnv, tmpDir } from './helpers.mjs';
+import { agentFixture, assert, git, makeKit, mockAgentRun, pluginKit, run, snapshot, testEnv, tmpDir } from './helpers.mjs';
 
 const read = (root, path) => readFileSync(join(root, path), 'utf8');
 const restore = (f, args = []) => run(['restore', '--json', ...args], f);
@@ -172,4 +174,53 @@ test('missing lock and malformed lock stop before local writes', async (t) => {
   const absent = snapshot(f.cwd), missing = await restore(f);
   assert.equal(missing.code, 2, missing.stdout);
   assert.deepEqual(snapshot(f.cwd), absent);
+});
+
+
+test('restore --repair restores locked files on a clone and only suggests the missing plugin install', async (t) => {
+  const { run: injectedRun, calls } = mockAgentRun(t, '[]');
+  const kit = pluginKit(t), cwd = tmpDir(t), env = testEnv(t, { AGENT_KIT_HOME: kit.home });
+  git(cwd, 'init', '-q');
+  assert.equal((await initProject({ cwd, env, opts: { packs: 'core,extra' } })).status, 'ok');
+  const f = clone(t, { kit, cwd, env });
+  const lock = read(f.cwd, '.agent-kit/lock.json');
+  assert.ok(JSON.parse(lock).items['plugin:alpha']);
+  const paths = ['.claude/skills/beta/SKILL.md', '.claude/skills/beta/scripts/run.sh'];
+  for (const path of paths) rmSync(join(f.cwd, path));
+  calls.length = 0;
+  const result = await restoreProject({ ...f, opts: { repair: 'skill:beta' } });
+  assert.equal(result.status, 'ok');
+  for (const path of paths) assert.equal(read(f.cwd, path), read(kit.home, path.replace('.claude/', '')));
+  assert.deepEqual(result.changes.map((entry) => entry.path).sort(), paths.sort());
+  assert.equal(read(f.cwd, '.agent-kit/lock.json'), lock);
+  assert.deepEqual(result.agents.find((agent) => agent.agent === 'claude').plugins,
+    [{ id: 'superpowers@claude-plugins-official', state: 'missing' }]);
+  assert.deepEqual(result.todo.filter((entry) => entry.code === 'plugin-missing'), [{
+    code: 'plugin-missing',
+    message: 'plugin:alpha (claude): missing; install: claude plugin install superpowers@claude-plugins-official --scope project',
+    command: 'claude plugin install superpowers@claude-plugins-official --scope project',
+  }]);
+  assert.ok(calls.some(({ command, args }) => command === 'claude' && args.includes('list')));
+  assert.ok(!injectedRun.mock.calls.some(({ arguments: [, args = []] }) => args.some((arg) => ['install', 'add'].includes(arg))));
+});
+
+test('restore preserves a user-disabled locked plugin without an enable command', async (t) => {
+  const listed = JSON.parse(agentFixture('claude', 'plugin-list.json')).map((plugin) => ({ ...plugin, projectEnabled: true }));
+  const { calls } = mockAgentRun(t, JSON.stringify(listed));
+  const kit = pluginKit(t), cwd = tmpDir(t), env = testEnv(t, { AGENT_KIT_HOME: kit.home });
+  git(cwd, 'init', '-q');
+  assert.equal((await initProject({ cwd, env, opts: { packs: 'core' } })).status, 'ok');
+  const path = join(cwd, '.claude/settings.json');
+  const settings = JSON.parse(readFileSync(path, 'utf8'));
+  settings.enabledPlugins = { 'superpowers@claude-plugins-official': false };
+  writeFileSync(path, JSON.stringify(settings));
+  const before = readFileSync(path, 'utf8');
+  const result = await restoreProject({ cwd, env });
+  assert.equal(result.status, 'ok');
+  const plugins = result.agents.find((agent) => agent.agent === 'claude').plugins;
+  assert.ok(plugins.some((plugin) => plugin.id === 'superpowers@claude-plugins-official'));
+  assert.ok(plugins.filter((plugin) => plugin.id === 'superpowers@claude-plugins-official').every((plugin) => plugin.state === 'disabled'));
+  assert.ok(!result.todo.some((entry) => /superpowers|\benable\b/.test(entry.command ?? '')));
+  assert.equal(readFileSync(path, 'utf8'), before);
+  assert.ok(!calls.some(({ args }) => args.some((arg) => ['install', 'add', 'enable'].includes(arg))));
 });

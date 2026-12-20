@@ -1,9 +1,20 @@
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { assert, makeKit } from './helpers.mjs';
-import { openKit } from '../lib/kit-source.mjs';
+import { openKit, openKitWorktree } from '../lib/kit-source.mjs';
 import { loadCatalog, resolveName, resolveSelection } from '../lib/catalog.mjs';
 
 const catalog = (t) => loadCatalog(openKit({ home: makeKit(t).home }));
+
+test('published core and frontend select plugins with install commands', () => {
+  const kit = openKitWorktree(fileURLToPath(new URL('../..', import.meta.url)));
+  const c = loadCatalog(kit);
+  const selected = resolveSelection(c, { packs: ['core', 'frontend'] });
+  for (const id of ['plugin:superpowers', 'plugin:ponytail', 'plugin:claude-code-setup', 'plugin:vercel']) {
+    assert.ok(selected.has(id), id);
+    assert.ok(c.items.get(id).install.claude.command, id);
+  }
+});
 
 test('resolves unique names and reports ambiguous candidates', (t) => {
   const c = catalog(t);

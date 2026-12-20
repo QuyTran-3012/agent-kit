@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import childProcess from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
 import { execFileSync, spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { hashFile } from '../lib/hash.mjs';
@@ -121,4 +123,38 @@ export function makeKit(t, opts = {}) {
   }
   const sha = commit({ ...files, ...opts.files }, { tag: 'v0.1.0' });
   return { home, sha, commit };
+}
+
+export function agentFixture(name, file) {
+  return readFileSync(new URL(`./fixtures/agents/${name}-${file}`, import.meta.url), 'utf8');
+}
+
+export function pluginKit(t) {
+  const kit = makeKit(t);
+  const catalog = JSON.parse(readFileSync(join(kit.home, 'catalog.json'), 'utf8'));
+  const packs = JSON.parse(readFileSync(join(kit.home, 'packs.json'), 'utf8'));
+  const plugin = catalog.items.find((item) => item.id === 'plugin:alpha');
+  plugin.agents = ['claude'];
+  plugin.install = { claude: { target: 'superpowers@claude-plugins-official', scope: 'project',
+    command: 'claude plugin install superpowers@claude-plugins-official --scope project' } };
+  packs.packs.core.items.push(plugin.id);
+  kit.sha = kit.commit({ 'catalog.json': JSON.stringify(catalog), 'packs.json': JSON.stringify(packs) });
+  return kit;
+}
+
+export function mockAgentRun(t, plugins = agentFixture('claude', 'plugin-list.json')) {
+  const original = childProcess.spawnSync;
+  const calls = [];
+  const run = t.mock.method(childProcess, 'spawnSync', (command, args = [], options) => {
+    calls.push({ command, args });
+    assert.ok(!args.some((arg) => ['install', 'add', 'enable'].includes(arg)), 'Diagnostics must not install or enable plugins');
+    if (['claude', 'codex', 'agy'].includes(command)) {
+      return { status: 0, stdout: args[0] === '--version'
+        ? agentFixture(command, 'version.txt') : command === 'claude' ? plugins : agentFixture(command, 'plugin-list.json') };
+    }
+    return original(command, args, options);
+  });
+  syncBuiltinESMExports();
+  t.after(() => { t.mock.restoreAll(); syncBuiltinESMExports(); });
+  return { run, calls };
 }

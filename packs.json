@@ -15,7 +15,10 @@
         "cli:git",
         "cli:node",
         "cli:jq",
-        "cli:gitleaks"
+        "cli:gitleaks",
+        "plugin:superpowers",
+        "plugin:ponytail",
+        "plugin:claude-code-setup"
       ]
     },
     "mcp-docs": {

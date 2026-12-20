@@ -144,7 +144,7 @@ test('18.2.1: core/frontend init and restore after clone preserve files and repo
   assert.ok(restored.agents.every((agent) => agent.cli.state === 'enabled'));
   assert.equal(restored.agents[0].plugins[0].state, 'downloaded');
   assert.ok(restored.todo.some((item) => item.code === 'plugin-downloaded'));
-  assert.ok(restored.agents.slice(1).every((agent) => agent.plugins[0].state === 'unknown'));
+  assert.ok(restored.agents.every((agent) => agent.plugins[0].state === 'downloaded'));
   assert.ok(restored.items.some((item) => item.id === 'mcp:docs' && item.status === 'ok'));
   assertMcp(clone, 'docs', 1);
   assert.equal(read(clone, '.agent-kit/lock.json'), originalLock);
@@ -344,7 +344,8 @@ test('18.2.6: an unauthenticated reader gets all four core skills, no maintenanc
   const published = JSON.parse(readFileSync(new URL('../../packs.json', import.meta.url), 'utf8'));
   for (const name of managers) assert.ok(published.packs.core.items.includes(`skill:${name}`));
   assert.deepEqual(published.packs.frontend.items, ['plugin:vercel']);
-  assert.equal(published.packs.core.items.some((id) => id.startsWith('plugin:')), false);
+  assert.deepEqual(published.packs.core.items.filter((id) => id.startsWith('plugin:')).sort(),
+    ['plugin:claude-code-setup', 'plugin:ponytail', 'plugin:superpowers']);
   const catalog = JSON.parse(readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
   assert.ok(!catalog.items.some((item) => ['agent-kit-new', 'agent-kit-sync', 'agent-kit-promote', 'agent-kit-release'].includes(item.name)));
   const before = snapshot(f.cwd);

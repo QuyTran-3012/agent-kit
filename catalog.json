@@ -414,7 +414,7 @@
       "id": "plugin:superpowers",
       "kind": "plugin",
       "name": "superpowers",
-      "when": "Use the plugin after verifying agent support and installation scope.",
+      "when": "Use the superpowers plugin in a Claude Code project.",
       "agents": [
         "claude"
       ],
@@ -422,17 +422,16 @@
       "source": {
         "type": "upstream",
         "modified": false,
-        "note": "Agent support and plugin pinning require verification.",
         "repo": "https://github.com/obra/superpowers",
-        "marketplace": "superpowers-marketplace",
+        "marketplace": "claude-plugins-official",
         "version": "7.0.2",
         "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
       },
-      "status": "pending",
+      "status": "active",
       "install": {
         "claude": {
-          "target": "superpowers@superpowers-marketplace",
-          "command": "claude plugin install superpowers@superpowers-marketplace --scope project"
+          "target": "superpowers@claude-plugins-official",
+          "command": "claude plugin install superpowers@claude-plugins-official --scope project"
         }
       },
       "requires": [],
@@ -444,16 +443,24 @@
       "id": "plugin:ponytail",
       "kind": "plugin",
       "name": "ponytail",
-      "when": "Use the plugin after verifying agent support and installation scope.",
-      "agents": [],
+      "when": "Use to encourage the laziest solution that works, following YAGNI and preferring the standard library.",
+      "agents": ["claude"],
       "manager": "plugin",
       "source": {
-        "type": "upstream",
+        "type": "marketplace",
         "modified": false,
-        "note": "Pending verification of source, marketplace, version, license and agent support."
+        "repo": "https://github.com/dietrichgebert/ponytail.git",
+        "path": "./",
+        "marketplace": "ponytail",
+        "note": "No version published."
       },
-      "status": "pending",
-      "install": {},
+      "status": "active",
+      "install": {
+        "claude": {
+          "target": "ponytail@ponytail",
+          "command": "claude plugin marketplace add https://github.com/dietrichgebert/ponytail.git && claude plugin install ponytail@ponytail --scope project"
+        }
+      },
       "requires": [],
       "optional": [],
       "provides": [],
@@ -463,16 +470,25 @@
       "id": "plugin:claude-code-setup",
       "kind": "plugin",
       "name": "claude-code-setup",
-      "when": "Use the plugin after verifying agent support and installation scope.",
-      "agents": [],
+      "when": "Use to analyze a codebase and recommend Claude Code automations, including hooks, skills, MCP servers and subagents.",
+      "agents": ["claude"],
       "manager": "plugin",
       "source": {
-        "type": "upstream",
+        "type": "marketplace",
         "modified": false,
-        "note": "Pending verification of source, marketplace, version, license and agent support."
+        "repo": "https://github.com/anthropics/claude-plugins-official",
+        "path": "./plugins/claude-code-setup",
+        "marketplace": "claude-plugins-official",
+        "version": "1.0.1",
+        "note": "Version listed in anthropic-plugin-directory."
       },
-      "status": "pending",
-      "install": {},
+      "status": "active",
+      "install": {
+        "claude": {
+          "target": "claude-code-setup@claude-plugins-official",
+          "command": "claude plugin install claude-code-setup@claude-plugins-official --scope project"
+        }
+      },
       "requires": [],
       "optional": [],
       "provides": [],

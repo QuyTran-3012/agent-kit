@@ -1,7 +1,9 @@
 import test from 'node:test';
+import { run as initProject } from '../lib/commands/init.mjs';
+import { run as doctor } from '../lib/commands/doctor.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { assert, git, makeKit, run, testEnv, tmpDir } from './helpers.mjs';
+import { agentFixture, assert, git, makeKit, mockAgentRun, pluginKit, run, testEnv, tmpDir } from './helpers.mjs';
 
 test('doctor reports broken markers with a line', async (t) => {
   const kit = makeKit(t), cwd = tmpDir(t), env = testEnv(t, { AGENT_KIT_HOME: kit.home });
@@ -32,4 +34,26 @@ test('install runs only the selected missing tool command', async (t) => {
   const rejected = await run(['doctor', '--install', 'cli:git', '--json'], { cwd, env });
   assert.equal(rejected.code, 2);
   assert.equal(rejected.json.error.code, 'not-missing');
+});
+
+
+test('doctor reports a user-disabled locked plugin without an enable command', async (t) => {
+  const listed = JSON.parse(agentFixture('claude', 'plugin-list.json')).map((plugin) => ({ ...plugin, projectEnabled: true }));
+  const { calls } = mockAgentRun(t, JSON.stringify(listed));
+  const kit = pluginKit(t), cwd = tmpDir(t), env = testEnv(t, { AGENT_KIT_HOME: kit.home });
+  git(cwd, 'init', '-q');
+  assert.equal((await initProject({ cwd, env, opts: { packs: 'core' } })).status, 'ok');
+  const path = join(cwd, '.claude/settings.json');
+  const settings = JSON.parse(readFileSync(path, 'utf8'));
+  settings.enabledPlugins = { 'superpowers@claude-plugins-official': false };
+  writeFileSync(path, JSON.stringify(settings));
+  const before = readFileSync(path, 'utf8');
+  const result = await doctor({ cwd, env });
+  assert.equal(result.error, undefined);
+  const plugins = result.agents.find((agent) => agent.agent === 'claude').plugins;
+  assert.ok(plugins.some((plugin) => plugin.id === 'superpowers@claude-plugins-official'));
+  assert.ok(plugins.filter((plugin) => plugin.id === 'superpowers@claude-plugins-official').every((plugin) => plugin.state === 'disabled'));
+  assert.ok(!result.todo.some((entry) => /superpowers|\benable\b/.test(entry.command ?? '')));
+  assert.equal(readFileSync(path, 'utf8'), before);
+  assert.ok(!calls.some(({ args }) => args.some((arg) => ['install', 'add', 'enable'].includes(arg))));
 });
