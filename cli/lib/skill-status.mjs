@@ -13,7 +13,8 @@ export function skillStatus({ root, catalog, lock, detected, target = null, plug
     let status;
     if (item.kind === 'plugin') status = 'plugin';
     else if (item.kind === 'platform') status = 'platform';
-    else if (!['skill', 'remote-skill', 'cli'].includes(item.kind)) status = 'unsupported';
+    else if (!['skill', 'remote-skill', 'cli', 'mcp'].includes(item.kind)) status = 'unsupported';
+    else if (locked[id] && item.kind === 'mcp') status = entries.some((entry) => entry.conflict) ? 'modified' : 'installed';
     else if (locked[id]) status = entries.some((entry) => entry.conflict || entry.type !== 'file' || hashFile(resolveInside(root, entry.path)) !== entry.hash) ? 'modified' : 'installed';
     if (status === 'installed' && target?.items.has(id)) {
       const source = target.items.get(id).source;

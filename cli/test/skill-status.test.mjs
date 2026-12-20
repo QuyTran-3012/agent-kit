@@ -63,3 +63,12 @@ test('list uses the newest local stable tag and works without tags', async (t) =
   assert.equal(untagged.code, 0);
   assert.equal(untagged.json.items.find((item) => item.id === 'skill:alpha').status, 'installed');
 });
+
+test('mcp servers are installable: not-installed, installed or modified', (t) => {
+  const root = tmpDir(t);
+  const items = new Map([['mcp:a', { name: 'a', kind: 'mcp' }], ['mcp:b', { name: 'b', kind: 'mcp' }], ['mcp:c', { name: 'c', kind: 'mcp' }]]);
+  const lock = { items: { 'mcp:b': { kind: 'mcp', reasons: ['direct'] }, 'mcp:c': { kind: 'mcp', reasons: ['direct'] } },
+    entries: [{ id: 'mcp:b', type: 'jsonkey', path: '.mcp.json' }, { id: 'mcp:c', type: 'jsonkey', path: '.mcp.json', conflict: true }] };
+  const rows = skillStatus({ root, catalog: { items, packs: new Map() }, lock, detected: [] });
+  assert.deepEqual(Object.fromEntries(rows.map(({ id, status }) => [id, status])), { 'mcp:a': 'not-installed', 'mcp:b': 'installed', 'mcp:c': 'modified' });
+});
