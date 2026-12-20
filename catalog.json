@@ -907,6 +907,382 @@
       "optional": [],
       "provides": [],
       "notices": []
+    },
+    {
+      "id": "skill:last30days",
+      "kind": "skill",
+      "name": "last30days",
+      "when": "Research recent discussion and signals about a topic across web and social sources.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/mvanhorn/last30days-skill",
+        "path": "skills/last30days",
+        "commit": "c567827c3d25865fafa6b1ad33a173346da8cdcb",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:python"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:notebooklm",
+      "kind": "skill",
+      "name": "notebooklm",
+      "when": "Operate Gemini Notebook through notebooklm-py for notebook management, grounded chat, research, and artifact workflows.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/teng-lin/notebooklm-py",
+        "path": ".",
+        "commit": "f72b808af26004b34bf2e350470bdb48450c4535",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:notebooklm"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:senior-architect",
+      "kind": "skill",
+      "name": "senior-architect",
+      "when": "Make system architecture decisions with written rationale, diagrams, and scaling considerations.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "engineering-team/skills/senior-architect",
+        "commit": "f8593c4941210a621a6629ce1da9e07897976d5f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:architecture-patterns",
+      "kind": "skill",
+      "name": "architecture-patterns",
+      "when": "Apply Clean, Hexagonal, and Domain-Driven Design patterns to backend architecture.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/wshobson/agents",
+        "path": "plugins/backend-development/skills/architecture-patterns",
+        "commit": "42203085cfc5736204bf0f6d436dff7e1da0bf3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:codebase-design",
+      "kind": "skill",
+      "name": "codebase-design",
+      "when": "Design deep modules with small interfaces and clean seams.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/mattpocock/skills",
+        "path": "skills/engineering/codebase-design",
+        "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:documentation-and-adrs",
+      "kind": "skill",
+      "name": "documentation-and-adrs",
+      "when": "Record architecture decisions and detect documentation drift.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/addyosmani/agent-skills",
+        "path": "skills/documentation-and-adrs",
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:spec-driven-development",
+      "kind": "skill",
+      "name": "spec-driven-development",
+      "when": "Create structured specifications before coding new or significant changes.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/addyosmani/agent-skills",
+        "path": "skills/spec-driven-development",
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:incremental-implementation",
+      "kind": "skill",
+      "name": "incremental-implementation",
+      "when": "Deliver changes in thin, verifiable implementation slices.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/addyosmani/agent-skills",
+        "path": "skills/incremental-implementation",
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:code-review-and-quality",
+      "kind": "skill",
+      "name": "code-review-and-quality",
+      "when": "Review code across correctness, readability, architecture, security, and performance.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/addyosmani/agent-skills",
+        "path": "skills/code-review-and-quality",
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:debugging-and-error-recovery",
+      "kind": "skill",
+      "name": "debugging-and-error-recovery",
+      "when": "Debug failures systematically to identify and fix root causes.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/addyosmani/agent-skills",
+        "path": "skills/debugging-and-error-recovery",
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:security-and-hardening",
+      "kind": "skill",
+      "name": "security-and-hardening",
+      "when": "Harden applications against vulnerabilities across inputs, identity, data, and dependencies.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/addyosmani/agent-skills",
+        "path": "skills/security-and-hardening",
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:shipping-and-launch",
+      "kind": "skill",
+      "name": "shipping-and-launch",
+      "when": "Prepare safe production launches with monitoring and rollback planning.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/addyosmani/agent-skills",
+        "path": "skills/shipping-and-launch",
+        "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:python",
+      "kind": "cli",
+      "name": "python",
+      "when": "Runs Python scripts required by research skills.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:notebooklm",
+      "kind": "cli",
+      "name": "notebooklm",
+      "when": "Runs Gemini Notebook workflows with the notebooklm-py CLI.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
     }
   ]
 }

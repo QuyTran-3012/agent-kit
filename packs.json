@@ -62,6 +62,18 @@
         "skill:speckit-tasks",
         "cli:specify"
       ]
+    },
+    "research": {
+      "description": "Research recent topics and operate Gemini Notebook.",
+      "items": ["skill:last30days","skill:notebooklm","cli:python","cli:notebooklm"]
+    },
+    "architecture": {
+      "description": "Architecture decisions, patterns, module design, and decision records.",
+      "items": ["skill:senior-architect","skill:architecture-patterns","skill:codebase-design","skill:documentation-and-adrs"]
+    },
+    "engineering": {
+      "description": "Structured, incremental, secure engineering from specification through launch.",
+      "items": ["skill:spec-driven-development","skill:incremental-implementation","skill:code-review-and-quality","skill:debugging-and-error-recovery","skill:security-and-hardening","skill:shipping-and-launch"]
     }
   }
 }

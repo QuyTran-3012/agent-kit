@@ -30,7 +30,7 @@ export function validateKit(kit) {
       else {
         const match = /^---\s*\r?\n([\s\S]*?)^---\s*$/m.exec(content);
         const frontName = match && /^name:\s*(.+)\s*$/m.exec(match[1]);
-        if (!frontName || frontName[1].trim() !== name) issue('frontmatter-name', `Invalid frontmatter name: ${path}`, { id, path });
+        if (!frontName || frontName[1].trim().replace(/^(["'])(.*)\1$/, '$2') !== name) issue('frontmatter-name', `Invalid frontmatter name: ${path}`, { id, path });
       }
       if (!licenses.has(item.license)) issue('license-not-redistributable', `License is not redistributable: ${id}`, { id });
       for (const file of item.licenseFiles ?? []) {
