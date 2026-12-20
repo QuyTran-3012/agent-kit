@@ -143,6 +143,32 @@
       "items": [
         "mcp:chrome-devtools"
       ]
+    },
+    "video": {
+      "description": "Video creation, rendering, analysis, and web content extraction.",
+      "items": [
+        "skill:hyperframes",
+        "skill:hyperframes-cli",
+        "skill:watch-video",
+        "skill:baoyu-url-to-markdown",
+        "remote-skill:remotion-best-practices",
+        "remote-skill:remotion-create",
+        "remote-skill:remotion-render",
+        "remote-skill:remotion-captions",
+        "cli:ffmpeg",
+        "cli:yt-dlp",
+        "cli:bun"
+      ]
+    },
+    "cv": {
+      "description": "Optimize resumes and LinkedIn profiles for job applications.",
+      "items": [
+        "skill:tech-resume-optimizer",
+        "skill:linkedin-profile-optimizer",
+        "skill:resume-ats-optimizer",
+        "skill:resume-tailor",
+        "skill:job-description-analyzer"
+      ]
     }
   }
 }

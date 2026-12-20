@@ -315,6 +315,69 @@
         "darwin": "https://github.com/graphify-labs/graphify",
         "win32": "https://github.com/graphify-labs/graphify"
       }
+    },
+    "cli:ffmpeg": {
+      "check": {
+        "cmd": "ffmpeg",
+        "args": [
+          "-version"
+        ],
+        "pattern": "version (\\d+\\.\\d+)",
+        "min": "5.0"
+      },
+      "install": {
+        "linux": "sudo apt install ffmpeg",
+        "darwin": "brew install ffmpeg",
+        "win32": "winget install Gyan.FFmpeg"
+      },
+      "docs": "https://ffmpeg.org/download.html",
+      "source": {
+        "linux": "https://ffmpeg.org/download.html",
+        "darwin": "https://ffmpeg.org/download.html",
+        "win32": "https://ffmpeg.org/download.html"
+      }
+    },
+    "cli:yt-dlp": {
+      "check": {
+        "cmd": "yt-dlp",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d{4}\\.\\d{2}\\.\\d{2})",
+        "min": "2025.01.01"
+      },
+      "install": {
+        "linux": "pipx install yt-dlp",
+        "darwin": "pipx install yt-dlp",
+        "win32": "winget install yt-dlp.yt-dlp"
+      },
+      "docs": "https://github.com/yt-dlp/yt-dlp",
+      "source": {
+        "linux": "https://github.com/yt-dlp/yt-dlp",
+        "darwin": "https://github.com/yt-dlp/yt-dlp",
+        "win32": "https://github.com/yt-dlp/yt-dlp"
+      }
+    },
+    "cli:bun": {
+      "check": {
+        "cmd": "bun",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "1.1"
+      },
+      "install": {
+        "linux": "curl -fsSL https://bun.sh/install | bash",
+        "darwin": "curl -fsSL https://bun.sh/install | bash",
+        "win32": "winget install Oven-sh.Bun"
+      },
+      "docs": "https://bun.sh/docs/installation",
+      "source": {
+        "linux": "https://bun.sh/docs/installation",
+        "darwin": "https://bun.sh/docs/installation",
+        "win32": "https://bun.sh/docs/installation"
+      }
     }
   }
 }

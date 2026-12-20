@@ -1998,5 +1998,433 @@
         "Requires agent trust and approval. Server package version must be verified before use."
       ]
     }
+,
+    {
+      "id": "skill:hyperframes",
+      "kind": "skill",
+      "name": "hyperframes",
+      "when": "Create, edit, animate, or render videos with HyperFrames.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/heygen-com/hyperframes",
+        "path": "skills/hyperframes",
+        "commit": "cf75dfd7af51ee6c690313874fb7dbe297fda184",
+        "modified": true,
+        "note": "Windows drive letters in test fixtures replaced with a placeholder for the privacy scan."
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/hyperframes/LICENSE"
+      ],
+      "requires": [
+        "cli:node",
+        "cli:ffmpeg"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:hyperframes-cli",
+      "kind": "skill",
+      "name": "hyperframes-cli",
+      "when": "Use the HyperFrames CLI to scaffold, inspect, preview, and render videos.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/heygen-com/hyperframes",
+        "path": "skills/hyperframes-cli",
+        "commit": "cf75dfd7af51ee6c690313874fb7dbe297fda184",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "skills/hyperframes-cli/LICENSE"
+      ],
+      "requires": [
+        "cli:node",
+        "cli:ffmpeg"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:watch-video",
+      "kind": "skill",
+      "name": "watch-video",
+      "when": "Extract transcripts and analyze video content.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/coreyhaines31/makerskills",
+        "path": "skills/watch-video",
+        "commit": "d1ca17e61d017b2c68570e7b5261546efcda88d2",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/watch-video/LICENSE"
+      ],
+      "requires": [
+        "cli:yt-dlp",
+        "cli:ffmpeg"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:baoyu-url-to-markdown",
+      "kind": "skill",
+      "name": "baoyu-url-to-markdown",
+      "when": "Fetch a URL and convert it to Markdown.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/jimliu/baoyu-skills",
+        "path": "skills/baoyu-url-to-markdown",
+        "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/baoyu-url-to-markdown/LICENSE"
+      ],
+      "requires": [
+        "cli:bun"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:tech-resume-optimizer",
+      "kind": "skill",
+      "name": "tech-resume-optimizer",
+      "when": "Optimize resumes for software engineering, PM, and technical roles.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/Paramchoudhary/ResumeSkills",
+        "path": "skills/tech-resume-optimizer",
+        "commit": "39e8356b81164ead77da7699ebfae194e7c1187d",
+        "modified": true,
+        "note": "Sample email replaced with an example.com address for the privacy scan."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/tech-resume-optimizer/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:linkedin-profile-optimizer",
+      "kind": "skill",
+      "name": "linkedin-profile-optimizer",
+      "when": "Optimize LinkedIn profile for searchability, recruiter visibility, and engagement.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/Paramchoudhary/ResumeSkills",
+        "path": "skills/linkedin-profile-optimizer",
+        "commit": "39e8356b81164ead77da7699ebfae194e7c1187d",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/linkedin-profile-optimizer/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:resume-ats-optimizer",
+      "kind": "skill",
+      "name": "resume-ats-optimizer",
+      "when": "Optimize resumes for Applicant Tracking Systems, check ATS compatibility, and analyze keyword match.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/Paramchoudhary/ResumeSkills",
+        "path": "skills/resume-ats-optimizer",
+        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/resume-ats-optimizer/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:resume-tailor",
+      "kind": "skill",
+      "name": "resume-tailor",
+      "when": "Customize resume for specific job postings while maintaining truthfulness.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/Paramchoudhary/ResumeSkills",
+        "path": "skills/resume-tailor",
+        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/resume-tailor/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:job-description-analyzer",
+      "kind": "skill",
+      "name": "job-description-analyzer",
+      "when": "Analyze job postings, calculate match scores, identify gaps, and create application strategy.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/Paramchoudhary/ResumeSkills",
+        "path": "skills/job-description-analyzer",
+        "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "skills/job-description-analyzer/LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "remote-skill:remotion-best-practices",
+      "kind": "remote-skill",
+      "name": "remotion-best-practices",
+      "when": "Router for all Remotion skills.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/remotion-dev/skills",
+        "path": "skills/remotion-best-practices",
+        "commit": "a2824c67f8b4585c294a8101db9f9f0ad3c643f8"
+      },
+      "status": "active",
+      "license": "none",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill at the pinned commit during installation because the source repository has no license."
+      ]
+    },
+    {
+      "id": "remote-skill:remotion-create",
+      "kind": "remote-skill",
+      "name": "remotion-create",
+      "when": "Create a new Remotion video.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/remotion-dev/skills",
+        "path": "skills/remotion-create",
+        "commit": "a2824c67f8b4585c294a8101db9f9f0ad3c643f8"
+      },
+      "status": "active",
+      "license": "none",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill at the pinned commit during installation because the source repository has no license."
+      ]
+    },
+    {
+      "id": "remote-skill:remotion-render",
+      "kind": "remote-skill",
+      "name": "remotion-render",
+      "when": "Export a Remotion video.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/remotion-dev/skills",
+        "path": "skills/remotion-render",
+        "commit": "a2824c67f8b4585c294a8101db9f9f0ad3c643f8"
+      },
+      "status": "active",
+      "license": "none",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill at the pinned commit during installation because the source repository has no license."
+      ]
+    },
+    {
+      "id": "remote-skill:remotion-captions",
+      "kind": "remote-skill",
+      "name": "remotion-captions",
+      "when": "Transcribing, displaying and animating captions.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/remotion-dev/skills",
+        "path": "skills/remotion-captions",
+        "commit": "a2824c67f8b4585c294a8101db9f9f0ad3c643f8"
+      },
+      "status": "active",
+      "license": "none",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill at the pinned commit during installation because the source repository has no license."
+      ]
+    },
+    {
+      "id": "cli:ffmpeg",
+      "kind": "cli",
+      "name": "ffmpeg",
+      "when": "Process video and audio with FFmpeg.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:yt-dlp",
+      "kind": "cli",
+      "name": "yt-dlp",
+      "when": "Download video and metadata with yt-dlp.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "cli:bun",
+      "kind": "cli",
+      "name": "bun",
+      "when": "Run Bun scripts.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    }
   ]
 }
