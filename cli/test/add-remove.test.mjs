@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { assert, makeKit, testEnv, tmpDir } from './helpers.mjs';
+import { assert, makeKit, pluginKit, testEnv, tmpDir } from './helpers.mjs';
 
 async function fixture(t) {
   const kit = makeKit(t), cwd = tmpDir(t), env = testEnv(t, { AGENT_KIT_HOME: kit.home });
@@ -125,4 +125,13 @@ test('router conflicts when both the target and router changed', async (t) => {
   const r = await cmd(f, 'router');
   assert.equal(r.code, 3, r.stdout); assert.equal(r.json.items.find((x) => x.id === 'core:router').status, 'conflict');
   assert.equal(read(f, path), 'Edited router\n');
+});
+
+test('add works when a selected pack contains a plugin that was not requested', async (t) => {
+  const kit = pluginKit(t), cwd = tmpDir(t), env = testEnv(t, { AGENT_KIT_HOME: kit.home });
+  const f = { kit, cwd, env };
+  assert.equal((await cmd(f, 'init', '--packs', 'core')).code, 0);
+  const l = lock(f); delete l.items['plugin:alpha']; writeFileSync(join(cwd, '.agent-kit/lock.json'), JSON.stringify(l));
+  assert.equal((await cmd(f, 'add', 'plugin:alpha', '--dry-run')).json.error.code, 'unsupported-kind');
+  const r = await cmd(f, 'add', 'skill:beta'); assert.equal(r.code, 0, r.stdout);
 });

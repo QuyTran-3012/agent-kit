@@ -70,15 +70,17 @@ export async function run({ cwd, env = process.env, opts = {}, args = [], dryRun
     const { lock, kit, catalog } = context({ cwd, env, dryRun });
     if (!args.length) throw new KitError('missing', 'selection-required', 'Choose at least one pack or ID');
     const selection = { packs: [...lock.selection.packs], ids: [...lock.selection.ids] };
+    const requested = new Set();
     for (const name of args) {
       const resolved = resolveName(catalog, name);
+      if (resolved.type !== 'pack') requested.add(resolved.id);
       const list = resolved.type === 'pack' ? selection.packs : selection.ids;
       if (!list.includes(resolved.id)) list.push(resolved.id);
     }
     selection.packs.sort(); selection.ids.sort();
     const selected = resolveSelection(catalog, selection, { allowArchived: true });
     for (const [id, { item }] of selected) {
-      if (!lock.items[id] && unsupported.has(item.kind)) throw new KitError('missing', 'unsupported-kind', `${item.kind} is available in v0.2.0/v0.3.0`);
+      if (!lock.items[id] && requested.has(id) && unsupported.has(item.kind)) throw new KitError('missing', 'unsupported-kind', `${item.kind} cannot be installed by agent-kit; install it with the agent's own command (see agent-kit doctor)`);
       if (!lock.items[id] && item.status === 'archived' && !opts['allow-archived']) throw new KitError('missing', 'item-archived', `Item is archived: ${id}`);
     }
     const remoteSkills = await prefetchRemoteSkills({ root: cwd, kit, catalog, selection, lock, fetch });
