@@ -71,12 +71,12 @@ check "$?" 1 'native Git hook blocks commit'
 redacted
 git -C "$repo" cat-file -e HEAD:leak.md 2>/dev/null
 check "$?" 128 'blocked file never enters HEAD'
+payload=$(jq -n --arg d "$repo" '{tool_input:{command:"git commit -m x"},cwd:$d}')
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*) echo 'skip missing-jq checks: Git Bash cannot link tool binaries into an isolated PATH' ;;
   *)
   mkdir "$work/no-jq"
   for tool in bash git grep sed cut; do ln -s "$(command -v "$tool")" "$work/no-jq/$tool"; done
-  payload=$(jq -n --arg d "$repo" '{tool_input:{command:"git commit -m x"},cwd:$d}')
   out=$(PATH="$work/no-jq" bash "$hook" <<<"$payload" 2>&1)
   check "$?" 2 'missing jq blocks commit'
   contains jq 'missing jq explains requirement'
