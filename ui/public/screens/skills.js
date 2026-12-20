@@ -10,17 +10,16 @@ export default function Screen({ project }) {
   const [kind, setKind] = useState(''), [pack, setPack] = useState('');
   const [data, setData] = useState(null), [error, setError] = useState(''), [busy, setBusy] = useState(false);
   const [status, setStatus] = useState(''), [search, setSearch] = useState(''), [page, setPage] = useState(1), [size, setSize] = useState(20);
-  const [selected, setSelected] = useState([]), [preview, setPreview] = useState(null), [detail, setDetail] = useState(null);
+  const [preview, setPreview] = useState(null), [detail, setDetail] = useState(null);
   async function load() { try { setData(await apiList()); } catch (e) { setError(e.message); } }
   function apiList() { return api('/api/list?project=' + encodeURIComponent(project)); }
   useEffect(() => { const close = (e) => { if (e.key === 'Escape') setDetail(null); }; addEventListener('keydown', close); return () => removeEventListener('keydown', close); }, []);
-  useEffect(() => { setDetail(null); setData(null); setSelected([]); setPreview(null); setError(''); load(); }, [project]);
+  useEffect(() => { setDetail(null); setData(null); setPreview(null); setError(''); load(); }, [project]);
   async function plan(only) {
-    const rows = data.items.filter((item) => (only ?? selected).includes(item.id));
+    const rows = data.items.filter((item) => only.includes(item.id));
     const next = rows.some((item) => action(item) === 'add') ? 'add' : 'remove';
     const ids = rows.filter((item) => action(item) === next).map((item) => item.id);
     if (!ids.length) return;
-    if (only) setSelected(only);
     setBusy(true); setError('');
     try { const result = await api('/api/' + next, { method: 'POST', body: { project, ids, dryRun: true } }); setPreview({ type: next, ids, result }); }
     catch (e) { setError(e.message); } finally { setBusy(false); }
@@ -34,7 +33,7 @@ export default function Screen({ project }) {
     setBusy(true); setError('');
     try {
       await api('/api/' + preview.type, { method: 'POST', body: { project, ids: preview.ids, ...(preview.packs ? { packs: preview.packs } : {}), planId: preview.result.planId } });
-      setSelected(selected.filter((id) => !preview.ids.includes(id))); setPreview(null); await load();
+      setPreview(null); const fresh = await apiList(); setData(fresh); setDetail((d) => d && (fresh.items.find((i) => i.id === d.id) ?? null));
     } catch (e) { if (e.status === 409 && e.code === 'plan-changed') { setPreview(null); setError('Dự án đã thay đổi, hãy xem trước lại'); } else setError(e.message); }
     finally { setBusy(false); }
   }
@@ -50,7 +49,7 @@ export default function Screen({ project }) {
   useEffect(() => { scrollTo(0, 0); }, [page]);
   const pages = Math.max(1, Math.ceil(rows.length / size)), current = Math.min(page, pages);
   const shown = rows.slice((current - 1) * size, current * size);
-  const rowAction = (item, close) => { const a = action(item); const packs = viaPacks(item); if (packs.length) return packs.includes('core') ? html`<span class="muted">Bắt buộc (gói core)</span>` : html`<button type="button" class="btn btn-sm" disabled=${busy} onClick=${() => { if (close) setDetail(null); planPack(packs); }}>Gỡ gói ${packs.join(', ')}</button>`; return a && html`<button type="button" class=${'btn btn-sm ' + (a === 'add' ? 'btn-primary' : '')} disabled=${busy} onClick=${() => { if (close) setDetail(null); plan([item.id]); }}>${a === 'add' ? '+ Thêm' : 'Gỡ'}</button>`; };
+  const rowAction = (item, close) => { const a = action(item); const packs = viaPacks(item); if (packs.length) return packs.includes('core') ? html`<span class="muted">Bắt buộc (gói core)</span>` : html`<button type="button" class="btn btn-sm" disabled=${busy} onClick=${() => { planPack(packs); }}>Gỡ gói ${packs.join(', ')}</button>`; return a && html`<button type="button" class=${'btn btn-sm ' + (a === 'add' ? 'btn-primary' : '')} disabled=${busy} onClick=${() => { plan([item.id]); }}>${a === 'add' ? '+ Thêm' : 'Gỡ'}</button>`; };
   const badge = (item) => html`<span class=${'badge ' + (item.status === 'installed' ? 'badge-ok' : item.status === 'modified' || item.status === 'stale' ? 'badge-warn' : 'badge-muted')}>${labels[item.status] ?? item.status}</span>`;
   const field = (label, value) => value && value.length ? html`<dt>${label}</dt><dd>${value}</dd>` : null;
   return html`<section class="page stack">${error && html`<p class="error" role="alert">${error}</p>`}${!data ? html`<p>Đang tải…</p>` : html`
@@ -61,12 +60,10 @@ export default function Screen({ project }) {
       </aside>
       <div class="stack">
         <div class="card row"><label>Tìm kiếm <input value=${search} onInput=${(e) => setSearch(e.target.value)} /></label><label>Trạng thái <select value=${status} onChange=${(e) => setStatus(e.target.value)}><option value="">Tất cả</option>${Object.entries(labels).map(([v, label]) => html`<option value=${v}>${label}</option>`)}</select></label><span class="muted">${rows.length} mục</span></div>
-        ${preview && html`<div class="card stack"><h2>${preview.type === 'add' ? 'Thêm' : 'Gỡ'}: xem trước</h2><p class="mono">Plan ID: ${preview.result.planId}</p><ul>${(preview.result.changes ?? []).map((c) => html`<li><b>${c.op ?? ''}</b> <code class="mono">${c.path ?? text(c)}</code>${c.id && html` <span class="muted">(${c.id})</span>`}</li>`)}</ul>${(preview.result.warnings ?? []).map((w) => html`<p>${text(w)}</p>`)}<div class="row"><button class="btn btn-primary" disabled=${busy} onClick=${apply}>Áp dụng</button><button class="btn" onClick=${() => setPreview(null)}>Hủy</button></div></div>`}
-        <div class="card table-wrap"><table class="table"><thead><tr><th>Chọn</th><th>Tên</th><th>Loại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${shown.map((item) => html`<tr><td>${action(item) && html`<input type="checkbox" aria-label=${'Chọn ' + item.name} checked=${selected.includes(item.id)} onChange=${(e) => { setPreview(null); setSelected(e.target.checked ? [...selected, item.id] : selected.filter((id) => id !== item.id)); }} />`}</td><td>${item.name}${item.installCommand && html`<div class="muted">Cài bằng lệnh: <code class="mono">${item.installCommand}</code></div>`}<div class="muted clamp">${item.when}</div></td><td>${item.kind}</td><td>${badge(item)}</td><td><div class="actions">${rowAction(item)}<button type="button" class="btn btn-sm" onClick=${() => setDetail(item)}>Details</button></div></td></tr>`)}</tbody></table></div>
+        <div class="card table-wrap"><table class="table"><thead><tr><th>Tên</th><th>Loại</th><th>Trạng thái</th><th></th></tr></thead><tbody>${shown.map((item) => html`<tr><td>${item.name}${item.installCommand && html`<div class="muted">Cài bằng lệnh: <code class="mono">${item.installCommand}</code></div>`}<div class="muted clamp">${item.when}</div></td><td>${item.kind}</td><td>${badge(item)}</td><td><button type="button" class="btn btn-sm" onClick=${() => { setPreview(null); setError(''); setDetail(item); }}>Details</button></td></tr>`)}</tbody></table></div>
         <nav class="pager" aria-label="Phân trang"><button type="button" class="btn btn-sm" disabled=${current <= 1} onClick=${() => setPage(current - 1)}>‹ Trước</button><span>Trang ${current} / ${pages}</span><button type="button" class="btn btn-sm" disabled=${current >= pages} onClick=${() => setPage(current + 1)}>Sau ›</button><label class="per">Mỗi trang <select value=${size} onChange=${(e) => setSize(Number(e.target.value))}>${[10, 20, 50, 100].map((n) => html`<option value=${n}>${n}</option>`)}</select></label></nav>
-        <div class="row"><button class="btn btn-primary" disabled=${busy || !selected.length} onClick=${() => plan()}>Xem trước mục đã chọn (${selected.length})</button>${selected.length > (preview?.ids.length ?? selected.length) && html`<span>Thêm trước, sau đó xem trước việc gỡ.</span>`}</div>
       </div>
     </div>
-    ${detail && html`<div class="drawer-backdrop" onClick=${() => setDetail(null)}></div><aside class="drawer" role="dialog" aria-label=${'Chi tiết ' + detail.name}><div class="row"><h2>${detail.name}</h2><button type="button" class="btn btn-sm" aria-label="Đóng" onClick=${() => setDetail(null)}>✕</button></div><p>${badge(detail)}</p>${detail.when && html`<p>${detail.when}</p>`}<dl class="facts">${field('ID', html`<code class="mono">${detail.id}</code>`)}${field('Loại', detail.kind)}${field('Gói', (detail.packs ?? []).join(', '))}${field('Giấy phép', detail.license)}${field('Agent', (detail.agents ?? []).join(', '))}${field('Lý do cài', (detail.reasons ?? []).join(', '))}${field('File bị sửa', (detail.conflicts ?? []).join(', '))}${field('Lệnh cài', detail.installCommand && html`<code class="mono">${detail.installCommand}</code>`)}</dl>${rowAction(detail, true)}</aside>`}`}</section>`;
+    ${detail && html`<div class="drawer-backdrop" onClick=${() => setDetail(null)}></div><aside class="drawer" role="dialog" aria-label=${'Chi tiết ' + detail.name}><div class="row"><h2>${detail.name}</h2><button type="button" class="btn btn-sm" aria-label="Đóng" onClick=${() => setDetail(null)}>✕</button></div><p>${badge(detail)}</p>${detail.when && html`<p>${detail.when}</p>`}<dl class="facts">${field('ID', html`<code class="mono">${detail.id}</code>`)}${field('Loại', detail.kind)}${field('Gói', (detail.packs ?? []).join(', '))}${field('Giấy phép', detail.license)}${field('Agent', (detail.agents ?? []).join(', '))}${field('Lý do cài', (detail.reasons ?? []).join(', '))}${field('File bị sửa', (detail.conflicts ?? []).join(', '))}${field('Lệnh cài', detail.installCommand && html`<code class="mono">${detail.installCommand}</code>`)}</dl>${error && html`<p class="error" role="alert">${error}</p>`}<div class="actions drawer-actions">${rowAction(detail)}</div>${preview && html`<div class="stack"><h2>${preview.type === 'add' ? 'Thêm' : 'Gỡ'}: xem trước</h2><p class="mono">Plan ID: ${preview.result.planId}</p><div class="actions"><button class="btn btn-primary" disabled=${busy} onClick=${apply}>Áp dụng</button><button class="btn" onClick=${() => setPreview(null)}>Hủy</button></div><ul>${(preview.result.changes ?? []).map((c) => html`<li><b>${c.op ?? ''}</b> <code class="mono">${c.path ?? text(c)}</code>${c.id && html` <span class="muted">(${c.id})</span>`}</li>`)}</ul>${(preview.result.warnings ?? []).map((w) => html`<p>${text(w)}</p>`)}</div>`}</aside>`}`}</section>`;
 }
 import { api } from '../lib.js';
