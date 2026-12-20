@@ -142,7 +142,7 @@ On macOS with agy 1.2.0, that same bare `command(git)` rule *did* allow `git sta
 exact-match trap is not a constant across versions. Second, on Windows, an open
 upstream defect in Antigravity's permission engine
 ([issue #614](https://github.com/google-antigravity/antigravity-cli/issues/614)) splits resolved paths
-on whitespace, so a binary under `C:\Program Files\...` — which is where `git` itself commonly lives,
+on whitespace, so a binary under `<drive>:\Program Files\...` — which is where `git` itself commonly lives,
 making this the single most common trigger for delegated coding tasks, not just node/npm — is matched
 as its first fragment and no `command(<name>)` rule can match it. On which file agy reads: verified
 live on Windows with agy 1.2.5, the effective rules were `userSettings.globalPermissionGrants.allow`

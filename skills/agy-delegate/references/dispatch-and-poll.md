@@ -177,9 +177,9 @@ and platform-dependent, and test your own denial before assuming either way.
 
 The permission engine splits a resolved executable path on whitespace before matching, so a binary
 living under a path containing a space is evaluated as its first fragment. `node`, `git` and `npm`
-installed under `C:\Program Files\...` are all evaluated as `C:\Program`, and no `command(<name>)` rule
+installed under `<drive>:\Program Files\...` are all evaluated as `<drive>:\Program`, and no `command(<name>)` rule
 - regex or not - matches any of them this way. This makes `git` the single most common trigger in
-practice: it ships under `C:\Program Files\Git\...` by default on Windows, and nearly every delegated
+practice: it ships under `<drive>:\Program Files\Git\...` by default on Windows, and nearly every delegated
 coding brief runs `git status` at least once to check its own work. Measured directly on Windows 10 with
 agy 1.1.12: with `command(node)` present in the allow list, a brief whose verification loop ran
 `node --check` was auto-denied anyway.
@@ -204,7 +204,7 @@ actually reads before trusting `agy`'s own error text.
 
 ### Write file glob error
 
-Upstream issue #614 also reports that a glob in a `write_file` rule - `write_file(C:\path\*)` - raises "globs not supported"
+Upstream issue #614 also reports that a glob in a `write_file` rule - `write_file(<drive>:\path\*)` - raises "globs not supported"
 and blocks the agent's actions entirely. Directory rules are recursive already, so the glob is unnecessary as well as harmful.
 
 ### Workarounds and caveats
@@ -216,7 +216,7 @@ and blocks the agent's actions entirely. Directory rules are recursive already, 
   Windows path-splitting bug too. `command(*)` (documented in issue #614) is the broader fallback if a
   targeted regex still doesn't match - it approves all command execution, so treat it the same as
   `--dangerously-skip-permissions` for that run.
-- **Directory permissions:** Write directory paths literally without a wildcard, e.g. `write_file(C:\path)`.
+- **Directory permissions:** Write directory paths literally without a wildcard, e.g. `write_file(<drive>:\path)`.
 
 If settings allow-rules cannot resolve the denial, ask the human before re-dispatching with `--dangerously-skip-permissions`;
 that flag auto-approves every tool permission request and the run must be treated as full access.

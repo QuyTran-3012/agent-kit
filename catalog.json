@@ -539,8 +539,8 @@
       "manager": "kit",
       "source": {
         "type": "local",
-        "modified": false,
-        "note": "Original skill by the kit owner."
+        "modified": true,
+        "note": "Original skill by the kit owner; Windows drive-letter examples in docs and comments replaced with a placeholder."
       },
       "status": "active",
       "license": "MIT",
@@ -568,8 +568,8 @@
       "manager": "kit",
       "source": {
         "type": "local",
-        "modified": false,
-        "note": "Original skill by the kit owner."
+        "modified": true,
+        "note": "Original skill by the kit owner; Windows drive-letter examples in docs and comments replaced with a placeholder."
       },
       "status": "active",
       "license": "MIT",

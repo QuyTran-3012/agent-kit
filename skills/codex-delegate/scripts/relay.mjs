@@ -372,7 +372,7 @@ function cleanEnvironment(opts) {
   return Object.fromEntries(keep.filter((key) => process.env[key] !== undefined).map((key) => [key, process.env[key]]));
 }
 
-// Both Store roots: "C:\Program Files\WindowsApps\<package>" and the per-user alias
+// Both Store roots: "<drive>:\Program Files\WindowsApps\<package>" and the per-user alias
 // folder "%LOCALAPPDATA%\Microsoft\WindowsApps" (a symlink into the same protected tree).
 const WINDOWS_APPS_PATH_ENTRY = /(^|[\\/])WindowsApps([\\/]|$)/i;
 
@@ -448,7 +448,7 @@ function buildArgv(opts, finalPath) {
   if (opts.session) argv.push("resume", opts.session);
   else if (opts.resumeLast) argv.push("resume", "--last");
   // ponytail: shell:true on win32 (needed for the codex.cmd shim) doesn't quote
-  // args, so a temp path with spaces (C:\Users\First Last\...) splits and the
+  // args, so a temp path with spaces (<drive>:\Users\First Last\...) splits and the
   // trailing "-" misparses (issue #3). Quote the only spaceable arg in argv.
   // Ceiling: if quoting proves too blunt, drop shell:true and resolve the shim.
   const outPath = process.platform === "win32" ? `"${finalPath}"` : finalPath;
