@@ -115,3 +115,25 @@ input[type=text], input:not([type]) { min-width: min(100%, 24rem); }
   .side-project .nav a { padding-left: .75rem; }
 }
 .content > .page:first-child { padding-top: 1.75rem; }
+
+/* Skill screen: filter rail, row actions, details drawer */
+.split { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.filters { position: sticky; top: 1rem; }
+.filters h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1rem 0 .4rem; }
+.filters h2:first-child { margin-top: 0; }
+.filters ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .15rem; }
+.filter { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem; background: none; border: 0; border-radius: .5rem; padding: .4rem .6rem; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.filter:hover { background: var(--bg); }
+.filter.active { background: var(--accent); color: #fff; }
+.filter .count { font-size: .75rem; opacity: .75; }
+.btn-sm { padding: .25rem .65rem; font-size: .8rem; }
+.actions { white-space: nowrap; display: flex; gap: .4rem; }
+.clamp { max-width: 38rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.drawer-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / .35); z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(28rem, 100%); background: var(--surface); box-shadow: -8px 0 24px rgb(0 0 0 / .2); padding: 1.25rem; overflow-y: auto; z-index: 21; display: flex; flex-direction: column; gap: .75rem; }
+.drawer .row { justify-content: space-between; flex-wrap: nowrap; }
+.facts { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem .75rem; margin: 0; }
+.facts dt { color: var(--muted); font-size: .85rem; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } .filters { position: static; } }
+.drawer > .btn { align-self: flex-start; }
