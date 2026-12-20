@@ -1284,6 +1284,393 @@
       "optional": [],
       "provides": [],
       "notices": []
+    },
+    {
+      "id": "skill:api-design-principles",
+      "kind": "skill",
+      "name": "api-design-principles",
+      "when": "Design clear, consistent APIs with REST and GraphQL design principles.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/wshobson/agents",
+        "path": "plugins/backend-development/skills/api-design-principles",
+        "commit": "4bde3168b43c0655c4d00ea2726e631719908a6d",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:design-system-patterns",
+      "kind": "skill",
+      "name": "design-system-patterns",
+      "when": "Design scalable design systems, component architecture, and theming.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/wshobson/agents",
+        "path": "plugins/ui-design/skills/design-system-patterns",
+        "commit": "42203085cfc5736204bf0f6d436dff7e1da0bf3f",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:supabase-postgres-best-practices",
+      "kind": "skill",
+      "name": "supabase-postgres-best-practices",
+      "when": "Apply PostgreSQL performance and schema best practices for Supabase.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/supabase/agent-skills",
+        "path": "skills/supabase-postgres-best-practices",
+        "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+        "modified": false
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:prisma-client-api",
+      "kind": "skill",
+      "name": "prisma-client-api",
+      "when": "Use the Prisma Client API effectively in application code.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/prisma/skills",
+        "path": "prisma-client-api",
+        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92",
+        "modified": true,
+        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:prisma-orm-setup",
+      "kind": "skill",
+      "name": "prisma-orm-setup",
+      "when": "Set up Prisma ORM in a project.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/prisma/skills",
+        "path": "prisma-orm-setup",
+        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92",
+        "modified": true,
+        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:prisma-cli",
+      "kind": "skill",
+      "name": "prisma-cli",
+      "when": "Use Prisma CLI commands for schema and database workflows.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/prisma/skills",
+        "path": "prisma-cli",
+        "commit": "8ea289b730c2e89f7ff1f518af128b113d842a92",
+        "modified": true,
+        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:node"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:headroom",
+      "kind": "skill",
+      "name": "headroom",
+      "when": "Use Headroom to optimize prompts and reduce token usage.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/headroomlabs-ai/headroom",
+        "path": "skills/headroom",
+        "commit": "9cc1fe63bca863fcb161fc87d10f7fc5e677ec72",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:ui-ux-pro-max",
+      "kind": "skill",
+      "name": "ui-ux-pro-max",
+      "when": "Create polished UI with design guidance, searchable references, and scripts.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "path": ".claude/skills/ui-ux-pro-max",
+        "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+        "modified": true,
+        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:python"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:frontend-design",
+      "kind": "skill",
+      "name": "frontend-design",
+      "when": "Make intentional, distinctive visual design choices when building or reshaping UI.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/frontend-design",
+        "commit": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "modified": false
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "skill:shadcn",
+      "kind": "skill",
+      "name": "shadcn",
+      "when": "Build and customize interfaces with shadcn/ui components.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/shadcn-ui/ui",
+        "path": "skills/shadcn",
+        "commit": "8ab27715521cbd4f87ae6886cd989cbb678f6de7",
+        "modified": true,
+        "note": "Sample emails, drive letters or home paths in examples replaced with placeholders for the privacy scan."
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE.md"
+      ],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
+    },
+    {
+      "id": "remote-skill:vercel-react-best-practices",
+      "kind": "remote-skill",
+      "name": "vercel-react-best-practices",
+      "when": "Apply React and Next.js performance best practices.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/vercel-labs/agent-skills",
+        "path": "skills/react-best-practices",
+        "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+      },
+      "status": "active",
+      "license": "none",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill at the pinned commit during installation because the source repository has no license."
+      ]
+    },
+    {
+      "id": "remote-skill:web-design-guidelines",
+      "kind": "remote-skill",
+      "name": "web-design-guidelines",
+      "when": "Review web interfaces against Vercel Web Interface Guidelines.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/vercel-labs/agent-skills",
+        "path": "skills/web-design-guidelines",
+        "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+      },
+      "status": "active",
+      "license": "none",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill at the pinned commit during installation because the source repository has no license."
+      ]
+    },
+    {
+      "id": "mcp:vercel",
+      "kind": "mcp",
+      "name": "vercel",
+      "when": "Use Vercel deployment tools after selecting this MCP and signing in.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": "Project configuration only; server installation and runtime approval remain with the agent."
+      },
+      "status": "active",
+      "transport": "http",
+      "url": "https://mcp.vercel.com",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Requires user sign-in and agent trust/approval."
+      ]
+    },
+    {
+      "id": "cli:vercel",
+      "kind": "cli",
+      "name": "vercel",
+      "when": "Deploy and manage projects with the Vercel CLI.",
+      "agents": [],
+      "manager": "cli",
+      "source": {
+        "type": "local",
+        "modified": false,
+        "note": ""
+      },
+      "status": "active",
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": []
     }
   ]
 }

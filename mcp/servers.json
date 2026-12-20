@@ -24,6 +24,14 @@
       "env": [],
       "agents": ["claude", "codex", "antigravity"],
       "scope": "project"
+    },
+    "mcp:vercel": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.vercel.com"],
+      "version": "manual-verification-required",
+      "env": [],
+      "agents": ["claude", "codex", "antigravity"],
+      "scope": "project"
     }
   }
 }

@@ -190,47 +190,68 @@
         "darwin": "https://github.com/github/spec-kit"
       }
     },
-      "cli:python": {
-        "check": {
-          "cmd": "python3",
-          "args": [
-            "--version"
-          ],
-          "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
-          "min": "3.12"
-        },
-        "install": {
-          "linux": "sudo apt install python3 or uv python install 3.12",
-          "darwin": "brew install python@3.12",
-          "win32": "winget install Python.Python.3.12"
-        },
-        "docs": "https://www.python.org/downloads/",
-        "source": {
-          "linux": "https://www.python.org/downloads/",
-          "darwin": "https://www.python.org/downloads/",
-          "win32": "https://www.python.org/downloads/"
-        }
+    "cli:python": {
+      "check": {
+        "cmd": "python3",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "3.12"
       },
-      "cli:notebooklm": {
-        "check": {
-          "cmd": "notebooklm",
-          "args": [
-            "--version"
-          ],
-          "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
-          "min": "0.1"
-        },
-        "install": {
-          "linux": "uv tool install notebooklm-py",
-          "darwin": "uv tool install notebooklm-py",
-          "win32": "uv tool install notebooklm-py"
-        },
-        "docs": "https://github.com/teng-lin/notebooklm-py",
-        "source": {
-          "linux": "https://github.com/teng-lin/notebooklm-py",
-          "darwin": "https://github.com/teng-lin/notebooklm-py",
-          "win32": "https://github.com/teng-lin/notebooklm-py"
-        }
+      "install": {
+        "linux": "sudo apt install python3 or uv python install 3.12",
+        "darwin": "brew install python@3.12",
+        "win32": "winget install Python.Python.3.12"
+      },
+      "docs": "https://www.python.org/downloads/",
+      "source": {
+        "linux": "https://www.python.org/downloads/",
+        "darwin": "https://www.python.org/downloads/",
+        "win32": "https://www.python.org/downloads/"
       }
+    },
+    "cli:notebooklm": {
+      "check": {
+        "cmd": "notebooklm",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "0.1"
+      },
+      "install": {
+        "linux": "uv tool install notebooklm-py",
+        "darwin": "uv tool install notebooklm-py",
+        "win32": "uv tool install notebooklm-py"
+      },
+      "docs": "https://github.com/teng-lin/notebooklm-py",
+      "source": {
+        "linux": "https://github.com/teng-lin/notebooklm-py",
+        "darwin": "https://github.com/teng-lin/notebooklm-py",
+        "win32": "https://github.com/teng-lin/notebooklm-py"
+      }
+    },
+    "cli:vercel": {
+      "check": {
+        "cmd": "vercel",
+        "args": [
+          "--version"
+        ],
+        "pattern": "(\\d+\\.\\d+(?:\\.\\d+)?)",
+        "min": "40.0"
+      },
+      "install": {
+        "linux": "npm install -g vercel",
+        "darwin": "npm install -g vercel",
+        "win32": "npm install -g vercel"
+      },
+      "docs": "https://vercel.com/docs/cli",
+      "source": {
+        "linux": "https://vercel.com/docs/cli",
+        "darwin": "https://vercel.com/docs/cli",
+        "win32": "https://vercel.com/docs/cli"
+      }
+    }
   }
 }

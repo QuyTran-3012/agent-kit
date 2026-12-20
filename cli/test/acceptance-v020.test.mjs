@@ -343,7 +343,7 @@ test('18.2.6: an unauthenticated reader gets all four core skills, no maintenanc
   // The published core pack must also expose all four real management skills.
   const published = JSON.parse(readFileSync(new URL('../../packs.json', import.meta.url), 'utf8'));
   for (const name of managers) assert.ok(published.packs.core.items.includes(`skill:${name}`));
-  assert.deepEqual(published.packs.frontend.items, ['plugin:vercel']);
+  assert.deepEqual(published.packs.frontend.items, ['plugin:vercel', 'skill:ui-ux-pro-max', 'skill:frontend-design', 'remote-skill:vercel-react-best-practices', 'remote-skill:web-design-guidelines', 'skill:shadcn', 'skill:design-system-patterns', 'cli:vercel']);
   assert.deepEqual(published.packs.core.items.filter((id) => id.startsWith('plugin:')).sort(),
     ['plugin:claude-code-setup', 'plugin:ponytail', 'plugin:superpowers']);
   const catalog = JSON.parse(readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));

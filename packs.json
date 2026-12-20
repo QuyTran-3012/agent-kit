@@ -36,7 +36,14 @@
     "frontend": {
       "description": "Frontend deployment support: the Vercel plugin for Claude Code.",
       "items": [
-        "plugin:vercel"
+        "plugin:vercel",
+        "skill:ui-ux-pro-max",
+        "skill:frontend-design",
+        "remote-skill:vercel-react-best-practices",
+        "remote-skill:web-design-guidelines",
+        "skill:shadcn",
+        "skill:design-system-patterns",
+        "cli:vercel"
       ]
     },
     "delegate": {
@@ -65,15 +72,49 @@
     },
     "research": {
       "description": "Research recent topics and operate Gemini Notebook.",
-      "items": ["skill:last30days","skill:notebooklm","cli:python","cli:notebooklm"]
+      "items": [
+        "skill:last30days",
+        "skill:notebooklm",
+        "cli:python",
+        "cli:notebooklm"
+      ]
     },
     "architecture": {
       "description": "Architecture decisions, patterns, module design, and decision records.",
-      "items": ["skill:senior-architect","skill:architecture-patterns","skill:codebase-design","skill:documentation-and-adrs"]
+      "items": [
+        "skill:senior-architect",
+        "skill:architecture-patterns",
+        "skill:codebase-design",
+        "skill:documentation-and-adrs"
+      ]
     },
     "engineering": {
       "description": "Structured, incremental, secure engineering from specification through launch.",
-      "items": ["skill:spec-driven-development","skill:incremental-implementation","skill:code-review-and-quality","skill:debugging-and-error-recovery","skill:security-and-hardening","skill:shipping-and-launch"]
+      "items": [
+        "skill:spec-driven-development",
+        "skill:incremental-implementation",
+        "skill:code-review-and-quality",
+        "skill:debugging-and-error-recovery",
+        "skill:security-and-hardening",
+        "skill:shipping-and-launch"
+      ]
+    },
+    "backend": {
+      "description": "Backend API design, PostgreSQL guidance, Prisma workflows, and prompt optimization.",
+      "items": [
+        "skill:api-design-principles",
+        "skill:supabase-postgres-best-practices",
+        "skill:prisma-client-api",
+        "skill:prisma-orm-setup",
+        "skill:prisma-cli",
+        "skill:headroom"
+      ]
+    },
+    "mcp-deploy": {
+      "description": "Explicitly opt in to Vercel deployment MCP support.",
+      "items": [
+        "mcp:vercel"
+      ]
     }
   }
 }
