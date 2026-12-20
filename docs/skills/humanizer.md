@@ -14,11 +14,13 @@ Ví dụ: “biên tập văn bản này bằng humanizer, giữ nguyên các d�
 
 Nguồn: [blader/humanizer tại commit cố định](https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab).
 Đường dẫn upstream: `.`. Commit: `a7d8ee075f06e624024beac0d4485b179a5e16ab`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/humanizer/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Dùng upstream 5.0.0 thay cho bản nguồn nội bộ 3.1.0. Chỉ phân phối SKILL.md, LICENSE và agents/openai.yaml; bỏ cấu hình plugin, hướng dẫn bảo trì, kiểm thử, tài liệu và tài sản của repository. Nội dung các file giữ lại không đổi.
+Chỉ tải `SKILL.md`, `LICENSE` và `agents/openai.yaml`; bỏ phần đóng gói, kiểm thử và tài nguyên của repository.
+
+## Lưu ý
 
 ## Lưu ý
 

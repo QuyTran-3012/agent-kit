@@ -4,10 +4,10 @@
     "core": {
       "required": true,
       "items": [
-        "skill:find-skills",
-        "skill:grilling",
-        "skill:humanizer",
-        "skill:prompt-master",
+        "remote-skill:find-skills",
+        "remote-skill:grilling",
+        "remote-skill:humanizer",
+        "remote-skill:prompt-master",
         "skill:agent-kit-add",
         "skill:agent-kit-remove",
         "skill:agent-kit-doctor",
@@ -121,7 +121,7 @@
       "items": [
         "remote-skill:playwright-cli",
         "remote-skill:chrome-devtools-cli",
-        "skill:chrome-devtools-troubleshooting",
+        "remote-skill:chrome-devtools-troubleshooting",
         "remote-skill:a11y-debugging",
         "remote-skill:debug-optimize-lcp",
         "remote-skill:memory-leak-debugging",

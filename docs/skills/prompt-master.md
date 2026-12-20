@@ -14,11 +14,13 @@ Ví dụ: “viết prompt cho Codex để thêm kiểm tra đầu vào cho mộ
 
 Nguồn: [nidhinjs/prompt-master tại commit cố định](https://github.com/nidhinjs/prompt-master/tree/49b3a72469b1e7287d66387004ccfcca90e5968a).
 Đường dẫn upstream: `.`. Commit: `49b3a72469b1e7287d66387004ccfcca90e5968a`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/prompt-master/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Chép nguyên repository tại commit v1.8.2, gồm README.md, SKILL.md, LICENSE và references/. Các file có trong bản nguồn nội bộ trùng khớp; upstream có thêm README.md.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

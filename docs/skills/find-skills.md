@@ -12,13 +12,13 @@ Ví dụ: “tìm skill hỗ trợ kiểm thử Playwright”. Cú pháp gọi p
 
 ## Nguồn và giấy phép
 
-Nguồn: [vercel-labs/skills tại commit cố định](https://github.com/vercel-labs/skills/tree/97dc068369c333513f644050f39315cb745d73d4/skills/find-skills).
-Đường dẫn upstream: `skills/find-skills`. Commit: `97dc068369c333513f644050f39315cb745d73d4`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/find-skills/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên nội dung upstream; bổ sung LICENSE MIT từ gốc repository. Không áp lại phần mở rộng điều kiện kích hoạt trong bản nguồn nội bộ.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

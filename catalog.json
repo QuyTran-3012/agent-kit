@@ -106,8 +106,8 @@
       "notices": []
     },
     {
-      "id": "skill:find-skills",
-      "kind": "skill",
+      "id": "remote-skill:find-skills",
+      "kind": "remote-skill",
       "name": "find-skills",
       "when": "Find an installable agent skill for a requested capability.",
       "agents": [
@@ -120,23 +120,21 @@
         "type": "upstream",
         "repo": "https://github.com/vercel-labs/skills",
         "path": "skills/find-skills",
-        "commit": "97dc068369c333513f644050f39315cb745d73d4",
-        "modified": true,
-        "note": "Added the verified repository MIT license to the skill directory."
+        "commit": "97dc068369c333513f644050f39315cb745d73d4"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/find-skills/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:grilling",
-      "kind": "skill",
+      "id": "remote-skill:grilling",
+      "kind": "remote-skill",
       "name": "grilling",
       "when": "Stress-test a plan or decision through rounds of questions.",
       "agents": [
@@ -149,23 +147,21 @@
         "type": "upstream",
         "repo": "https://github.com/mattpocock/skills",
         "path": "skills/productivity/grilling",
-        "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
-        "modified": true,
-        "note": "Added the verified repository MIT license to the skill directory."
+        "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/grilling/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
-      "id": "skill:humanizer",
-      "kind": "skill",
+      "id": "remote-skill:humanizer",
+      "kind": "remote-skill",
       "name": "humanizer",
       "when": "Rewrite AI-sounding prose while preserving the writer’s meaning.",
       "agents": [
@@ -179,18 +175,21 @@
         "repo": "https://github.com/blader/humanizer",
         "path": ".",
         "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-        "modified": true,
-        "note": "Distributed SKILL.md, LICENSE and agents/openai.yaml only; omitted repository packaging, maintenance instructions, tests and assets."
+        "only": [
+          "SKILL.md",
+          "LICENSE",
+          "agents/openai.yaml"
+        ]
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/humanizer/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "skill:markitdown",
@@ -220,8 +219,8 @@
       "notices": []
     },
     {
-      "id": "skill:prompt-master",
-      "kind": "skill",
+      "id": "remote-skill:prompt-master",
+      "kind": "remote-skill",
       "name": "prompt-master",
       "when": "Write or improve a prompt for an explicitly identified AI tool.",
       "agents": [
@@ -234,19 +233,17 @@
         "type": "upstream",
         "repo": "https://github.com/nidhinjs/prompt-master",
         "path": ".",
-        "commit": "49b3a72469b1e7287d66387004ccfcca90e5968a",
-        "modified": false,
-        "note": ""
+        "commit": "49b3a72469b1e7287d66387004ccfcca90e5968a"
       },
       "status": "active",
       "license": "MIT",
-      "licenseFiles": [
-        "skills/prompt-master/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "cli:git",
@@ -1711,8 +1708,8 @@
       ]
     },
     {
-      "id": "skill:chrome-devtools-troubleshooting",
-      "kind": "skill",
+      "id": "remote-skill:chrome-devtools-troubleshooting",
+      "kind": "remote-skill",
       "name": "chrome-devtools-troubleshooting",
       "when": "Troubleshoot Chrome DevTools MCP connection and target issues.",
       "agents": [
@@ -1726,20 +1723,19 @@
         "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
         "path": "skills/troubleshooting",
         "commit": "ab911a6dd71ed4960c1c679f831c7b5607bc5505",
-        "modified": true,
-        "note": "Renamed the frontmatter skill name to match the catalog and folder."
+        "skillName": "chrome-devtools-troubleshooting"
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/chrome-devtools-troubleshooting/LICENSE"
-      ],
+      "licenseFiles": [],
       "requires": [
         "mcp:chrome-devtools"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "remote-skill:a11y-debugging",
@@ -1829,8 +1825,8 @@
       ]
     },
     {
-      "id": "skill:graphify",
-      "kind": "skill",
+      "id": "remote-skill:graphify",
+      "kind": "remote-skill",
       "name": "graphify",
       "when": "Build and query a knowledge graph of codebases and project content.",
       "agents": [
@@ -1842,23 +1838,31 @@
       "source": {
         "type": "upstream",
         "repo": "https://github.com/graphify-labs/graphify",
-        "path": "graphify/skill.md + graphify/skills/claude/references",
+        "path": "graphify",
         "commit": "6c8002eca4acad58db6160eabcb466e61fc35afb",
-        "modified": false
+        "map": [
+          {
+            "from": "skill.md",
+            "to": "SKILL.md"
+          },
+          {
+            "from": "skills/claude/references",
+            "to": "references"
+          }
+        ]
       },
       "status": "active",
       "license": "Apache-2.0",
-      "licenseFiles": [
-        "skills/graphify/LICENSE",
-        "skills/graphify/LICENSE-MIT"
-      ],
+      "licenseFiles": [],
       "requires": [
         "cli:graphify",
         "cli:python"
       ],
       "optional": [],
       "provides": [],
-      "notices": []
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
     },
     {
       "id": "remote-skill:archify",
@@ -1935,7 +1939,8 @@
       "source": {
         "type": "local",
         "modified": false,
-        "note": ""
+        "note": "",
+        "path": "graphify"
       },
       "status": "active",
       "requires": [],

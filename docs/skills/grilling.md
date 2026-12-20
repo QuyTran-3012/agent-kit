@@ -14,11 +14,13 @@ Ví dụ: “kiểm tra các giả định của kế hoạch phát hành”. C�
 
 Nguồn: [mattpocock/skills tại commit cố định](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling).
 Đường dẫn upstream: `skills/productivity/grilling`. Commit: `6634aff3416b6cd9cc6ac825ab68349096ff35eb`.
-Giấy phép MIT; bản quyền và toàn văn nằm trong [LICENSE](../../skills/grilling/LICENSE), được cài cùng skill.
+Giấy phép MIT; kit không lưu bản sao, khi cài kit tải skill và tệp giấy phép từ commit cố định.
 
 ## Thay đổi so với nguồn
 
-Giữ nguyên SKILL.md và agents/openai.yaml tại commit đã chốt; bổ sung LICENSE MIT từ gốc repository. Không áp lại thay đổi điều phối câu hỏi trong bản nguồn nội bộ.
+Không có: kit không sửa hay phân phối nội dung, chỉ tải nguyên bản từ commit cố định khi cài.
+
+## Lưu ý
 
 ## Lưu ý
 

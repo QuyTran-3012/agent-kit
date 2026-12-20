@@ -18,7 +18,9 @@ export function remoteSourceUrl(source) {
   const repo = typeof source?.repo === 'string' ? source.repo.replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, '') : '';
   if (source?.type !== 'upstream' || !/^[a-z\d_.-]+\/[a-z\d_.-]+$/i.test(repo)
       || repo.split('/').some((part) => part === '.' || part === '..')
-      || !safePath(source.path) || (source.only !== undefined && (!Array.isArray(source.only) || !source.only.length || !source.only.every(safePath))) || !/^[a-f\d]{40}$/i.test(source.commit ?? '')) {
+      || !safePath(source.path) || (source.map !== undefined && (!Array.isArray(source.map) || !source.map.length || !source.map.every((rule) => safePath(rule?.from) && safePath(rule?.to))))
+      || (source.skillName !== undefined && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(source.skillName))
+      || (source.only !== undefined && (!Array.isArray(source.only) || !source.only.length || !source.only.every(safePath))) || !/^[a-f\d]{40}$/i.test(source.commit ?? '')) {
     throw new KitError('error', 'source-incomplete', 'Remote skills require an upstream repository, safe path and full commit');
   }
   return `https://codeload.github.com/${repo}/tar.gz/${source.commit}`;
@@ -52,7 +54,7 @@ function contentHash(files) {
   return hashContent(files.map(({ path, content }) => `${path}\0${hashContent(content)}`).join('\n'));
 }
 
-function extract(data, sourcePath, only = null) {
+function extract(data, sourcePath, { only = null, map = null, skillName = null } = {}) {
   let tar;
   try { tar = gunzipSync(data, { maxOutputLength: maxExpanded }); } catch { throw invalid(); }
   const files = new Map(), rootLicenses = new Map();
@@ -122,10 +124,24 @@ function extract(data, sourcePath, only = null) {
     // Entries outside the skill folder (symlinks, submodules) are never extracted.
     if (prefix && !relative.startsWith(`${prefix}/`)) continue;
     if (!['', '0'].includes(type)) throw invalid();
-    const selected = prefix ? relative.slice(prefix.length + 1) : relative;
-    if (!selected || files.has(selected)) throw invalid();
+    let selected = prefix ? relative.slice(prefix.length + 1) : relative;
+    if (!selected) throw invalid();
     if (only && !only.includes(selected)) continue;
-    files.set(selected, Buffer.from(body));
+    if (map) {
+      // Rebuild a skill whose upstream files live in several places.
+      const rule = map.find(({ from }) => selected === from || selected.startsWith(`${from}/`));
+      if (!rule) continue;
+      selected = rule.to + selected.slice(rule.from.length);
+    }
+    if (files.has(selected)) throw invalid();
+    let content = Buffer.from(body);
+    if (skillName && selected === 'SKILL.md') {
+      const text = content.toString('utf8');
+      const front = /^---\r?\n[\s\S]*?\r?\n---/.exec(text);
+      if (!front || !/^name:.*$/m.test(front[0])) throw invalid();
+      content = Buffer.from(text.replace(front[0], front[0].replace(/^name:.*$/m, `name: ${skillName}`)));
+    }
+    files.set(selected, content);
   }
   throw invalid();
 }
@@ -141,7 +157,7 @@ export async function fetchRemoteSkill({ source, fetch = download }) {
     throw new KitError('missing', 'source-unreachable', 'Cannot download the pinned remote skill source');
   }
   if (data.length > maxBytes) throw invalid();
-  return extract(data, source.path, source.only ?? null);
+  return extract(data, source.path, { only: source.only ?? null, map: source.map ?? null, skillName: source.skillName ?? null });
 }
 
 export function lockedRemoteSkill({ root, item, lock }) {
