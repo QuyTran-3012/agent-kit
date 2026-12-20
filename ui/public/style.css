@@ -117,11 +117,6 @@ input[type=text], input:not([type]) { min-width: min(100%, 24rem); }
 .content > .page:first-child { padding-top: 1.75rem; }
 
 /* Skill screen: filter rail, row actions, details drawer */
-.split { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-.filters { position: sticky; top: 1rem; }
-.filters h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1rem 0 .4rem; }
-.filters h2:first-child { margin-top: 0; }
-.filters ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .15rem; }
 .filter { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem; background: none; border: 0; border-radius: .5rem; padding: .4rem .6rem; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .filter:hover { background: var(--bg); }
 .filter.active { background: var(--accent); color: #fff; }
@@ -135,5 +130,15 @@ input[type=text], input:not([type]) { min-width: min(100%, 24rem); }
 .facts { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem .75rem; margin: 0; }
 .facts dt { color: var(--muted); font-size: .85rem; }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
-@media (max-width: 800px) { .split { grid-template-columns: 1fr; } .filters { position: static; } }
+@media (max-width: 800px) { .drawer { width: 100%; } }
 .drawer > .btn { align-self: flex-start; }
+
+/* Filters inside the sidebar, pagination */
+.side-filters { border-top: 1px solid var(--border); padding-top: .75rem; }
+.side-filters h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: .9rem .5rem .35rem; }
+.side-filters h2:first-child { margin-top: 0; }
+.side-filters ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .1rem; }
+.pager { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: flex-end; }
+.pager label.per { margin-left: 1rem; display: flex; flex-direction: row; align-items: center; gap: .4rem; }
+.pager select { width: auto; min-width: 0; }
+@media (max-width: 800px) { .side-filters { width: 100%; } .side-filters ul { flex-direction: row; flex-wrap: wrap; } .filter { width: auto; } }

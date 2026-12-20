@@ -3,9 +3,9 @@ import { html, useEffect, useState } from '../lib.js';
 const labels = { installed: 'Đã cài', modified: 'Sửa tay', stale: 'Cũ', global: 'Có ở global', plugin: 'Plugin', platform: 'Có sẵn trong nền tảng', local: 'Local', 'not-installed': 'Chưa cài', unsupported: 'Không hỗ trợ' };
 const action = (status) => ['not-installed', 'global'].includes(status) ? 'add' : ['installed', 'modified', 'stale'].includes(status) ? 'remove' : null;
 const text = (value) => typeof value === 'string' ? value : JSON.stringify(value);
-export default function Screen({ project }) {
+export default function Screen({ project, kind = '', pack = '', setFacets = () => {} }) {
   const [data, setData] = useState(null), [error, setError] = useState(''), [busy, setBusy] = useState(false);
-  const [pack, setPack] = useState(''), [kind, setKind] = useState(''), [status, setStatus] = useState(''), [search, setSearch] = useState('');
+  const [status, setStatus] = useState(''), [search, setSearch] = useState(''), [page, setPage] = useState(1), [size, setSize] = useState(20);
   const [selected, setSelected] = useState([]), [preview, setPreview] = useState(null), [detail, setDetail] = useState(null);
   async function load() { try { setData(await apiList()); } catch (e) { setError(e.message); } }
   function apiList() { return api('/api/list?project=' + encodeURIComponent(project)); }
@@ -35,23 +35,27 @@ export default function Screen({ project }) {
   const kinds = [...new Set(all.map((i) => i.kind))].sort();
   const packNames = (data?.packs ?? []).map((p) => p.name);
   const count = (test, skip) => all.filter((item) => match(item, skip) && test(item)).length;
-  const choice = (label, active, n, onClick) => html`<li><button type="button" class=${'filter' + (active ? ' active' : '')} aria-current=${active ? 'true' : undefined} onClick=${onClick}><span>${label}</span><span class="count">${n}</span></button></li>`;
+  const facets = JSON.stringify({
+    kinds: [['', count(() => true, 'kind')], ...kinds.map((v) => [v, count((i) => i.kind === v, 'kind')])],
+    packs: [['', count(() => true, 'pack')], ...packNames.map((v) => [v, count((i) => (i.packs ?? []).includes(v), 'pack')]).filter(([v, n]) => v === pack || n > 0)],
+  });
+  useEffect(() => { if (data) setFacets(JSON.parse(facets)); }, [facets, !data]);
+  useEffect(() => () => setFacets(null), []);
+  useEffect(() => { setPage(1); }, [kind, pack, status, search, size, project]);
+  useEffect(() => { scrollTo(0, 0); }, [page]);
+  const pages = Math.max(1, Math.ceil(rows.length / size)), current = Math.min(page, pages);
+  const shown = rows.slice((current - 1) * size, current * size);
   const rowAction = (item, close) => { const a = action(item.status); return a && html`<button type="button" class=${'btn btn-sm ' + (a === 'add' ? 'btn-primary' : '')} disabled=${busy} onClick=${() => { if (close) setDetail(null); plan([item.id]); }}>${a === 'add' ? '+ Thêm' : 'Gỡ'}</button>`; };
   const badge = (item) => html`<span class=${'badge ' + (item.status === 'installed' ? 'badge-ok' : item.status === 'modified' || item.status === 'stale' ? 'badge-warn' : 'badge-muted')}>${labels[item.status] ?? item.status}</span>`;
   const field = (label, value) => value && value.length ? html`<dt>${label}</dt><dd>${value}</dd>` : null;
   return html`<section class="page stack"><h1>Skill</h1>${error && html`<p class="error" role="alert">${error}</p>`}${!data ? html`<p>Đang tải…</p>` : html`
-    <div class="split">
-      <aside class="filters" aria-label="Bộ lọc">
-        <h2>Loại</h2><ul>${choice('Tất cả', !kind, count(() => true, 'kind'), () => setKind(''))}${kinds.map((v) => choice(v, kind === v, count((i) => i.kind === v, 'kind'), () => setKind(v)))}</ul>
-        <h2>Gói</h2><ul>${choice('Tất cả', !pack, count(() => true, 'pack'), () => setPack(''))}${packNames.filter((v) => pack === v || count((i) => (i.packs ?? []).includes(v), 'pack') > 0).map((v) => choice(v, pack === v, count((i) => (i.packs ?? []).includes(v), 'pack'), () => setPack(v)))}</ul>
-      </aside>
       <div class="stack">
         <div class="card row"><label>Tìm kiếm <input value=${search} onInput=${(e) => setSearch(e.target.value)} /></label><label>Trạng thái <select value=${status} onChange=${(e) => setStatus(e.target.value)}><option value="">Tất cả</option>${Object.entries(labels).map(([v, label]) => html`<option value=${v}>${label}</option>`)}</select></label><span class="muted">${rows.length} mục</span></div>
         ${preview && html`<div class="card stack"><h2>${preview.type === 'add' ? 'Thêm' : 'Gỡ'}: xem trước</h2><p class="mono">Plan ID: ${preview.result.planId}</p><ul>${(preview.result.changes ?? []).map((c) => html`<li><b>${c.op ?? ''}</b> <code class="mono">${c.path ?? text(c)}</code>${c.id && html` <span class="muted">(${c.id})</span>`}</li>`)}</ul>${(preview.result.warnings ?? []).map((w) => html`<p>${text(w)}</p>`)}<div class="row"><button class="btn btn-primary" disabled=${busy} onClick=${apply}>Áp dụng</button><button class="btn" onClick=${() => setPreview(null)}>Hủy</button></div></div>`}
-        <div class="card table-wrap"><table class="table"><thead><tr><th>Chọn</th><th>Tên</th><th>Loại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${rows.map((item) => html`<tr><td>${action(item.status) && html`<input type="checkbox" aria-label=${'Chọn ' + item.name} checked=${selected.includes(item.id)} onChange=${(e) => { setPreview(null); setSelected(e.target.checked ? [...selected, item.id] : selected.filter((id) => id !== item.id)); }} />`}</td><td>${item.name}${item.installCommand && html`<div class="muted">Cài bằng lệnh: <code class="mono">${item.installCommand}</code></div>`}<div class="muted clamp">${item.when}</div></td><td>${item.kind}</td><td>${badge(item)}</td><td><div class="actions">${rowAction(item)}<button type="button" class="btn btn-sm" onClick=${() => setDetail(item)}>Details</button></div></td></tr>`)}</tbody></table></div>
+        <div class="card table-wrap"><table class="table"><thead><tr><th>Chọn</th><th>Tên</th><th>Loại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>${shown.map((item) => html`<tr><td>${action(item.status) && html`<input type="checkbox" aria-label=${'Chọn ' + item.name} checked=${selected.includes(item.id)} onChange=${(e) => { setPreview(null); setSelected(e.target.checked ? [...selected, item.id] : selected.filter((id) => id !== item.id)); }} />`}</td><td>${item.name}${item.installCommand && html`<div class="muted">Cài bằng lệnh: <code class="mono">${item.installCommand}</code></div>`}<div class="muted clamp">${item.when}</div></td><td>${item.kind}</td><td>${badge(item)}</td><td><div class="actions">${rowAction(item)}<button type="button" class="btn btn-sm" onClick=${() => setDetail(item)}>Details</button></div></td></tr>`)}</tbody></table></div>
+        <nav class="pager" aria-label="Phân trang"><button type="button" class="btn btn-sm" disabled=${current <= 1} onClick=${() => setPage(current - 1)}>‹ Trước</button><span>Trang ${current} / ${pages}</span><button type="button" class="btn btn-sm" disabled=${current >= pages} onClick=${() => setPage(current + 1)}>Sau ›</button><label class="per">Mỗi trang <select value=${size} onChange=${(e) => setSize(Number(e.target.value))}>${[10, 20, 50, 100].map((n) => html`<option value=${n}>${n}</option>`)}</select></label></nav>
         <div class="row"><button class="btn btn-primary" disabled=${busy || !selected.length} onClick=${() => plan()}>Xem trước mục đã chọn (${selected.length})</button>${selected.length > (preview?.ids.length ?? selected.length) && html`<span>Thêm trước, sau đó xem trước việc gỡ.</span>`}</div>
       </div>
-    </div>
     ${detail && html`<div class="drawer-backdrop" onClick=${() => setDetail(null)}></div><aside class="drawer" role="dialog" aria-label=${'Chi tiết ' + detail.name}><div class="row"><h2>${detail.name}</h2><button type="button" class="btn btn-sm" aria-label="Đóng" onClick=${() => setDetail(null)}>✕</button></div><p>${badge(detail)}</p>${detail.when && html`<p>${detail.when}</p>`}<dl class="facts">${field('ID', html`<code class="mono">${detail.id}</code>`)}${field('Loại', detail.kind)}${field('Gói', (detail.packs ?? []).join(', '))}${field('Giấy phép', detail.license)}${field('Agent', (detail.agents ?? []).join(', '))}${field('Lý do cài', (detail.reasons ?? []).join(', '))}${field('File bị sửa', (detail.conflicts ?? []).join(', '))}${field('Lệnh cài', detail.installCommand && html`<code class="mono">${detail.installCommand}</code>`)}</dl>${rowAction(detail, true)}</aside>`}`}</section>`;
 }
 import { api } from '../lib.js';
