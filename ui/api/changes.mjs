@@ -8,6 +8,7 @@ import { run as remove } from '../../cli/lib/commands/remove.mjs';
 import { run as update } from '../../cli/lib/commands/update.mjs';
 import { run as list } from '../../cli/lib/commands/list.mjs';
 import { run as selfUpdate } from '../../cli/lib/commands/self-update.mjs';
+import { fetchTags } from '../../cli/lib/kit-tags.mjs';
 
 function response(result) {
   const status = { error: 400, missing: 404, conflict: 409 }[result.status];
@@ -37,6 +38,8 @@ export function register(route, ctx) {
   route('GET', '/api/list', async ({ query }) => response(await list({ cwd: project(ctx, query.get('project')), env: ctx.env, json: true })));
   route('POST', '/api/self-update', async ({ body }) => {
     requirePlan(body);
+    // Previewing is an explicit "check for updates": refresh tags first so a release published after the last fetch is seen.
+    if (body.dryRun === true) { try { fetchTags(kitHome(ctx.env)); } catch { /* offline: plan from local tags */ } }
     return response(await selfUpdate({ env: ctx.env, opts: { version: body.version }, json: true, dryRun: body.dryRun === true, planId: body.planId }));
   });
 }

@@ -7,7 +7,7 @@ export default function Screen({ project }) {
   async function plan(type) {
     setBusy(true); setError(''); setPreview(null);
     try { const result = await api('/api/' + type, { method: 'POST', body: type === 'update' ? { project, dryRun: true } : { dryRun: true } }); setPreview({ type, result }); }
-    catch (e) { if (e.body?.changes || e.body?.warnings || e.body?.error?.details) setPreview({ type, result: e.body, blocked: true }); setError(e.message); } finally { setBusy(false); }
+    catch (e) { if (e.body?.changes?.length || e.body?.warnings?.length || e.body?.error?.details) setPreview({ type, result: e.body, blocked: true }); setError(e.message); } finally { setBusy(false); }
   }
   async function apply() {
     setBusy(true); setError('');
