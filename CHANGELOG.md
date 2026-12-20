@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2
+
+- Sửa số phiên bản: tag v0.4.1 được tạo khi `VERSION` còn ghi 0.4.0 nên `update` từ chối ("VERSION does not match the target tag"). Dùng v0.4.2.
+
+- UI: thanh tab dự án cố định trên cùng, bộ lọc Loại/Gói và phân trang trong trang Skill, nút Thêm/Gỡ từng dòng và ngăn Details; thanh tìm kiếm và tiêu đề bảng ghim khi cuộn.
+- Sửa `add`: pack có plugin không còn bị từ chối khi người dùng không yêu cầu plugin đó.
+- MCP cài được qua `add` và UI (trước đó UI báo "Không hỗ trợ").
+
 ## 0.4.0
 
 - Thêm giao diện web `agent-kit ui`: máy chủ chỉ nghe `127.0.0.1`, token ngẫu nhiên, kiểm tra Host/Origin, CSP chặt, không phục vụ tệp bí mật. Màn hình: Projects, Init, Skill (8 trạng thái, lọc theo pack/loại/trạng thái), Cập nhật (kit và project), Doctor (cài công cụ thiếu sau khi gõ lại đúng lệnh, log trực tiếp), Xem tệp, Catalog, Máy.
