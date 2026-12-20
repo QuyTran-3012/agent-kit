@@ -482,16 +482,25 @@
       "id": "plugin:vercel",
       "kind": "plugin",
       "name": "vercel",
-      "when": "Use the plugin after verifying agent support and installation scope.",
-      "agents": [],
+      "when": "Use for Vercel deployment, project linking and platform guidance in a Claude Code project.",
+      "agents": [
+        "claude"
+      ],
       "manager": "plugin",
       "source": {
-        "type": "upstream",
+        "type": "marketplace",
         "modified": false,
-        "note": "Pending verification of source, marketplace, version, license and agent support."
+        "marketplace": "claude-plugins-official",
+        "version": "latest",
+        "note": "Version is not pinned; the marketplace serves the current release."
       },
-      "status": "pending",
-      "install": {},
+      "status": "active",
+      "install": {
+        "claude": {
+          "target": "vercel@claude-plugins-official",
+          "command": "claude plugin install vercel@claude-plugins-official --scope project"
+        }
+      },
       "requires": [],
       "optional": [],
       "provides": [],

@@ -29,6 +29,12 @@
       "items": [
         "mcp:shadcn"
       ]
+    },
+    "frontend": {
+      "description": "Frontend deployment support: the Vercel plugin for Claude Code.",
+      "items": [
+        "plugin:vercel"
+      ]
     }
   }
 }
