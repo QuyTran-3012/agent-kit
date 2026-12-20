@@ -1,0 +1,8 @@
+import { html, api, useEffect, useState } from '../lib.js';
+const format = (v) => typeof v === 'string' ? v : JSON.stringify(v ?? '—');
+export default function Screen() {
+  const [data, setData] = useState(null), [error, setError] = useState('');
+  useEffect(() => { api('/api/machine').then(setData).catch((e) => setError(e.message)); }, []);
+  const agents = Array.isArray(data?.plugins) ? data.plugins : Object.entries(data?.plugins ?? {}).map(([agent, value]) => typeof value === 'object' && value !== null ? { agent, ...value } : { agent, state: value });
+  return html`<section class="page stack"><h1>Máy</h1>${error && html`<p class="error" role="alert">${error}</p>`}${!data ? html`<p>Đang tải…</p>` : html`<div class="card table-wrap"><h2>Skill global</h2><table class="table"><thead><tr><th>Tên</th><th>Đường dẫn</th></tr></thead><tbody>${(data.skills ?? []).map((s) => html`<tr><td>${s.name ?? s.id}</td><td class="mono">${s.path ?? '—'}</td></tr>`)}</tbody></table></div><div class="card table-wrap"><h2>Plugin theo agent</h2><table class="table"><thead><tr><th>Agent</th><th>Plugin</th><th>Trạng thái</th></tr></thead><tbody>${agents.flatMap((a) => a.plugins?.length ? a.plugins.map((p) => html`<tr><td>${a.agent}</td><td>${p.id}</td><td>${p.state}</td></tr>`) : [html`<tr><td>${a.agent}</td><td>—</td><td>${a.state ?? (a.pluginsKnown ? '—' : 'unknown')}</td></tr>`])}</tbody></table></div><div class="card table-wrap"><h2>Công cụ CLI</h2><table class="table"><thead><tr><th>Công cụ</th><th>Trạng thái</th><th>Phiên bản</th></tr></thead><tbody>${(data.tools ?? []).map((t) => html`<tr><td>${format(t.id)}</td><td>${t.state}</td><td>${t.version ?? '—'}</td></tr>`)}</tbody></table></div>`}</section>`;
+}
