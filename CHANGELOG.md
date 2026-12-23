@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 - 2026-12-23
+
+- Added remote-skill:browser-use
+- Added remote-skill:crawlee-upgrade-v4
+- Added remote-skill:diagram-design
+- Added remote-skill:firecrawl-build
+- Added skill:crawl4ai
+
 ## 0.4.3
 
 - UI: "Cập nhật kit" tải tag mới trước khi xem trước, nên thấy bản mới nhất.
