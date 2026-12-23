@@ -169,6 +169,16 @@
         "remote-skill:resume-tailor",
         "remote-skill:job-description-analyzer"
       ]
+    },
+    "web-tooling": {
+      "description": "Diagram creation, browser automation, and web crawling and extraction tools.",
+      "items": [
+        "skill:crawl4ai",
+        "remote-skill:diagram-design",
+        "remote-skill:firecrawl-build",
+        "remote-skill:browser-use",
+        "remote-skill:crawlee-upgrade-v4"
+      ]
     }
   }
 }

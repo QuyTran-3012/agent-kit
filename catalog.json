@@ -2387,6 +2387,142 @@
       "optional": [],
       "provides": [],
       "notices": []
+    },
+    {
+      "id": "remote-skill:browser-use",
+      "kind": "remote-skill",
+      "name": "browser-use",
+      "when": "Automate browser tasks with the Browser Use agent framework.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/browser-use/browser-use",
+        "path": "skills/browser-use",
+        "commit": "68dd14f0b5203a086dac0f50acee6b3322e4bd7f"
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
+    },
+    {
+      "id": "remote-skill:crawlee-upgrade-v4",
+      "kind": "remote-skill",
+      "name": "crawlee-upgrade-v4",
+      "when": "Migrate Crawlee projects to version 4.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/apify/crawlee",
+        "path": "packages/upgrade/src/skills/crawlee-upgrade-v4",
+        "commit": "07d815304ad14d317a6f75fcf64129e531450583"
+      },
+      "status": "active",
+      "license": "Apache-2.0",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
+    },
+    {
+      "id": "remote-skill:diagram-design",
+      "kind": "remote-skill",
+      "name": "diagram-design",
+      "when": "Create polished editorial diagrams as self-contained HTML and SVG.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/cathrynlavery/diagram-design",
+        "path": "skills/diagram-design",
+        "commit": "aadb0331b392a43329d6bae45f5976e22a519a24"
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
+    },
+    {
+      "id": "remote-skill:firecrawl-build",
+      "kind": "remote-skill",
+      "name": "firecrawl-build",
+      "when": "Build web search, scraping, crawling, and browser workflows with Firecrawl.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "upstream",
+        "repo": "https://github.com/firecrawl/firecrawl",
+        "path": "skills/firecrawl-build",
+        "commit": "25528c1c5e872a67638ddabebeffc331f6d77db2"
+      },
+      "status": "active",
+      "license": "AGPL-3.0",
+      "licenseFiles": [],
+      "requires": [],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "The kit holds no copy; it fetches the skill from the pinned upstream commit during installation, together with its license."
+      ]
+    },
+    {
+      "id": "skill:crawl4ai",
+      "kind": "skill",
+      "name": "crawl4ai",
+      "when": "Use Crawl4AI to crawl websites and extract structured, LLM-friendly content.",
+      "agents": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "manager": "kit",
+      "source": {
+        "type": "local"
+      },
+      "status": "active",
+      "license": "MIT",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requires": [
+        "cli:python"
+      ],
+      "optional": [],
+      "provides": [],
+      "notices": [
+        "Original agent-kit guidance for the Crawl4AI project; upstream source: https://github.com/unclecode/crawl4ai (Apache-2.0)."
+      ]
     }
   ]
 }
